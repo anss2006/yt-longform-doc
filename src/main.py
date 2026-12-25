@@ -1,0 +1,200 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+
+from src.audio_mix import build_master_audio
+from src.episodes import HISTORY_PATH, LIBRARY_PATH, format_chapters, load_history, save_history, select_next_episode
+from src.media import BeatMedia, fetch_beat_media
+from src.renderer import render_documentary_video
+from src.schema import Beat
+from src.thumbnail import build_thumbnail
+from src.tts import DEFAULT_RATE, synthesize_episode_beats
+from src.uploader import upload_episode
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Render and optionally upload a 16:9 tech mini-documentary.")
+    parser.add_argument("--dry-run", action="store_true", help="Render video & thumbnail without uploading.")
+    parser.add_argument("--episode-id", default=None, help="Explicit episode_id from episodes/library.json.")
+    parser.add_argument("--no-gemini", action="store_true", help="Skip live Gemini script generation.")
+    parser.add_argument("--no-media", action="store_true", help="Skip downloading media (plain calm backdrop).")
+    parser.add_argument("--no-underscore", action="store_true", help="Disable subtle background music bed.")
+    parser.add_argument("--privacy", default=os.getenv("PRIVACY_STATUS", "private"), help="private/unlisted/public.")
+    parser.add_argument("--engine", default=os.getenv("TTS_ENGINE", "auto"), help="auto, gemini, kokoro, or edge.")
+    parser.add_argument("--voice", default=os.getenv("TTS_VOICE", ""), help="Optional TTS voice override.")
+    parser.add_argument("--rate", default=os.getenv("TTS_RATE", DEFAULT_RATE), help="Narration rate (e.g. +2%).")
+    parser.add_argument("--out-dir", default="output", help="Output directory for MP4, thumbnail, and manifest.")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    out_dir = Path(args.out_dir)
+    work_dir = out_dir / "work"
+    media_dir = work_dir / "media"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    media_dir.mkdir(parents=True, exist_ok=True)
+
+    episode = select_next_episode(
+        episode_id=args.episode_id,
+        use_gemini=not args.no_gemini,
+        library_path=LIBRARY_PATH,
+        history_path=HISTORY_PATH,
+    )
+    beat_tuples = episode.all_beats()
+    beats = [b for _, _, b in beat_tuples]
+    print(
+        f"[main] Episode: {episode.episode_id} | '{episode.title}' "
+        f"({len(episode.chapters)} chapters, {len(beats)} beats)",
+        flush=True,
+    )
+
+    used_urls: set[str] = set()
+    beat_media: list[BeatMedia | None] = []
+    if not args.no_media:
+        for idx, beat in enumerate(beats):
+            sm = fetch_beat_media(beat, out_stem=media_dir / f"beat_{idx:03d}", used_urls=used_urls)
+            if sm is not None:
+                print(
+                    f"[media] {idx + 1}/{len(beats)} {beat.id} ({beat.kind}) -> "
+                    f"{sm.kind}:{sm.source} ({sm.credit[:48]})",
+                    flush=True,
+                )
+            else:
+                print(f"[media] {idx + 1}/{len(beats)} {beat.id} ({beat.kind}) -> fallback backdrop", flush=True)
+            beat_media.append(sm)
+    else:
+        beat_media = [None for _ in beats]
+
+    timings, total_duration, voice_label = synthesize_episode_beats(
+        beat_tuples,
+        beat_media=beat_media,
+        work_dir=work_dir,
+        voice=args.voice,
+        rate=args.rate,
+        engine=args.engine,
+    )
+    print(
+        f"[main] Audio ready: {len(timings)} beats | "
+        f"{total_duration / 60.0:.2f} min ({total_duration:.1f}s) | {voice_label}",
+        flush=True,
+    )
+
+    if total_duration > 900.0:
+        raise RuntimeError(f"Generated video is {total_duration:.1f}s (>15 min safety cap).")
+
+    master_wav = work_dir / "master.wav"
+    build_master_audio(
+        timings,
+        total_duration,
+        out_wav=master_wav,
+        seed=abs(hash(episode.episode_id)) % 1000,
+        enable_underscore=not args.no_underscore,
+    )
+
+    video_path = out_dir / f"{episode.episode_id}.mp4"
+    render_documentary_video(
+        beats=beats,
+        beat_timings=timings,
+        beat_media=beat_media,
+        master_audio_wav=master_wav,
+        out_mp4=video_path,
+        work_dir=work_dir,
+    )
+    size_mb = video_path.stat().st_size / (1024 * 1024)
+    print(f"[main] Rendered video: {video_path} ({size_mb:.2f} MB)", flush=True)
+
+    # Fetch dedicated thumbnail hero portrait (separate URL tracker so it can reuse the subject's best photo).
+    thumb_path = out_dir / f"{episode.episode_id}_thumb.jpg"
+    thumb_hero: Path | None = None
+    if not args.no_media:
+        thumb_beat = Beat(
+            id="thumbnail_hero",
+            kind="portrait",
+            narration=episode.thumbnail.headline,
+            wiki_page=episode.thumbnail.wiki_page,
+            direct_image_url=episode.thumbnail.direct_image_url,
+            media_queries=episode.thumbnail.media_queries,
+        )
+        t_media = fetch_beat_media(thumb_beat, out_stem=media_dir / "thumb_hero", used_urls=set())
+        if t_media is not None and t_media.kind == "image":
+            thumb_hero = t_media.path
+    build_thumbnail(episode.thumbnail, hero_image_path=thumb_hero, out_jpg=thumb_path)
+    print(f"[main] Generated thumbnail: {thumb_path} ({thumb_path.stat().st_size // 1024} KB)", flush=True)
+
+    chapters_text = format_chapters(timings)
+    manifest_path = out_dir / f"{episode.episode_id}.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "episode_id": episode.episode_id,
+                "title": episode.title,
+                "duration_sec": round(total_duration, 2),
+                "voice": voice_label,
+                "chapters": chapters_text,
+                "video_path": str(video_path),
+                "thumbnail_path": str(thumb_path),
+                "media": [
+                    {
+                        "beat_id": b.id,
+                        "kind": b.kind,
+                        "resolved": None
+                        if sm is None
+                        else {"kind": sm.kind, "source": sm.source, "credit": sm.credit, "is_diagram": sm.is_diagram},
+                    }
+                    for b, sm in zip(beats, beat_media, strict=True)
+                ],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    if args.dry_run:
+        print("[main] Dry-run enabled; skipping YouTube upload and history update.", flush=True)
+        return 0
+
+    synth_override = os.getenv("CONTAINS_SYNTHETIC_MEDIA", "").strip().lower()
+    synth_flag = None if not synth_override else synth_override in {"1", "true", "yes"}
+    upload_thumb_flag = os.getenv("UPLOAD_THUMBNAIL", "true").strip().lower() in {"1", "true", "yes"}
+
+    print(f"[main] Uploading to YouTube with privacy='{args.privacy}'...", flush=True)
+    resp = upload_episode(
+        video_path=video_path,
+        episode=episode,
+        chapters_text=chapters_text,
+        thumbnail_path=thumb_path if upload_thumb_flag else None,
+        privacy_status=args.privacy,
+        contains_synthetic_media=synth_flag,
+    )
+    video_id = str(resp.get("id", ""))
+    print(f"[main] Uploaded! https://www.youtube.com/watch?v={video_id}", flush=True)
+
+    history = load_history(HISTORY_PATH)
+    history.append(
+        {
+            "video_id": video_id,
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "episode_id": episode.episode_id,
+            "title": episode.title,
+            "voice": voice_label,
+            "duration_sec": round(total_duration, 2),
+            "privacy_status": args.privacy,
+            "thumbnail_uploaded": bool(resp.get("thumbnail_uploaded", False)),
+            "sources_count": len(episode.sources),
+            "uploaded_at_utc": datetime.now(UTC).isoformat(),
+        }
+    )
+    save_history(history, HISTORY_PATH)
+    print(f"[main] Updated {HISTORY_PATH} ({len(history)} total uploads).", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

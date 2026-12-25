@@ -1,0 +1,354 @@
+[
+  {
+    "episode_id": "linus-torvalds-pragmatist",
+    "title": "How One Pragmatic Engineer Quietly Built Modern Computing",
+    "description": "In 1991, a 21-year-old student in Helsinki posted a modest note about a hobby operating system that would never be big or professional. Fourteen years later, after losing the tool managing the Linux kernel, he wrote Git in days. This is the quiet, factual story of why Linus Torvalds built the backbone of modern software by refusing to chase grand visions.",
+    "tags": [
+      "Linus Torvalds",
+      "Linux history",
+      "Git history",
+      "software engineering",
+      "computer science history",
+      "open source",
+      "operating systems",
+      "tech documentary"
+    ],
+    "category_id": "28",
+    "sources": [
+      {
+        "name": "History of Linux (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/History_of_Linux"
+      },
+      {
+        "name": "Git (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Git"
+      },
+      {
+        "name": "Original August 25, 1991 Usenet Post (History of Information)",
+        "url": "https://historyofinformation.com/detail.php?entryid=2000"
+      },
+      {
+        "name": "Linus Torvalds built Git in 10 days (ZDNET)",
+        "url": "https://www.zdnet.com/article/linus-torvalds-built-git-in-10-days-and-never-imagined-it-would-last-20-years/"
+      },
+      {
+        "name": "TED 2016: The mind behind Linux",
+        "url": "https://www.ted.com/talks/linus_torvalds_the_mind_behind_linux"
+      }
+    ],
+    "thumbnail": {
+      "headline": "NO ONE LIKE HIM",
+      "subline": "LINUX · GIT",
+      "wiki_page": "Linus Torvalds",
+      "media_queries": [
+        "Linus Torvalds portrait",
+        "Linus Torvalds LinuxCon"
+      ],
+      "focus_x_pct": 0.72
+    },
+    "contains_synthetic_media": false,
+    "chapters": [
+      {
+        "id": "ch01_hook",
+        "title": "The Pothole in Front of Him",
+        "pause_before_s": 0.0,
+        "beats": [
+          {
+            "id": "b01_open",
+            "kind": "portrait",
+            "narration": "Most famous stories in technology start with a pitch deck, a garage promise, and a founder predicting the next twenty years. This one starts with a student who just wanted his new computer to feel less frustrating.",
+            "wiki_page": "Linus Torvalds",
+            "media_queries": [
+              "Linus Torvalds"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b02_scale_hook",
+            "kind": "archival_photo",
+            "narration": "Today, nearly every cloud server on Earth, every machine on the world's top five hundred supercomputers list, and billions of Android phones quietly run on the kernel that student started. And most of the world's software teams collaborate using the second tool he wrote out of sheer impatience.",
+            "media_queries": [
+              "data center server racks",
+              "supercomputer server room"
+            ],
+            "motion": "pan_right"
+          },
+          {
+            "id": "b03_portland",
+            "kind": "portrait",
+            "narration": "No venture funding. No keynote hype cycle. Just Linus Torvalds, working out of a quiet home office in Oregon, still reviewing code decades after he started.",
+            "media_queries": [
+              "Linus Torvalds office",
+              "Linus Torvalds desk"
+            ],
+            "motion": "pull_out"
+          },
+          {
+            "id": "b04_ted_thesis",
+            "kind": "interview_clip",
+            "narration": "When he was asked on stage at TED whether he considers himself a visionary, his answer sounded almost absurdly plain.",
+            "quote_text": "I'm not a visionary. I'm an engineer. I want to fix the pothole that's right in front of me.",
+            "attribution": "Linus Torvalds · TED \"The mind behind Linux\" (Feb 2016)",
+            "audio_mode": "clip_only",
+            "wiki_page": "Linus Torvalds",
+            "media_queries": [
+              "Linus Torvalds TED",
+              "Linus Torvalds speaking"
+            ],
+            "clip": {
+              "archive_query": "Linus Torvalds TED"
+            },
+            "motion": "push_in"
+          }
+        ]
+      },
+      {
+        "id": "ch02_helsinki",
+        "title": "Helsinki, 1991",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b05_helsinki",
+            "kind": "archival_photo",
+            "narration": "To understand why that mindset worked so well, you have to go back to Helsinki in 1991. Linus was twenty-one years old, studying computer science at the University of Helsinki, spending his savings on an Intel 80386 PC.",
+            "wiki_page": "University of Helsinki",
+            "media_queries": [
+              "University of Helsinki main building",
+              "Helsinki 1990s"
+            ],
+            "motion": "pan_left"
+          },
+          {
+            "id": "b06_386",
+            "kind": "archival_photo",
+            "narration": "He was running Minix, a small educational system built for teaching operating systems. Minix was clever, but its licensing kept it restricted, and Linus wanted a terminal emulator that used his new 386 chip directly.",
+            "wiki_page": "Intel 80386",
+            "media_queries": [
+              "Intel 80386 processor",
+              "Intel 386 CPU"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b07_minix",
+            "kind": "portrait",
+            "narration": "Over the spring and summer of 1991, that little terminal experiment kept swallowing more tasks from the hardware: disk drivers, file systems, task switching. Without planning to, he had started writing an operating system kernel.",
+            "wiki_page": "Andrew S. Tanenbaum",
+            "media_queries": [
+              "Andrew Tanenbaum",
+              "Andrew S Tanenbaum"
+            ],
+            "motion": "pull_out"
+          },
+          {
+            "id": "b08_usenet",
+            "kind": "archival_photo",
+            "narration": "On August 25, 1991, he sent a short message to the comp dot os dot minix Usenet newsgroup. He wrote that he was building a free operating system, adding in parentheses: just a hobby, won't be big and professional like GNU.",
+            "quote_text": "I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones.",
+            "attribution": "Linus Torvalds · comp.os.minix Usenet post (Aug 25, 1991)",
+            "media_queries": [
+              "CRT computer terminal vintage",
+              "retro computer keyboard 1990s"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b09_v001",
+            "kind": "archival_photo",
+            "narration": "He wasn't even selling a grand vision in that post. He ended by asking strangers what they liked and disliked about Minix, promising nothing in return. By September 1991, Linux version zero point zero one appeared online at ten thousand two hundred and thirty-nine lines of code.",
+            "media_queries": [
+              "Linux kernel code",
+              "old IBM PC AT computer"
+            ],
+            "motion": "pan_right"
+          }
+        ]
+      },
+      {
+        "id": "ch03_scale",
+        "title": "How a Hobby Outgrew Everyone",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b10_gpl",
+            "kind": "archival_photo",
+            "narration": "What turned a bedroom project into infrastructure wasn't marketing. In 1992, Linus relicensed the kernel under the GNU General Public License version two. Suddenly anyone could read it, fix a bug, ship it on real hardware, and send the improvement back.",
+            "wiki_page": "GNU General Public License",
+            "media_queries": [
+              "Tux Linux penguin",
+              "Linux server"
+            ],
+            "motion": "pull_out"
+          },
+          {
+            "id": "b11_gnu_diagram",
+            "kind": "diagram",
+            "narration": "Crucially, Linus didn't rebuild everything alone. His kernel plugged straight into existing GNU tools like bash and the GCC compiler, turning a fragile hobby kernel into a complete working system.",
+            "attribution": "Linux kernel architecture · Wikimedia Commons",
+            "media_queries": [
+              "Linux kernel diagram",
+              "Linux kernel map architecture"
+            ],
+            "motion": "static"
+          },
+          {
+            "id": "b12_lieutenants",
+            "kind": "portrait",
+            "narration": "As thousands of engineers joined, Linus refused to become a corporate manager chasing slide decks. Instead, he trusted a small network of senior lieutenants like Greg Kroah-Hartman to review subsystems before patches ever reached him.",
+            "wiki_page": "Greg Kroah-Hartman",
+            "media_queries": [
+              "Greg Kroah-Hartman"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b13_top500",
+            "kind": "archival_photo",
+            "narration": "That quiet chain of trust scaled further than almost anyone predicted. By November 2017, every single machine on the TOP500 list of the world's fastest supercomputers ran Linux. And the same kernel lineage grew to over twenty-three million lines of code by 2018.",
+            "media_queries": [
+              "Oak Ridge Summit supercomputer",
+              "supercomputer cluster cabinets"
+            ],
+            "motion": "pan_left"
+          }
+        ]
+      },
+      {
+        "id": "ch04_bitkeeper",
+        "title": "April 2005: Losing the Tool",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b14_patches",
+            "kind": "archival_photo",
+            "narration": "Then came the second crisis nobody expected. By the early 2000s, managing thousands of Linux patches by email was breaking down. In 2002, the kernel adopted BitKeeper, a proprietary version control tool whose founder, Larry McVoy, gave open-source developers a free license.",
+            "media_queries": [
+              "early 2000s office computer programmer",
+              "software developer monitor desk"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b15_breakup",
+            "kind": "portrait",
+            "narration": "In April 2005, that truce collapsed. After developer Andrew Tridgell wrote a client attempting to interoperate with BitKeeper's protocol, BitMover revoked the free license. Overnight, the largest collaborative software project on the planet had no version control tool.",
+            "wiki_page": "Andrew Tridgell",
+            "media_queries": [
+              "Andrew Tridgell"
+            ],
+            "motion": "pull_out"
+          },
+          {
+            "id": "b16_nobitter",
+            "kind": "portrait",
+            "narration": "Typically, a moment like that ends in endless mailing-list blame games. Instead, Linus wrote a calm message telling contributors not to blame BitMover, saying Larry had genuinely tried to make it work. Then he looked at existing free tools and hated all of them.",
+            "wiki_page": "Linus Torvalds",
+            "media_queries": [
+              "Linus Torvalds interview",
+              "Linus Torvalds portrait 2005"
+            ],
+            "motion": "pan_right"
+          },
+          {
+            "id": "b17_three_sec",
+            "kind": "archival_photo",
+            "narration": "His complaint was brutally concrete. Some systems needed thirty seconds just to apply a single patch and update metadata. Synchronizing with fellow kernel maintainers could mean two hundred and fifty patches at once. Linus set one hard target: patching had to take under three seconds, and it had to prevent corruption by design.",
+            "media_queries": [
+              "stopwatch clock dark desk",
+              "typing keyboard dark room"
+            ],
+            "motion": "push_in"
+          }
+        ]
+      },
+      {
+        "id": "ch05_git",
+        "title": "Ten Days That Changed Software",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b18_april3",
+            "kind": "archival_photo",
+            "narration": "On April 3, 2005, immediately after releasing Linux 2.6.12-rc2, Linus stopped kernel work and started writing C code from scratch. Three days later, on April 6, he announced the new project. By April 7, Git was already tracking its own source code.",
+            "media_queries": [
+              "C programming source code terminal",
+              "Linux terminal code screen"
+            ],
+            "motion": "pan_left"
+          },
+          {
+            "id": "b19_dag",
+            "kind": "diagram",
+            "narration": "Its core idea was surprisingly small. Instead of storing messy patch histories on a central server, Git treated every snapshot as an immutable object hashed by its content, linked backward in a directed acyclic graph. If even one bit changed, the entire cryptographic chain noticed.",
+            "attribution": "Git object graph (commit, tree, blob) · Wikimedia Commons",
+            "media_queries": [
+              "Git data model diagram",
+              "Git object graph commit tree blob"
+            ],
+            "motion": "static"
+          },
+          {
+            "id": "b20_bench",
+            "kind": "archival_photo",
+            "narration": "On April 18, Git performed its first multi-branch merge. Eleven days later, on April 29, it was recording patches into the Linux kernel tree at 6.7 patches per second—far faster than his original three-second goal.",
+            "media_queries": [
+              "server motherboard circuit board",
+              "computer hardware closeup"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b21_junio",
+            "kind": "portrait",
+            "narration": "By June 16, 2005, Git managed the full Linux 2.6.12 release. And just over a month later, on July 26, Linus did something rare for famous founders: he handed Git maintainership over to contributor Junio Hamano, who shipped version 1.0 that December and still leads it.",
+            "wiki_page": "Junio Hamano",
+            "media_queries": [
+              "Junio Hamano"
+            ],
+            "motion": "pull_out"
+          }
+        ]
+      },
+      {
+        "id": "ch06_legacy",
+        "title": "Good Taste Over Hype",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b22_why_name",
+            "kind": "archival_photo",
+            "narration": "Even the name showed his refusal to sound important. Linus joked that Git was simply a random three-letter word no common Unix command used—either global information tracker when it worked, or a mild insult when it didn't. He didn't even assume it would survive forever.",
+            "wiki_page": "Git",
+            "media_queries": [
+              "Git command line terminal",
+              "software developer laptop code"
+            ],
+            "motion": "pan_right"
+          },
+          {
+            "id": "b23_philosophy",
+            "kind": "portrait",
+            "narration": "He once explained his entire engineering philosophy with a simple contrast: other people look at the stars and talk about where they want to go. Linus looks at the ground right ahead of him and fixes the pothole before anyone falls in.",
+            "wiki_page": "Linus Torvalds",
+            "media_queries": [
+              "Linus Torvalds LinuxCon",
+              "Linus Torvalds conference"
+            ],
+            "motion": "push_in"
+          },
+          {
+            "id": "b24_closing",
+            "kind": "archival_photo",
+            "narration": "Two tools built without venture money, without grand manifestos, and without trying to impress anyone outside a mailing list. And yet almost every piece of modern software still sits on top of them. Sometimes the future isn't built by the loudest visionary in the room—it's built by the one engineer who refuses to live with a broken tool.",
+            "media_queries": [
+              "modern server hall night lights",
+              "programmer working desk warm light"
+            ],
+            "motion": "pull_out",
+            "pause_after_s": 0.6
+          }
+        ]
+      }
+    ]
+  }
+]

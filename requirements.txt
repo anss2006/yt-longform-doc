@@ -1,0 +1,11 @@
+edge-tts>=7.0.0
+kokoro-onnx>=0.5.0
+soundfile>=0.12.1
+faster-whisper>=1.1.0
+pillow>=11.0.0
+numpy>=2.0.0
+requests>=2.32.0
+pydantic>=2.9.0
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.1
+google-genai>=3.8.0

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install system deps
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-ebgaramond fonts-inter fonts-liberation fonts-dejavu-core
+      - name: Install Python deps
+        run: pip install -r requirements.txt pytest ruff
+      - name: Lint with Ruff
+        run: ruff check src scripts tests
+      - name: Run unit tests
+        run: pytest -v

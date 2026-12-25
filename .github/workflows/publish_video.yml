@@ -1,0 +1,123 @@
+name: Publish Long-Form Documentary
+
+on:
+  schedule:
+    # Twice weekly: Tuesday & Friday at 22:17 UTC
+    # (~5:17 PM EST / 6:17 PM EDT, 2:17 PM PST / 3:17 PM PDT, 3:47 AM IST).
+    # Off-minute (:17) avoids GitHub Actions top-of-hour queue congestion.
+    - cron: "17 22 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render video & thumbnail artifact without uploading to YouTube"
+        required: false
+        type: boolean
+        default: true
+      privacy_status:
+        description: "Override upload privacy (private, unlisted, public)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - private
+          - unlisted
+          - public
+        default: ""
+      episode_id:
+        description: "Optional episode_id from episodes/library.json"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-longform-doc-publish
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg and editorial fonts
+        timeout-minutes: 4
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          APT_OPTS=(-o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=3)
+          sudo apt-get "${APT_OPTS[@]}" update -qq
+          sudo apt-get "${APT_OPTS[@]}" install -y --no-install-recommends ffmpeg fonts-ebgaramond fonts-inter fonts-liberation fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Kokoro TTS & Whisper models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/huggingface
+          key: tts-models-v1-kokoro-fp16-whisper-tiny-en
+
+      - name: Render and publish documentary
+        env:
+          PYTHONUNBUFFERED: "1"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PRIVACY_STATUS: ${{ inputs.privacy_status || vars.PRIVACY_STATUS || 'private' }}
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || '' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '+2%' }}
+          CONTAINS_SYNTHETIC_MEDIA: ${{ vars.CONTAINS_SYNTHETIC_MEDIA || 'false' }}
+          UPLOAD_THUMBNAIL: ${{ vars.UPLOAD_THUMBNAIL || 'true' }}
+          USE_GEMINI_SCRIPTS: ${{ vars.USE_GEMINI_SCRIPTS || 'false' }}
+        run: |
+          ARGS=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ -n "${{ inputs.episode_id }}" ]; then
+            ARGS+=(--episode-id "${{ inputs.episode_id }}")
+          fi
+          python -u -m src.main "${ARGS[@]}"
+
+      - name: Save rendered video, thumbnail, and manifest artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentary-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            output/*.jpg
+            output/*.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit updated upload history
+        if: success() && inputs.dry_run != true
+        run: |
+          if git diff --quiet state/history.json; then
+            echo "No history changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/history.json
+          git commit -m "chore: log published documentary [skip ci]"
+          git push

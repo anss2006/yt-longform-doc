@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from src.episodes import format_chapters, load_library, select_next_episode
+from src.schema import BeatTiming
+from src.tts import strip_tts_tags
+
+
+def test_library_episodes_valid_and_unique() -> None:
+    library = load_library(Path("episodes/library.json"))
+    assert len(library) >= 1
+    seen_ids: set[str] = set()
+    for ep in library:
+        assert ep.episode_id not in seen_ids
+        seen_ids.add(ep.episode_id)
+        assert len(ep.title) <= 100
+        assert "#shorts" not in ep.title.lower()
+        assert len(ep.chapters) >= 3
+        total_words = sum(
+            len(strip_tts_tags(b.narration or b.quote_text).split()) for _, _, b in ep.all_beats()
+        )
+        assert 650 <= total_words <= 1250, f"{ep.episode_id} word count outside 5-7 min range: {total_words}"
+        assert all(s.url.startswith("https://") for s in ep.sources)
+
+
+def test_select_next_episode_skips_history(tmp_path: Path) -> None:
+    lib = load_library(Path("episodes/library.json"))
+    hist = tmp_path / "history.json"
+    hist.write_text(f'[{{"episode_id": "{lib[0].episode_id}"}}]', encoding="utf-8")
+    picked = select_next_episode(use_gemini=False, library_path=Path("episodes/library.json"), history_path=hist)
+    assert picked.episode_id == lib[0].episode_id  # recycles cleanly when only 1 episode exists
+
+
+def test_format_chapters_starts_at_zero_and_skips_short() -> None:
+    timings = [
+        BeatTiming(
+            beat_id="b1",
+            chapter_index=0,
+            chapter_title="Opening",
+            start=0.0,
+            end=25.0,
+            speech_start=0.0,
+            speech_end=24.5,
+            audio_path="a.wav",
+            audio_source="tts",
+        ),
+        BeatTiming(
+            beat_id="b2",
+            chapter_index=1,
+            chapter_title="Too Short",
+            start=25.0,
+            end=30.0,
+            speech_start=25.0,
+            speech_end=29.5,
+            audio_path="b.wav",
+            audio_source="tts",
+        ),
+        BeatTiming(
+            beat_id="b3",
+            chapter_index=2,
+            chapter_title="Origins",
+            start=30.0,
+            end=95.0,
+            speech_start=30.0,
+            speech_end=94.0,
+            audio_path="c.wav",
+            audio_source="tts",
+        ),
+        BeatTiming(
+            beat_id="b4",
+            chapter_index=3,
+            chapter_title="Legacy",
+            start=95.0,
+            end=200.0,
+            speech_start=95.0,
+            speech_end=199.0,
+            audio_path="d.wav",
+            audio_source="tts",
+        ),
+    ]
+    text = format_chapters(timings)
+    assert text.startswith("0:00 Opening\n")
+    assert "Too Short" not in text
+    assert "0:30 Origins" in text
+    assert "1:35 Legacy" in text
