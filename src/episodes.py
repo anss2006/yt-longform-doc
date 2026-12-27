@@ -61,10 +61,9 @@ Visual pacing rules (cut every 3.5-5.5 seconds — NO static 16-second holds!):
   - 'portrait' (engineers/researchers; treatment 'bw_archival' for historical moments, 'reframe_tight' for second cut)
   - 'archival_photo' (vintage hardware, campuses, supercomputers)
   - 'diagram' (real open schematics/paper figures, cite attribution)
-  - 'text_document' (authentic plain-text email/Usenet/README excerpt with highlight_substr)
-  - 'terminal_snippet' (raw chrome-free dark monospace code/log lines)
-  - 'editorial_stat' (ONE stark number/date/contrast on obsidian, e.g. '30s -> 3s' or '500 / 500')
-  - 'broll_video' (literal landscape footage only; avoid generic filler)
+  - 'broll_video' (PRIORITIZE real moving landscape footage; literal queries, never generic filler)
+  - 'text_document' (use sparingly — at most 1-2 genuine primary-source email/Usenet/README excerpts per episode)
+  - NEVER emit 'editorial_stat' black-box stat cards or fake 'terminal_snippet' slides (explicitly rejected as AI slop)
   - 'interview_clip' (only for verified CC/public-domain direct_url with start_s/end_s, or fallback portrait)
 - Never invent non-existent direct_url or direct_image_url values; leave them blank unless verified via search.
 - Return valid JSON matching the provided Episode schema."""
