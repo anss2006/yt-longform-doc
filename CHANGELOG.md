@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-27 — V4 Fixes (Resolving All 4 `ksCYg7ceSBs` Review Issues)
+
+- **Clip Tail Cut-Offs (`episodes/library.json`, `src/audio_mix.py`, `src/renderer.py`):**
+  - Extended `end_s` on all 3 CC BY 3.0 Linus keynote clips (`b04`: `1726.35 → 1727.55`, `b10`: `727.55 → 728.95`, `b19`: `1742.55 → 1743.55`) so every final spoken word finishes with clean room tone.
+  - Changed clip audio fades from symmetric `85ms` to asymmetric `35ms` in / `20ms` out in `build_master_audio()`.
+  - Disabled `0.22s` chapter `dip_out` fade-to-black on `clip_only` interview beats in `src/renderer.py`.
+- **Spoken Year Pronunciation (`src/tts.py`):**
+  - Added `normalize_tts_years()` inside `_beat_tts_text()` so Kokoro/Edge/Gemini read 4-digit years naturally (`1991` → `"nineteen ninety-one"`, `2005` → `"two thousand and five"`, `2017` → `"twenty seventeen"`) while keeping clean numerals in `beat.narration` for subtitles.
+- **Eliminated Synthetic AI-Slop Slides (`episodes/library.json`, `src/episodes.py`):**
+  - Removed all `12 editorial_stat` and `4 terminal_snippet` slides (`18/50` → `2/50` genuine primary-source `text_document` shots) and replaced repeated Wikimedia portraits with literal landscape `broll_video` (`22/50 = 44%` real moving footage).
+  - Updated `_generate_with_gemini()` prompt in `src/episodes.py` to ban `editorial_stat` and `terminal_snippet` slides in future live-generated scripts.
+- **Chapter-Boundary Audio Polish (`src/audio_mix.py`, `src/tts.py`):**
+  - Attenuated `_add_chapter_hit()` from `amp=0.048` to a subtle `amp=0.011` warm swell.
+  - Added `1.8s` cosine crossfades between chapter mood spans in `generate_documentary_underscore()`, cosine-eased silence drops, and gentler `0.28s` / `45%` speech ducking.
+  - Removed single-pass `loudnorm` from `extract_clip_audio()` and upgraded `build_master_audio()` to **two-pass linear `loudnorm`** (`-14 LUFS`) to eliminate volume pumping after silence.
+  - Added `_snap_cut_to_silence_trough()` + `6ms` edge micro-fades in `src/tts.py`, and preferred chapter boundaries in `_partition_narration_chunks()`.
+- **Config & Pacing Alignment (`.env.example`, `.github/workflows/publish_video.yml`, `src/tts.py`):**
+  - Aligned `.env.example` (`GEMINI_TTS_VOICE=Orus`, `TTS_RATE=+4%`) and tuned default `TTS_RATE` from `+8%` to `+4%` to keep runtime in the `5:00–6:30` target.
+
 ## 2026-12-27 — V3 Kokoro Private Upload Review (`ksCYg7ceSBs`, Run `52128766594`)
 Run `52128766594` (commit `18229f2`) succeeded in `10m44s` (`4.56 min` / `273.75s`, `50` shots, `5.48s` avg/shot, `64.06 MB`, `83 KB` thumb, single voice `kokoro-82m:am_fenrir+am_michael`, all 3 `CC BY 3.0` clips via HTTP range-seek). User review flagged 4 issues — all root-caused and documented in [`README.md`](README.md) §2 for handoff:
 - **Clip cut-offs (verified vs `output/qa/k1_transcript.txt`):** `b04_real_clip_plodding` (`1726.35` vs `1726.9`, ~0.55s early — cuts *"announcements"*), `b10_real_clip_taste` (`727.55` vs `728.3`, ~0.75s early), `b19_real_clip_predict` (`1742.55` vs `1742.9`, ~0.35s early). Compounded by `0.085s` clip fade-out (`src/audio_mix.py:281`) and `0.22s` chapter dip-to-black (`src/renderer.py:658`).
