@@ -77,7 +77,7 @@ TECH_STOP_WORDS = {
 
 @dataclass
 class BeatMedia:
-    kind: Literal["video", "image"]
+    kind: Literal["video", "image", "artifact"]
     path: Path
     source: str
     credit: str = ""
@@ -88,6 +88,7 @@ class BeatMedia:
     crop_y_pct: float = 0.36
     start_s: float = 0.0
     end_s: float | None = None
+    already_trimmed: bool = False
 
 
 def _http_get_json(url: str, params: dict | None = None, timeout: int = 14) -> dict:
@@ -382,10 +383,17 @@ def _search_wikimedia_commons(
                 "srlimit": 18,
             },
         )
+        q_tokens = [
+            tok
+            for tok in "".join(c if c.isalnum() else " " for c in query.lower()).split()
+            if len(tok) >= 3 and tok not in TECH_STOP_WORDS and tok not in {"portrait", "photo", "image"}
+        ]
         titles = [str(item.get("title", "")) for item in search.get("query", {}).get("search", [])]
         exts = (".jpg", ".jpeg", ".png", ".svg") if is_diagram else (".jpg", ".jpeg", ".png")
         titles = [t for t in titles if t and t.lower().endswith(exts)]
         titles = [t for t in titles if not any(b in t.lower() for b in bad_words)]
+        if not is_diagram and q_tokens:
+            titles = [t for t in titles if _wiki_result_is_relevant(t.replace("File:", ""), "", q_tokens)]
         if not titles:
             return None
 
@@ -778,10 +786,12 @@ def _search_pixabay_video_directed(
     out_path: Path,
     used_urls: set[str],
     visual_goal: str = "",
+    used_authors: set[str] | None = None,
 ) -> BeatMedia | None:
     api_key = os.getenv("PIXABAY_API_KEY", "").strip()
     if not api_key or not queries:
         return None
+    authors = used_authors if used_authors is not None else set()
     seen_pages: set[str] = set()
     pooled: list[dict] = []
     for q_rank, query in enumerate(queries[:3]):
@@ -803,7 +813,10 @@ def _search_pixabay_video_directed(
 
         for hit in hits:
             page_url = str(hit.get("pageURL", ""))
+            author = str(hit.get("user", "Pixabay")).strip()
             if not page_url or page_url in used_urls or page_url in seen_pages:
+                continue
+            if author and author.lower() in authors:
                 continue
             dur = int(hit.get("duration", 0))
             if dur < 4 or dur > 90:
@@ -829,7 +842,7 @@ def _search_pixabay_video_directed(
                     "link": str(best["url"]),
                     "preview_url": str(preview.get("url") or best["url"]),
                     "page_url": page_url,
-                    "author": str(hit.get("user", "Pixabay")),
+                    "author": author,
                     "w": int(best.get("width", 0)),
                     "h": int(best.get("height", 0)),
                     "dur": dur,
@@ -864,6 +877,8 @@ def _search_pixabay_video_directed(
         if _stream_download_video(pick["link"], out_path):
             used_urls.add(pick["page_url"])
             used_urls.add(pick["link"])
+            if pick["author"]:
+                authors.add(pick["author"].lower())
             return BeatMedia(kind="video", path=out_path, source="Pixabay", credit=pick["author"])
     finally:
         shutil.rmtree(probe_dir, ignore_errors=True)
@@ -901,6 +916,59 @@ def _search_pixabay_photo(query: str, out_path: Path, used_urls: set[str]) -> Be
     return None
 
 
+def _range_extract_remote_video(
+    url: str,
+    out_path: Path,
+    start_s: float = 0.0,
+    end_s: float | None = None,
+    timeout: int = 45,
+) -> bool:
+    """Pull only a short [start_s, end_s] slice from a CC/PD remote video via FFmpeg HTTP range requests."""
+    if end_s is None or end_s <= start_s or (end_s - start_s) > 45.0:
+        return False
+    dur = end_s - start_s
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(".range.mp4")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-user_agent",
+        USER_AGENT,
+        "-ss",
+        f"{start_s:.3f}",
+        "-i",
+        url,
+        "-t",
+        f"{dur:.3f}",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "20",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "160k",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        str(tmp),
+    ]
+    try:
+        subprocess.run(cmd, check=True, timeout=timeout)
+        if tmp.exists() and tmp.stat().st_size > 20_000:
+            tmp.replace(out_path)
+            return True
+    except Exception as exc:
+        print(f"[media] Remote range-seek clip skipped ({exc})", flush=True)
+    tmp.unlink(missing_ok=True)
+    return False
+
+
 def _resolve_clip_source(clip: ClipSource | None, out_stem: Path, used_urls: set[str]) -> BeatMedia | None:
     if clip is None:
         return None
@@ -917,6 +985,20 @@ def _resolve_clip_source(clip: ClipSource | None, out_stem: Path, used_urls: set
                 end_s=clip.end_s,
             )
     if clip.direct_url:
+        if clip.end_s is not None and clip.end_s > clip.start_s and (clip.end_s - clip.start_s) <= 45.0:
+            dest = out_stem.with_suffix(".mp4")
+            if _range_extract_remote_video(clip.direct_url, dest, start_s=clip.start_s, end_s=clip.end_s):
+                used_urls.add(f"{clip.direct_url}@{clip.start_s:.1f}-{clip.end_s:.1f}")
+                return BeatMedia(
+                    kind="video",
+                    path=dest,
+                    source="Direct Range Clip",
+                    credit=clip.direct_url[:64],
+                    has_audio=_has_audio_stream(dest),
+                    start_s=0.0,
+                    end_s=clip.end_s - clip.start_s,
+                    already_trimmed=True,
+                )
         ext = Path(clip.direct_url.split("?")[0]).suffix or ".mp4"
         dest = out_stem.with_suffix(ext)
         if _stream_download_video(clip.direct_url, dest):
@@ -944,47 +1026,79 @@ def _resolve_clip_source(clip: ClipSource | None, out_stem: Path, used_urls: set
     return None
 
 
-def fetch_beat_media(beat: Beat, out_stem: Path, used_urls: set[str]) -> BeatMedia | None:
-    """Resolve the best authentic 16:9 asset matching the beat kind and spoken line."""
-    is_diagram = beat.kind == "diagram"
-    queries = [q for q in beat.media_queries if q.strip()]
+def fetch_shot_media(
+    shot,
+    out_stem: Path,
+    used_urls: set[str],
+    used_authors: set[str] | None = None,
+    url_cache: dict[str, Path] | None = None,
+) -> BeatMedia | None:
+    """Resolve the best authentic 16:9 asset for a single editorial Shot (zero random award-photo leaks)."""
+    if shot.kind in {"text_document", "terminal_snippet", "editorial_stat"}:
+        return BeatMedia(kind="artifact", path=out_stem, source="Editorial Artifact", credit=shot.attribution)
+
+    is_diagram = shot.kind == "diagram"
+    queries = [q for q in shot.media_queries if q.strip()]
+    authors = used_authors if used_authors is not None else set()
+    cache = url_cache if url_cache is not None else {}
 
     # 1) Real video clips for interview_clip and broll_video
-    if beat.kind == "interview_clip":
-        clip_media = _resolve_clip_source(beat.clip, out_stem, used_urls)
+    if shot.kind == "interview_clip":
+        clip_media = _resolve_clip_source(shot.clip, out_stem, used_urls)
         if clip_media is not None:
             return clip_media
-        # Graceful fallback: portrait/photo of the speaker so CI never fails or uses fake footage.
 
-    if beat.kind == "broll_video":
-        clip_media = _resolve_clip_source(beat.clip, out_stem, used_urls)
+    if shot.kind == "broll_video":
+        clip_media = _resolve_clip_source(shot.clip, out_stem, used_urls)
         if clip_media is not None:
             return clip_media
         for q in queries:
             pv = _search_pexels_video(q, out_stem.with_suffix(".mp4"), used_urls)
             if pv is not None:
                 return pv
-        px = _search_pixabay_video_directed(queries, out_stem.with_suffix(".mp4"), used_urls, beat.visual_goal)
+        px = _search_pixabay_video_directed(
+            queries,
+            out_stem.with_suffix(".mp4"),
+            used_urls,
+            shot.visual_goal,
+            used_authors=authors,
+        )
         if px is not None:
             return px
         for q in queries:
             wv = _search_wikimedia_commons_video(q, out_stem.with_suffix(".webm"), used_urls)
             if wv is not None:
                 return wv
+        if not shot.direct_image_url and not shot.wiki_page:
+            return None
 
-    # 2) Direct verified image/diagram URL
-    if beat.direct_image_url and beat.direct_image_url not in used_urls:
+    # 2) Direct verified image/diagram URL (supports intentional wide->tight reframes via url_cache)
+    if shot.direct_image_url:
+        cached = cache.get(shot.direct_image_url)
+        if cached is not None and cached.exists():
+            return BeatMedia(
+                kind="image",
+                path=cached,
+                source="Direct Image (Reframe)",
+                credit=shot.attribution,
+                is_diagram=is_diagram,
+                bg_hex=shot.diagram_bg or (sample_edge_bg_hex(cached) if is_diagram else ""),
+                crop_x_pct=shot.crop_x_pct,
+                crop_y_pct=shot.crop_y_pct,
+            )
         target = out_stem.with_suffix(".png" if is_diagram else ".jpg")
-        if _download_valid_image(beat.direct_image_url, target, is_diagram=is_diagram):
-            used_urls.add(beat.direct_image_url)
+        if _download_valid_image(shot.direct_image_url, target, is_diagram=is_diagram):
+            used_urls.add(shot.direct_image_url)
+            cache[shot.direct_image_url] = target
             return BeatMedia(
                 kind="image",
                 path=target,
                 source="Direct Image",
-                credit=beat.attribution or beat.direct_image_url[:60],
+                credit=shot.attribution or shot.direct_image_url[:60],
                 is_diagram=is_diagram,
-                bg_hex=beat.diagram_bg or (sample_edge_bg_hex(target) if is_diagram else ""),
-                crop_y_pct=0.28 if beat.kind == "portrait" else 0.40,
+                bg_hex=shot.diagram_bg or (sample_edge_bg_hex(target) if is_diagram else ""),
+                crop_x_pct=shot.crop_x_pct,
+                crop_y_pct=shot.crop_y_pct,
             )
 
     # 3) Diagram search prefers Wikimedia Commons schematics & open figures
@@ -992,20 +1106,20 @@ def fetch_beat_media(beat: Beat, out_stem: Path, used_urls: set[str]) -> BeatMed
         for q in queries:
             dm = _search_wikimedia_commons(q, out_stem, used_urls, is_diagram=True)
             if dm is not None:
-                if beat.diagram_bg:
-                    dm.bg_hex = beat.diagram_bg
+                if shot.diagram_bg:
+                    dm.bg_hex = shot.diagram_bg
                 return dm
-        if beat.wiki_page:
-            wp = _search_wikipedia_pageimage(beat.wiki_page, out_stem, used_urls, is_diagram=True)
+        if shot.wiki_page:
+            wp = _search_wikipedia_pageimage(shot.wiki_page, out_stem, used_urls, is_diagram=True)
             if wp is not None:
-                if beat.diagram_bg:
-                    wp.bg_hex = beat.diagram_bg
+                if shot.diagram_bg:
+                    wp.bg_hex = shot.diagram_bg
                 return wp
 
     # 4) Portraits & archival photos: Wikimedia Commons landscape + Wikipedia pageimage
-    prefer_portrait = beat.kind in {"portrait", "interview_clip"}
-    if beat.wiki_page and beat.kind in {"portrait", "interview_clip", "archival_photo"}:
-        wp = _search_wikipedia_pageimage(beat.wiki_page, out_stem, used_urls, is_diagram=False)
+    prefer_portrait = shot.kind in {"portrait", "interview_clip"}
+    if shot.wiki_page and shot.kind in {"portrait", "interview_clip", "archival_photo"}:
+        wp = _search_wikipedia_pageimage(shot.wiki_page, out_stem, used_urls, is_diagram=False)
         if wp is not None:
             return wp
 
@@ -1025,7 +1139,11 @@ def fetch_beat_media(beat: Beat, out_stem: Path, used_urls: set[str]) -> BeatMed
             if pimg is not None:
                 return pimg
 
-    # Last-resort reuse of wiki_page image if already used on an earlier shot (never blank!).
-    if beat.wiki_page:
-        return _search_wikipedia_pageimage(beat.wiki_page, out_stem, used_urls, is_diagram=is_diagram, allow_reuse=True)
+    if shot.wiki_page:
+        return _search_wikipedia_pageimage(shot.wiki_page, out_stem, used_urls, is_diagram=is_diagram, allow_reuse=True)
     return None
+
+
+def fetch_beat_media(beat: Beat, out_stem: Path, used_urls: set[str]) -> BeatMedia | None:
+    """Backward-compatible helper resolving the first shot of a Beat."""
+    return fetch_shot_media(beat.resolved_shots()[0], out_stem, used_urls)

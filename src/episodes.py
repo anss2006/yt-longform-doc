@@ -39,22 +39,33 @@ def _generate_with_gemini(used_ids: set[str]) -> Episode | None:
     client = genai.Client(api_key=api_key, http_options={"timeout": 120_000})
 
     avoid = ", ".join(sorted(used_ids)[-30:]) if used_ids else "none"
-    prompt = f"""You write calm, deeply researched 5-to-7-minute YouTube mini-documentaries (16:9 widescreen)
-about the engineers, researchers, breakthroughs, and hidden history behind technology and AI.
+    prompt = f"""You write gripping, high-retention 5-to-6-minute YouTube tech documentaries (16:9 widescreen)
+about the engineers, high-stakes crises, and breakthroughs behind modern computing and AI.
 Pick ONE compelling, globally understandable, advertiser-safe subject.
 Avoid episodes already covered: {avoid}.
 
-Editorial rules:
-- Accuracy first: verify every date, number, paper, and quote with Google Search. Never fabricate quotes.
-- Style: restrained, human storytelling (like a quiet Netflix tech mini-doc). No hype, no clickbait filler, no emojis.
-- Length: 820 to 1,000 spoken words across 5 to 7 chapters (~5.5 to 6.5 minutes at calm documentary pace).
-- Every beat matches ONE visual moment (~4-10 seconds):
-  - 'portrait' for engineers/researchers (set wiki_page and specific media_queries)
-  - 'archival_photo' for vintage hardware, offices, universities, launch events
-  - 'diagram' for real open technical figures/paper schematics (cite attribution)
-  - 'broll_video' for literal landscape real-world footage matching the sentence (zero generic abstract filler)
-  - 'interview_clip' only when referencing a real verified talk/quote (set quote_text and attribution;
-    also set wiki_page as fallback in case the clip isn't bundled locally)
+Storytelling rules (critical — zero boring Wikipedia tone!):
+- Open IN MEDIA RES at a concrete crisis, failure, or impossible deadline — never chronological birth/college intros.
+- Rhythm: mix short punchy 4-8 word sentences with vivid narrative lines. Use open curiosity loops every 45 seconds.
+- Include dry wit, ironic contrasts, concrete numbers, and human stakes. Never fabricate quotes, dates, or stats.
+- Verify every date, number, paper, and quote with Google Search.
+- Target 760 to 880 spoken words across 5 to 6 chapters (~5 to 6 minutes). Assign each chapter a mood:
+  'tension', 'curious', 'build', 'resolve', or 'calm'.
+- Use silence_before_s (0.3-0.6) right before shocking reveals or key quotes.
+- Put inline vocal cues (<short pause>, <breath>) and stress caps ONLY inside tts_text, keeping narration clean.
+
+Visual pacing rules (cut every 3.5-5.5 seconds — NO static 16-second holds!):
+- Each Beat MUST define 2 to 4 sub-beat `shots` with relative `fraction` weights covering every new
+  noun, number, or twist.
+- Shot kinds (zero AI slop, zero floating cards/boxes):
+  - 'portrait' (engineers/researchers; treatment 'bw_archival' for historical moments, 'reframe_tight' for second cut)
+  - 'archival_photo' (vintage hardware, campuses, supercomputers)
+  - 'diagram' (real open schematics/paper figures, cite attribution)
+  - 'text_document' (authentic plain-text email/Usenet/README excerpt with highlight_substr)
+  - 'terminal_snippet' (raw chrome-free dark monospace code/log lines)
+  - 'editorial_stat' (ONE stark number/date/contrast on obsidian, e.g. '30s -> 3s' or '500 / 500')
+  - 'broll_video' (literal landscape footage only; avoid generic filler)
+  - 'interview_clip' (only for verified CC/public-domain direct_url with start_s/end_s, or fallback portrait)
 - Never invent non-existent direct_url or direct_image_url values; leave them blank unless verified via search.
 - Return valid JSON matching the provided Episode schema."""
 

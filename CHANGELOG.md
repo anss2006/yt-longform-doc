@@ -1,4 +1,45 @@
-# Changelog & Decision Log
+# Changelog
+
+## 2026-12-27 — V3 Master Editor Polish (Cinema-Grade Documentary Craft)
+Following deep study of pro documentary editing craft (saved as reusable `documentary-editing` skill) and a **full visual audit of all 29 photo/diagram shots**, upgraded every craft layer to eliminate any automated/AI-slop feel:
+- **Full 29-Shot Visual Audit Fixes (`episodes/library.json`):**
+  - Removed inappropriate 2004 dunk-tank photo (`s14_linus_2004`) → replaced with Computer History Museum IBM PC (`CC BY 2.0`).
+  - Removed `s06_linus_2025` (had `"Click and drag to make a selection"` screenshot overlay) → replaced with `Berzelius_AI.jpg` Linux supercomputer cluster (`CC BY-SA 4.0`).
+  - Fixed `s19_greg_bw` forehead/eye crop (`crop_y_pct: 0.04`).
+  - Replaced 3 fan-selfie/autograph shots (`s31`, `s35`, `s38`) with Tekniska museet IBM 5150 (`CC BY 4.0`), Oak Ridge Summit racks (`CC BY 2.0`), and LinuxCon Europe stage frame (`CC BY-SA 4.0`).
+  - Removed duplicate vertical-sidebar cold-open shot (`s03`) and replaced with punchier `ZERO BACKUPS` stat + horizontal stage portrait.
+- **Word-Anchored Pre-Lapped Cuts (`src/schema.py`, `src/renderer.py`):**
+  - Added `anchor_phrase` on `Shot` so `allocate_shot_spans()` locks visual cuts **~70ms ahead of the exact spoken Whisper keyword syllable** instead of blind equal fractions.
+- **Live Animated Primary-Source Artifacts (`src/artifacts.py`, `src/renderer.py`):**
+  - Layered `text_document` with **feathered left-to-right marker highlight sweep** via tight bounding-box FFmpeg `geq` alpha wipe (`~50×` faster than full-frame `geq`).
+  - Layered `terminal_snippet` with **progressive narration-synced line-by-line reveals** (`0.14s` fades).
+  - Layered `editorial_stat` with subtle fade-in + **center-outward antique gold hairline wipe**.
+- **Cohesive Lifted-Black Film Color Grade & Multi-Cam Interview Punch-In (`src/renderer.py`):**
+  - Applied shared "Correct → Match → Look" curve across all mixed archival photos (lifted shadow floor `9–12/255`, softened highlights, muted cohesion `0.86`, radial optical vignette) + warm matte cotton paper vignette.
+  - Added normalized `video_crop_box` framing Linus's 3 real `CC BY 3.0` keynote clips as an intimate **Camera B medium close-up**.
+- **Restrained Tactile Micro-Foley & J-Cut Fades (`src/audio_mix.py`, `src/main.py`):**
+  - Added subtle `-27` to `-32 dBFS` physical foley (`paper` brush on documents, quiet `tick` per terminal line reveal, soft `stat` thump) + smoother `85ms` J-cut room-tone fades on real interview clips.
+- **Skill Saved:** Created reusable `documentary-editing` skill capturing pacing, word-anchoring, color matching, animated artifact, multi-cam framing, micro-foley, and mandatory visual QA gates.
+
+## 2026-12-27 — V2 Documentary Quality Overhaul (Fixing V1 `v46Ae1TTymI` Feedback)
+After inspecting the first live private upload (`v46Ae1TTymI`) and user feedback ("boring visuals/editing/script, sleepy AI voice, mid-video voice switch"), rebuilt the storytelling, voice, visual pacing, editing, and audio scoring layers:
+- **Single-Voice Expressive TTS (`src/tts.py`):**
+  - Root cause of V1 voice switch: chapter-batched 6 calls hit Gemini Free Tier `10 RPD` on chapter 6 and silently switched to `kokoro-82m` mid-video; V1 `style` prompt asked for `"quiet... zero hype"`, flattening delivery.
+  - V2 synthesizes ALL narration in **1–2 calls max per episode** (`MAX_WORDS_PER_GEMINI_CALL = 480`, fitting comfortably under Free Tier 10 RPD and 16,384 output token limits) using `gemini-3.8-flash-tts` (`Orus`, configurable via `GEMINI_TTS_VOICE`) with a **short constant engaging storyteller `style`** (per official Gemini 3.8 TTS consistency docs) and optional `tts_text` inline vocal tags (`<breath>`, `<short pause>`, `<chuckle>`).
+  - **Atomic single-voice fallback:** If any Gemini call fails, partial audio is discarded and the ENTIRE narration re-synthesizes on one fallback engine (`TTS_STRICT_GEMINI=true` aborts instead). Zero mixed-voice videos possible.
+- **Sub-Beat Rapid Cutting & Editorial Artifacts (`src/schema.py`, `src/artifacts.py`, `src/renderer.py`):**
+  - Upgraded from `24 beats × 16.5s/shot` slideshow to **sub-beat `Shot` cuts (~4.5–5.8s/shot)** with cosine ease-in-out `zoompan`, `reframe_tight` punch-ins, `bw_archival` / `muted_warm` grading, gentle diagram motion, and subtle `0.22s` dip-to-black transitions **only** at chapter boundaries.
+  - Added zero-AI-slop artifact renderers: `text_document` (raw cotton-paper Usenet post & dark README with highlight wash), `terminal_snippet` (chrome-free dark monospace console), `editorial_stat` (stark obsidian figure/contrast), and feathered fading `era_stamp` overlays.
+  - Updated `src/subtitles.py` for per-shot `SubtitleDark`/`CreditDark` flips when cutting mid-beat onto light paper/diagrams.
+- **Real `CC BY 3.0` Interview Clips & Strict Media Filtering (`src/media.py`):**
+  - Added `_range_extract_remote_video()` using FFmpeg HTTP range-seek to pull real 1080p Linus Torvalds speaking slices directly from Wikimedia Commons (`Keynote: Linus Torvalds with Dirk Hohndel`, Dec 2023, `CC BY 3.0`) in ~9s with zero `yt-dlp` bot-blocks and zero 131 MB downloads.
+  - Added `url_cache` so intentional wide → tight reframes reuse local assets instantaneously.
+  - Fixed `broll_video` leak that pulled `Outstanding Achievement- Janice Shepherd` on V1 (`b21_junio`): enforced `_wiki_result_is_relevant` on Commons photo titles, stopped generic broll fallback to unrelated Commons photos, and deduplicated Pixabay authors (`used_authors`).
+- **Act-Based Dynamic Scoring (`src/audio_mix.py`):**
+  - Replaced flat constant sine drone with chapter mood scoring (`tension` sub pulse, `build`, `curious` felt-piano tones, `resolve`), muffled sub-130Hz chapter pivot hits, and dramatic silence drops (`silence_before_s`) before reveals & real clips.
+- **Pilot Episode Rewrite (`episodes/library.json`):**
+  - Rewrote `linus-torvalds-pragmatist` with an **in media res April 2005 crisis cold open**, dry wit (`Freax → Linux` verified from *Just for Fun*, Git README quote), 3 real `CC BY 3.0` Linus speaking clips, verified peacetime `Helsinki Old Student House` photo (replaced 1944 bombing smoke caught in visual QA), solo portrait thumbnail (replaced busy 3-person IEEE photo caught in visual QA), and 49 rapid editorial shots (~5.15 min).
+- **Verification:** `ruff check src scripts tests` passed; `pytest -v` updated with single-voice atomic fallback, chunking, tag-stripping, silence-drop, artifact, and multi-shot smoke tests. QA contact sheets inspected visually.
 
 Human- and AI-readable log of architectural choices, design constraints, and notable updates.
 

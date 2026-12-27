@@ -10,11 +10,42 @@ from src.subtitles import build_subtitle_cues, hex_luminance, write_ass_subtitle
 
 
 def test_underscore_gentle_and_finite() -> None:
-    bed = generate_documentary_underscore(duration=2.0, seed=11)
-    assert bed.shape == (SAMPLE_RATE * 2, 2)
+    timings = [
+        BeatTiming(
+            beat_id="t1",
+            chapter_index=0,
+            chapter_title="Crisis",
+            chapter_mood="tension",
+            start=0.0,
+            end=2.0,
+            speech_start=0.1,
+            speech_end=1.8,
+            audio_path="a.wav",
+            audio_source="tts",
+        ),
+        BeatTiming(
+            beat_id="t2",
+            chapter_index=1,
+            chapter_title="Reveal",
+            chapter_mood="resolve",
+            start=2.0,
+            end=4.5,
+            speech_start=2.7,
+            speech_end=4.2,
+            silence_before_s=0.6,
+            audio_path="b.wav",
+            audio_source="tts",
+        ),
+    ]
+    bed = generate_documentary_underscore(duration=4.5, seed=11, beat_timings=timings)
+    assert bed.shape == (int(SAMPLE_RATE * 4.5), 2)
     assert np.isfinite(bed).all()
-    assert float(np.max(np.abs(bed))) <= 0.08
+    assert float(np.max(np.abs(bed))) <= 0.12
     assert float(np.std(bed)) > 0.0005
+    # Verify dramatic silence drop attenuates right before speech_start of t2.
+    pre_drop = bed[int(2.45 * SAMPLE_RATE) : int(2.60 * SAMPLE_RATE)]
+    active = bed[int(0.4 * SAMPLE_RATE) : int(1.4 * SAMPLE_RATE)]
+    assert float(np.mean(np.abs(pre_drop))) < float(np.mean(np.abs(active))) * 0.25
 
 
 def test_hex_luminance_distinguishes_light_diagram_bg() -> None:

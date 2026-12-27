@@ -28,6 +28,17 @@ on:
         required: false
         type: string
         default: ""
+      tts_engine:
+        description: "Optional TTS engine override (auto, gemini, kokoro, edge)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - auto
+          - gemini
+          - kokoro
+          - edge
+        default: ""
 
 permissions:
   contents: write
@@ -81,9 +92,9 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PRIVACY_STATUS: ${{ inputs.privacy_status || vars.PRIVACY_STATUS || 'private' }}
-          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
+          TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'auto' }}
           TTS_VOICE: ${{ vars.TTS_VOICE || '' }}
-          TTS_RATE: ${{ vars.TTS_RATE || '+2%' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '+8%' }}
           CONTAINS_SYNTHETIC_MEDIA: ${{ vars.CONTAINS_SYNTHETIC_MEDIA || 'false' }}
           UPLOAD_THUMBNAIL: ${{ vars.UPLOAD_THUMBNAIL || 'true' }}
           USE_GEMINI_SCRIPTS: ${{ vars.USE_GEMINI_SCRIPTS || 'false' }}

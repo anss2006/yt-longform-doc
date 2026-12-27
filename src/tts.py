@@ -6,7 +6,6 @@ import json
 import os
 import re
 import subprocess
-import time
 import urllib.request
 from pathlib import Path
 
@@ -16,9 +15,9 @@ import soundfile as sf
 
 from src.schema import Beat, BeatTiming, Chapter, WordTiming
 
-DEFAULT_TTS_ENGINE = "auto"  # gemini (if key) -> kokoro (local fp16) -> edge fallback
-DEFAULT_KOKORO_VOICE = "am_michael+am_fenrir"  # calm warm documentary narrator blend
-DEFAULT_GEMINI_VOICE = "Charon"  # rich, understated documentary narrator
+DEFAULT_TTS_ENGINE = "auto"  # single engine per episode: gemini -> kokoro -> edge
+DEFAULT_GEMINI_VOICE = "Orus"  # crisp, engaging, firm storyteller (overrides via GEMINI_TTS_VOICE)
+DEFAULT_KOKORO_VOICE = "am_fenrir+am_michael"  # alert, warm narrative blend
 DEFAULT_EDGE_VOICE = "en-US-AndrewNeural"
 FALLBACK_EDGE_VOICES = (
     "en-US-AndrewNeural",
@@ -26,8 +25,10 @@ FALLBACK_EDGE_VOICES = (
     "en-US-GuyNeural",
     "en-US-ChristopherNeural",
 )
-DEFAULT_RATE = "+2%"  # calm, measured long-form documentary pace
+DEFAULT_RATE = "+8%"  # crisp, engaging modern documentary pace (not sleepy)
 TICKS_PER_SECOND = 10_000_000.0
+# Keep Gemini TTS to 1-2 requests/video (well under Free Tier 10 RPD and 16,384 output token limit).
+MAX_WORDS_PER_GEMINI_CALL = 480
 
 KOKORO_CACHE_DIR = Path.home() / ".cache" / "kokoro"
 KOKORO_MODEL_URL = (
@@ -38,11 +39,13 @@ KOKORO_VOICES_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/downlo
 _KOKORO_INSTANCE = None
 _WHISPER_INSTANCE = None
 _TTS_TAG_RE = re.compile(r"\s*<[^>]+>\s*")
+_PAUSE_TAG_RE = re.compile(r"\s*<(?:short|long)\s+pause>\s*", re.IGNORECASE)
 
 
 def strip_tts_tags(text: str, replace_pause_with: str = " ") -> str:
-    """Remove inline pause/direction tags (e.g. '<short pause>') for clean captions and fallback TTS."""
-    cleaned = _TTS_TAG_RE.sub(replace_pause_with, text)
+    """Remove inline Gemini vocal/pause tags (e.g. '<short pause>', '<breath>') cleanly."""
+    cleaned = _PAUSE_TAG_RE.sub(replace_pause_with, text)
+    cleaned = _TTS_TAG_RE.sub(" ", cleaned)
     if "..." in replace_pause_with:
         cleaned = re.sub(r"\.\s*\.\.\.", "...", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
@@ -64,13 +67,13 @@ def get_audio_duration(audio_path: Path) -> float:
 
 
 def _rate_to_speed(rate: str) -> float:
-    """Convert Edge-style '+2%' string to Kokoro numeric multiplier (gentle documentary pacing)."""
+    """Convert Edge-style '+8%' string to Kokoro numeric multiplier (alert documentary pacing)."""
     cleaned = rate.strip().replace("%", "")
     try:
         pct = float(cleaned)
-        return max(0.86, min(1.16, 1.0 + (pct / 120.0)))
+        return max(0.92, min(1.20, 1.0 + (pct / 100.0)))
     except ValueError:
-        return 1.00
+        return 1.06
 
 
 def fallback_word_timings(text: str, start_offset: float, duration: float) -> list[WordTiming]:
@@ -158,7 +161,7 @@ def _resolve_kokoro_voice(kokoro, spec: str):
     parts = [p.strip() for p in spec.split("+") if p.strip()]
     styles = [kokoro.get_voice_style(p) for p in parts]
     if len(styles) == 2:
-        return (styles[0] * 0.62) + (styles[1] * 0.38)
+        return (styles[0] * 0.60) + (styles[1] * 0.40)
     return np.mean(styles, axis=0)
 
 
@@ -173,7 +176,7 @@ def _trim_and_resample(src_audio: Path, dst_wav: Path) -> None:
         str(src_audio),
         "-af",
         "silenceremove=start_periods=1:start_threshold=-44dB:start_silence=0.04,"
-        "areverse,silenceremove=start_periods=1:start_threshold=-44dB:start_silence=0.09,areverse",
+        "areverse,silenceremove=start_periods=1:start_threshold=-44dB:start_silence=0.08,areverse",
         "-ar",
         "48000",
         "-ac",
@@ -183,7 +186,7 @@ def _trim_and_resample(src_audio: Path, dst_wav: Path) -> None:
     subprocess.run(cmd, check=True)
 
 
-def _synthesize_beat_kokoro(text: str, out_wav: Path, voice_spec: str, speed: float) -> None:
+def _synthesize_chunk_kokoro(text: str, out_wav: Path, voice_spec: str, speed: float) -> None:
     kokoro = _get_kokoro()
     voice_arg = _resolve_kokoro_voice(kokoro, voice_spec)
     samples, sr = kokoro.create(strip_tts_tags(text, replace_pause_with=" ... "), voice=voice_arg, speed=speed)
@@ -193,27 +196,27 @@ def _synthesize_beat_kokoro(text: str, out_wav: Path, voice_spec: str, speed: fl
     raw_wav.unlink(missing_ok=True)
 
 
-def _synthesize_beat_gemini(text: str, out_wav: Path, voice: str, is_opening: bool) -> None:
-    """Tier 1 calm documentary narrator via Gemini 3.8 Flash TTS (requires GEMINI_API_KEY)."""
+def _synthesize_chunk_gemini(text: str, out_wav: Path, voice: str) -> None:
+    """Expressive single-voice Gemini 3.8 Flash TTS call following official prompting best practices.
+
+    Uses a SHORT, constant style string (no long Director's Notes paragraph, no meta-instructions)
+    so voice identity stays locked across 1-2 calls per episode while sounding genuinely human.
+    """
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY not set")
     from google import genai
 
+    # Short constant prosody cue — avoids drift and drops the sleepy monotone from V1.
     style = (
-        "Calm, thoughtful, grounded American documentary narrator. Quiet authority, crisp diction, "
-        "natural breathing pauses, zero hype, zero announcer tone."
-        if not is_opening
-        else (
-            "Intimate, quietly compelling American documentary narrator opening a film essay. "
-            "Measured pace, warm depth, crisp emphasis on contrast words, zero YouTube hype."
-        )
+        "Engaging, curious documentary storyteller speaking naturally to a friend. "
+        "Conversational pace, dry wit, rising energy on stakes, natural inflection."
     )
     client = genai.Client(
         api_key=api_key,
         http_options={
             "api_version": "v1beta",
-            "timeout": 60_000,
+            "timeout": 120_000,
             "retry_options": {"attempts": 1},
         },
     )
@@ -276,7 +279,7 @@ def extract_clip_audio(
     cmd += [
         "-vn",
         "-af",
-        "highpass=f=80,lowpass=f=14000,loudnorm=I=-16:TP=-1.5:LRA=10",
+        "highpass=f=85,lowpass=f=13500,loudnorm=I=-16:TP=-1.5:LRA=9",
         "-ar",
         "48000",
         "-ac",
@@ -296,7 +299,7 @@ def _split_words_into_beats(
     all_words: list[WordTiming],
     total_dur: float,
 ) -> list[tuple[float, float, list[WordTiming]]]:
-    """Align a chapter-level word timing list back onto each beat's relative (start, end, words)."""
+    """Align a contiguous narration chunk's word timestamps back onto each beat slice."""
     n_beats = len(texts)
     clean_texts = [strip_tts_tags(t) for t in texts]
     if n_beats == 1:
@@ -322,22 +325,28 @@ def _split_words_into_beats(
         cum += expected_counts[b_idx]
         approx = int(round((cum / total_expected) * n_words))
         approx = max(splits[-1] + 1, min(n_words - (n_beats - 1 - b_idx), approx))
-        next_toks = [_norm_tok(x) for x in clean_texts[b_idx + 1].split()[:2]]
+        next_toks = [_norm_tok(x) for x in clean_texts[b_idx + 1].split()[:3]]
+        prev_end_tok = _norm_tok(clean_texts[b_idx].split()[-1]) if clean_texts[b_idx].split() else ""
         first_tok = next_toks[0] if next_toks else ""
         best_idx = approx
         best_score = -1
-        lo = max(splits[-1] + 1, approx - 6)
-        hi = min(n_words - (n_beats - 1 - b_idx), approx + 6)
+        # Generous search window (±12 words) keeps beat boundaries crisp even across 400-word chunks.
+        lo = max(splits[-1] + 1, approx - 12)
+        hi = min(n_words - (n_beats - 1 - b_idx), approx + 12)
         for cand in range(lo, hi + 1):
             wt = _norm_tok(all_words[cand].text)
             score = 0
             if first_tok and wt == first_tok:
-                score += 4
+                score += 5
             elif first_tok and len(wt) >= 3 and len(first_tok) >= 3 and wt[:3] == first_tok[:3]:
                 score += 2
+            if cand > 0 and prev_end_tok and _norm_tok(all_words[cand - 1].text) == prev_end_tok:
+                score += 4
             if cand > 0 and all_words[cand - 1].text.strip().endswith((".", "!", "?", "—")):
                 score += 2
             if len(next_toks) > 1 and cand + 1 < n_words and _norm_tok(all_words[cand + 1].text) == next_toks[1]:
+                score += 4
+            if len(next_toks) > 2 and cand + 2 < n_words and _norm_tok(all_words[cand + 2].text) == next_toks[2]:
                 score += 3
             if score > best_score or (score == best_score and abs(cand - approx) < abs(best_idx - approx)):
                 best_score = score
@@ -367,84 +376,136 @@ def _slice_wav(src_wav: Path, dst_wav: Path, start_s: float, end_s: float) -> fl
     return (i1 - i0) / float(sr)
 
 
-def _is_quota_or_rate_error(exc: Exception) -> bool:
-    msg = str(exc).lower()
-    return any(k in msg for k in ("429", "resource_exhausted", "quota", "rate limit", "ratelimit"))
+def _beat_tts_text(beat: Beat) -> str:
+    """Return expressive TTS transcript (prefers beat.tts_text when present, falls back to narration)."""
+    return (beat.tts_text.strip() or beat.narration.strip() or beat.quote_text.strip())
 
 
-def _synthesize_group_audio(
-    texts: list[str],
-    group_wav: Path,
-    chain: list[str],
+def _beat_caption_text(beat: Beat) -> str:
+    """Return clean sentence-case caption reference text (tags stripped)."""
+    return strip_tts_tags(beat.narration.strip() or beat.quote_text.strip())
+
+
+def _partition_narration_chunks(
+    narr_indices: list[int],
+    beats: list[tuple[int, Chapter, Beat]],
+    max_words: int = MAX_WORDS_PER_GEMINI_CALL,
+) -> list[list[int]]:
+    """Split ALL narrated beats into 1-2 balanced calls regardless of chapter/clip interleaving."""
+    if not narr_indices:
+        return []
+    word_counts = [len(strip_tts_tags(_beat_tts_text(beats[i][2])).split()) for i in narr_indices]
+    total_words = sum(word_counts)
+    if total_words <= max_words:
+        return [list(narr_indices)]
+
+    # Split cleanly at the beat boundary closest to total_words / n_parts.
+    n_parts = max(2, (total_words + max_words - 1) // max_words)
+    target = total_words / float(n_parts)
+    chunks: list[list[int]] = []
+    cur: list[int] = []
+    cur_w = 0
+    for idx, wc in zip(narr_indices, word_counts, strict=True):
+        if cur and cur_w + wc > max_words and len(chunks) < n_parts - 1:
+            chunks.append(cur)
+            cur = [idx]
+            cur_w = wc
+        elif cur and len(chunks) < n_parts - 1 and cur_w >= target and (cur_w + wc - target) > (target - cur_w):
+            chunks.append(cur)
+            cur = [idx]
+            cur_w = wc
+        else:
+            cur.append(idx)
+            cur_w += wc
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def _synthesize_all_chunks_with_engine(
+    eng: str,
+    chunks: list[list[int]],
+    beats: list[tuple[int, Chapter, Beat]],
+    audio_dir: Path,
     voice: str,
     rate: str,
     speed: float,
-    is_opening: bool,
-    gemini_state: dict[str, bool],
-    audio_dir: Path,
-    group_tag: str,
-) -> tuple[str, list[WordTiming]]:
-    """Synthesize a contiguous chapter group in ONE TTS call (keeps Gemini within free-tier RPD)."""
-    combined = " ".join(t.strip() for t in texts if t.strip())
-    last_err: Exception | None = None
-    for eng in chain:
-        if eng == "gemini" and gemini_state.get("disabled", False):
-            continue
-        try:
-            if eng == "gemini":
-                g_voice = os.getenv("GEMINI_TTS_VOICE", DEFAULT_GEMINI_VOICE).strip() or DEFAULT_GEMINI_VOICE
-                _synthesize_beat_gemini(combined, group_wav, voice=g_voice, is_opening=is_opening)
-                dur = get_audio_duration(group_wav)
-                words = _align_words_with_whisper(group_wav, combined, offset=0.0, duration=dur)
-                return f"gemini-3.8-flash-tts:{g_voice}", words
-            if eng == "kokoro":
-                k_voice = (
-                    voice
-                    if voice and (voice.startswith(("am_", "af_", "bm_", "bf_")) or "+" in voice)
-                    else os.getenv("KOKORO_VOICE", DEFAULT_KOKORO_VOICE)
+) -> tuple[str, dict[int, tuple[Path, float, list[WordTiming]]]]:
+    """Synthesize EVERY narration chunk using ONE single engine & voice.
+
+    Raises on any failure so the caller can atomically fall back for the ENTIRE episode —
+    guaranteeing zero mid-video voice switching.
+    """
+    if eng == "gemini":
+        g_voice = os.getenv("GEMINI_TTS_VOICE", DEFAULT_GEMINI_VOICE).strip() or DEFAULT_GEMINI_VOICE
+        eng_label = f"gemini-3.8-flash-tts:{g_voice}"
+    elif eng == "kokoro":
+        k_voice = (
+            voice
+            if voice and (voice.startswith(("am_", "af_", "bm_", "bf_")) or "+" in voice)
+            else os.getenv("KOKORO_VOICE", DEFAULT_KOKORO_VOICE)
+        )
+        eng_label = f"kokoro-82m:{k_voice}"
+    elif eng == "edge":
+        ev = voice if voice.startswith("en-") else DEFAULT_EDGE_VOICE
+        eng_label = f"edge-tts:{ev}"
+    else:
+        raise ValueError(f"Unknown TTS engine: {eng}")
+
+    per_beat: dict[int, tuple[Path, float, list[WordTiming]]] = {}
+    for c_idx, idx_list in enumerate(chunks):
+        raw_texts = [_beat_tts_text(beats[i][2]) for i in idx_list]
+        caption_texts = [_beat_caption_text(beats[i][2]) for i in idx_list]
+        combined = " <short pause> ".join(t for t in raw_texts if t)
+        chunk_wav = audio_dir / f"{eng}_part_{c_idx:02d}.wav"
+        print(
+            f"[tts] Synthesizing {eng_label} part {c_idx + 1}/{len(chunks)} ({len(idx_list)} beat(s))...",
+            flush=True,
+        )
+        if eng == "gemini":
+            _synthesize_chunk_gemini(combined, chunk_wav, voice=g_voice)
+            dur = get_audio_duration(chunk_wav)
+            rel_words = _align_words_with_whisper(chunk_wav, " ".join(caption_texts), offset=0.0, duration=dur)
+        elif eng == "kokoro":
+            _synthesize_chunk_kokoro(combined, chunk_wav, voice_spec=k_voice, speed=speed)
+            dur = get_audio_duration(chunk_wav)
+            rel_words = _align_words_with_whisper(chunk_wav, " ".join(caption_texts), offset=0.0, duration=dur)
+        else:
+            raw_mp3 = audio_dir / f"{eng}_part_{c_idx:02d}_raw.mp3"
+            edge_words = asyncio.run(_synthesize_edge_raw(combined, raw_mp3, ev, rate))
+            if not raw_mp3.exists() or raw_mp3.stat().st_size <= 1000:
+                raise RuntimeError(f"Edge TTS returned empty audio for part {c_idx + 1}")
+            edge_raw_dur = get_audio_duration(raw_mp3)
+            _trim_and_resample(raw_mp3, chunk_wav)
+            raw_mp3.unlink(missing_ok=True)
+            dur = get_audio_duration(chunk_wav)
+            shift = max(0.0, min((edge_words[0][1] - 0.02) if edge_words else 0.0, edge_raw_dur - dur))
+            rel_words = [
+                WordTiming(
+                    text=wt,
+                    start=max(0.0, ws - shift),
+                    end=min(dur, max(max(0.0, ws - shift) + 0.05, we - shift)),
                 )
-                _synthesize_beat_kokoro(combined, group_wav, voice_spec=k_voice, speed=speed)
-                dur = get_audio_duration(group_wav)
-                words = _align_words_with_whisper(group_wav, combined, offset=0.0, duration=dur)
-                return f"kokoro-82m:{k_voice}", words
-            if eng == "edge":
-                raw_mp3 = audio_dir / f"{group_tag}_raw.mp3"
-                base_edge = voice if voice.startswith("en-") else DEFAULT_EDGE_VOICE
-                for ev in [base_edge, *[v for v in FALLBACK_EDGE_VOICES if v != base_edge]]:
-                    for retry in range(2):
-                        try:
-                            edge_words = asyncio.run(_synthesize_edge_raw(combined, raw_mp3, ev, rate))
-                            if raw_mp3.exists() and raw_mp3.stat().st_size > 1000:
-                                edge_raw_dur = get_audio_duration(raw_mp3)
-                                _trim_and_resample(raw_mp3, group_wav)
-                                raw_mp3.unlink(missing_ok=True)
-                                clean_dur = get_audio_duration(group_wav)
-                                shift = max(0.0, min(edge_words[0][1] - 0.02, edge_raw_dur - clean_dur))
-                                words = [
-                                    WordTiming(
-                                        text=wt,
-                                        start=max(0.0, ws - shift),
-                                        end=min(clean_dur, max(max(0.0, ws - shift) + 0.05, we - shift)),
-                                    )
-                                    for wt, ws, we in edge_words
-                                ]
-                                return f"edge-tts:{ev}", words
-                        except Exception as e_exc:
-                            last_err = e_exc
-                            raw_mp3.unlink(missing_ok=True)
-                            if retry == 0:
-                                time.sleep(0.7)
-        except Exception as exc:
-            last_err = exc
-            if eng == "gemini" and _is_quota_or_rate_error(exc):
-                gemini_state["disabled"] = True
-                print(
-                    f"[tts] Gemini quota/rate hit on {group_tag} ({exc}); switching remaining chapters to Kokoro.",
-                    flush=True,
+                for wt, ws, we in edge_words
+            ]
+
+        slices = _split_words_into_beats(caption_texts, rel_words, dur)
+        print(f"[tts] Ready part {c_idx + 1}/{len(chunks)}: {dur:.2f}s [{eng_label}]", flush=True)
+        for idx, (rs, re_s, ws) in zip(idx_list, slices, strict=True):
+            beat = beats[idx][2]
+            beat_wav = audio_dir / f"beat_{idx:03d}_{beat.id}.wav"
+            seg_dur = _slice_wav(chunk_wav, beat_wav, rs, re_s)
+            norm_words = [
+                WordTiming(
+                    text=w.text,
+                    start=max(0.0, w.start - rs),
+                    end=min(seg_dur, max(max(0.0, w.start - rs) + 0.05, w.end - rs)),
                 )
-            else:
-                print(f"[tts] Engine '{eng}' failed on {group_tag} ({exc}); trying next...", flush=True)
-    raise RuntimeError(f"All TTS engines failed on {group_tag}: {last_err}") from last_err
+                for w in ws
+            ]
+            per_beat[idx] = (beat_wav, seg_dur, norm_words)
+
+    return eng_label, per_beat
 
 
 def synthesize_episode_beats(
@@ -455,21 +516,23 @@ def synthesize_episode_beats(
     rate: str = DEFAULT_RATE,
     engine: str = "",
 ) -> tuple[list[BeatTiming], float, str]:
-    """Batch narrated beats per chapter (1 TTS call/chapter) + real clip audio with exact word timings."""
+    """Synthesize ALL narration with strictly ONE consistent voice (1-2 Gemini calls/episode) + real clip audio."""
     chosen = (engine or os.getenv("TTS_ENGINE", DEFAULT_TTS_ENGINE)).strip().lower()
+    strict_gemini = os.getenv("TTS_STRICT_GEMINI", "false").strip().lower() in {"1", "true", "yes"}
     if chosen == "auto":
         chain = ["gemini", "kokoro", "edge"] if os.getenv("GEMINI_API_KEY", "").strip() else ["kokoro", "edge"]
+    elif chosen == "gemini" and strict_gemini:
+        chain = ["gemini"]
     else:
         chain = [chosen, *[e for e in ("kokoro", "edge") if e != chosen]]
 
     audio_dir = work_dir / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     speed = _rate_to_speed(rate)
-    gemini_state: dict[str, bool] = {"disabled": False}
 
-    # Partition beats into contiguous runs: either a single real-audio clip or a chapter narration batch.
-    runs: list[tuple[str, list[int]]] = []
-    for idx, (ch_idx, _ch, beat) in enumerate(beats):
+    narr_indices: list[int] = []
+    clip_indices: set[int] = set()
+    for idx, (_ch_idx, _ch, beat) in enumerate(beats):
         sm = beat_media[idx] if idx < len(beat_media) else None
         is_real_clip = (
             beat.audio_mode == "clip_only"
@@ -478,30 +541,53 @@ def synthesize_episode_beats(
             and getattr(sm, "has_audio", False)
         )
         if is_real_clip:
-            runs.append(("clip", [idx]))
-        elif runs and runs[-1][0] == "tts" and beats[runs[-1][1][0]][0] == ch_idx:
-            runs[-1][1].append(idx)
+            clip_indices.add(idx)
         else:
-            runs.append(("tts", [idx]))
+            narr_indices.append(idx)
+
+    # Atomic single-engine synthesis: never mix two voices inside one video.
+    voice_label = "clip-only"
+    narr_audio: dict[int, tuple[Path, float, list[WordTiming]]] = {}
+    if narr_indices:
+        chunks = _partition_narration_chunks(narr_indices, beats)
+        last_err: Exception | None = None
+        for eng in chain:
+            try:
+                voice_label, narr_audio = _synthesize_all_chunks_with_engine(
+                    eng=eng,
+                    chunks=chunks,
+                    beats=beats,
+                    audio_dir=audio_dir,
+                    voice=voice,
+                    rate=rate,
+                    speed=speed,
+                )
+                break
+            except Exception as exc:
+                last_err = exc
+                print(
+                    f"[tts] Engine '{eng}' failed ({exc}); retrying ENTIRE narration on next single voice...",
+                    flush=True,
+                )
+                narr_audio = {}
+        if not narr_audio:
+            raise RuntimeError(f"All single-voice TTS engines failed: {last_err}") from last_err
 
     timings: list[BeatTiming] = []
-    engines_used: list[str] = []
     cursor = 0.05
     prev_chapter_idx = -1
+    for idx, (ch_idx, chapter, beat) in enumerate(beats):
+        if ch_idx != prev_chapter_idx and idx > 0:
+            cursor += chapter.pause_before_s
+        if beat.silence_before_s > 0 and idx > 0:
+            cursor += beat.silence_before_s
+        prev_chapter_idx = ch_idx
 
-    for r_idx, (kind, indices) in enumerate(runs):
-        first_ch_idx, first_ch, _ = beats[indices[0]]
-        if first_ch_idx != prev_chapter_idx and r_idx > 0:
-            cursor += first_ch.pause_before_s
-        prev_chapter_idx = first_ch_idx
-
-        if kind == "clip":
-            idx = indices[0]
-            ch_idx, chapter, beat = beats[idx]
+        if idx in clip_indices:
             sm = beat_media[idx]
             out_wav = audio_dir / f"beat_{idx:03d}_{beat.id}.wav"
             clip_dur = extract_clip_audio(sm.path, out_wav, start_s=sm.start_s, end_s=sm.end_s)
-            caption_ref = beat.quote_text.strip() or strip_tts_tags(beat.narration)
+            caption_ref = beat.quote_text.strip() or _beat_caption_text(beat)
             words = _align_words_with_whisper(out_wav, caption_ref, offset=cursor, duration=clip_dur)
             beat_start = 0.0 if idx == 0 else cursor
             speech_end = cursor + clip_dur
@@ -511,10 +597,12 @@ def synthesize_episode_beats(
                     beat_id=beat.id,
                     chapter_index=ch_idx,
                     chapter_title=chapter.title,
+                    chapter_mood=chapter.mood,
                     start=beat_start,
                     end=beat_end,
                     speech_start=cursor,
                     speech_end=speech_end,
+                    silence_before_s=beat.silence_before_s,
                     audio_path=str(out_wav),
                     audio_source="clip",
                     is_quote=bool(beat.quote_text.strip()),
@@ -527,65 +615,35 @@ def synthesize_episode_beats(
             print(f"[tts] Clip {idx + 1}/{len(beats)} ({beat.id}): {clip_dur:.2f}s [clip]", flush=True)
             continue
 
-        group_tag = f"ch_{first_ch_idx:02d}_g{r_idx:02d}"
-        group_wav = audio_dir / f"{group_tag}.wav"
-        texts = [(beats[i][2].narration.strip() or beats[i][2].quote_text.strip()) for i in indices]
-        print(f"[tts] Synthesizing {group_tag} ({len(indices)} beat(s))...", flush=True)
-        eng_label, rel_words = _synthesize_group_audio(
-            texts=texts,
-            group_wav=group_wav,
-            chain=chain,
-            voice=voice,
-            rate=rate,
-            speed=speed,
-            is_opening=(r_idx == 0),
-            gemini_state=gemini_state,
-            audio_dir=audio_dir,
-            group_tag=group_tag,
-        )
-        if eng_label not in engines_used:
-            engines_used.append(eng_label)
-        group_dur = get_audio_duration(group_wav)
-        slices = _split_words_into_beats(texts, rel_words, group_dur)
-        print(f"[tts] Ready {group_tag}: {group_dur:.2f}s [{eng_label}]", flush=True)
-
-        for local_i, (idx, (rs, re_s, ws)) in enumerate(zip(indices, slices, strict=True)):
-            ch_idx, chapter, beat = beats[idx]
-            beat_wav = audio_dir / f"beat_{idx:03d}_{beat.id}.wav"
-            seg_dur = _slice_wav(group_wav, beat_wav, rs, re_s)
-            beat_start = 0.0 if idx == 0 else cursor
-            shifted_words = [
-                WordTiming(
-                    text=w.text,
-                    start=cursor + max(0.0, w.start - rs),
-                    end=cursor + min(seg_dur, max(max(0.0, w.start - rs) + 0.05, w.end - rs)),
-                )
-                for w in ws
-            ]
-            speech_start = cursor
-            speech_end = cursor + seg_dur
-            is_last_beat = idx == len(beats) - 1
-            extra_tail = 0.65 if is_last_beat else (beat.pause_after_s if local_i == len(indices) - 1 else 0.04)
-            beat_end = speech_end + extra_tail
-            is_quote_display = bool(beat.quote_text.strip() and not beat.narration.strip())
-            timings.append(
-                BeatTiming(
-                    beat_id=beat.id,
-                    chapter_index=ch_idx,
-                    chapter_title=chapter.title,
-                    start=beat_start,
-                    end=beat_end,
-                    speech_start=speech_start,
-                    speech_end=speech_end,
-                    audio_path=str(beat_wav),
-                    audio_source="tts",
-                    is_quote=is_quote_display or bool(beat.quote_text.strip()),
-                    quote_text=beat.quote_text.strip(),
-                    attribution=beat.attribution.strip(),
-                    words=shifted_words,
-                )
+        beat_wav, seg_dur, rel_words = narr_audio[idx]
+        beat_start = 0.0 if idx == 0 else cursor
+        speech_start = cursor
+        speech_end = cursor + seg_dur
+        is_last = idx == len(beats) - 1
+        extra_tail = 0.70 if is_last else beat.pause_after_s
+        beat_end = speech_end + extra_tail
+        shifted_words = [
+            WordTiming(text=w.text, start=speech_start + w.start, end=speech_start + w.end) for w in rel_words
+        ]
+        timings.append(
+            BeatTiming(
+                beat_id=beat.id,
+                chapter_index=ch_idx,
+                chapter_title=chapter.title,
+                chapter_mood=chapter.mood,
+                start=beat_start,
+                end=beat_end,
+                speech_start=speech_start,
+                speech_end=speech_end,
+                silence_before_s=beat.silence_before_s,
+                audio_path=str(beat_wav),
+                audio_source="tts",
+                is_quote=bool(beat.quote_text.strip()),
+                quote_text=beat.quote_text.strip(),
+                attribution=beat.attribution.strip(),
+                words=shifted_words,
             )
-            cursor = beat_end
+        )
+        cursor = beat_end
 
-    voice_summary = ", ".join(engines_used) if engines_used else "clip-only"
-    return timings, cursor, voice_summary
+    return timings, cursor, voice_label

@@ -1,11 +1,17 @@
 from __future__ import annotations
 
 from pathlib import Path
+from unittest.mock import patch
 
 from src.episodes import format_chapters, load_library, select_next_episode
 from src.media import _wiki_result_is_relevant
-from src.schema import BeatTiming
-from src.tts import _split_words_into_beats, strip_tts_tags
+from src.schema import Beat, BeatTiming, Chapter, WordTiming
+from src.tts import (
+    _partition_narration_chunks,
+    _split_words_into_beats,
+    strip_tts_tags,
+    synthesize_episode_beats,
+)
 
 
 def test_wiki_relevance_rejects_false_matches() -> None:
@@ -14,13 +20,77 @@ def test_wiki_relevance_rejects_false_matches() -> None:
     assert not _wiki_result_is_relevant(
         "Atmospheric Carbon Dioxide Tagged by Source.webm", "", ["data", "center", "corridor"]
     )
+    assert not _wiki_result_is_relevant(
+        "Outstanding Achievement- Janice Shepherd, Grand", "", ["laptop", "coding", "desk"]
+    )
     assert _wiki_result_is_relevant("Linus Torvalds", "Finnish software engineer", ["linus", "torvalds"])
     assert _wiki_result_is_relevant("Intel 80386", "Microprocessor", ["intel", "80386"])
 
 
-def test_split_words_into_beats() -> None:
-    from src.schema import WordTiming
+def test_strip_tts_tags_cleans_vocal_and_pause_markers() -> None:
+    raw = "Overnight. <breath> No backup plan. <short pause> None. <chuckle>"
+    assert strip_tts_tags(raw) == "Overnight. No backup plan. None."
+    assert strip_tts_tags(raw, replace_pause_with=" ... ") == "Overnight. No backup plan... None."
 
+
+def test_partition_narration_chunks_caps_api_calls() -> None:
+    ch = Chapter(
+        id="c1",
+        title="Test",
+        beats=[
+            Beat(id=f"b{i}", kind="editorial_stat", narration=" ".join(["word"] * 120))
+            for i in range(6)
+        ],
+    )
+    tuples = [(0, ch, b) for b in ch.beats]
+    chunks = _partition_narration_chunks([0, 1, 2, 3, 4, 5], tuples, max_words=480)
+    assert len(chunks) == 2
+    assert sum(len(c) for c in chunks) == 6
+
+
+def test_single_voice_invariant_never_mixes_engines(tmp_path: Path) -> None:
+    """If Gemini fails mid-episode (e.g. 429 on part 2), ENTIRE episode must fall back to one voice."""
+    import numpy as np
+    import soundfile as sf
+
+    ch = Chapter(
+        id="c1",
+        title="Hook",
+        beats=[Beat(id=f"b{i}", kind="editorial_stat", narration=" ".join(["word"] * 120)) for i in range(5)],
+    )
+    tuples = [(0, ch, b) for b in ch.beats]
+    gemini_calls = 0
+
+    def fake_gemini(text: str, out_wav: Path, voice: str) -> None:
+        nonlocal gemini_calls
+        gemini_calls += 1
+        if gemini_calls == 2:
+            raise RuntimeError("429 Rate limit exceeded")
+        sf.write(str(out_wav), np.zeros((4800, 2), dtype=np.float32), 48000, subtype="PCM_16")
+
+    def fake_kokoro(text: str, out_wav: Path, voice_spec: str, speed: float) -> None:
+        sf.write(str(out_wav), np.zeros((4800, 2), dtype=np.float32), 48000, subtype="PCM_16")
+
+    with (
+        patch.dict("os.environ", {"GEMINI_API_KEY": "fake-key"}),
+        patch("src.tts._synthesize_chunk_gemini", side_effect=fake_gemini),
+        patch("src.tts._synthesize_chunk_kokoro", side_effect=fake_kokoro),
+        patch("src.tts._align_words_with_whisper", return_value=[]),
+    ):
+        timings, total_dur, voice_label = synthesize_episode_beats(
+            tuples,
+            beat_media=[None] * 5,
+            work_dir=tmp_path,
+            engine="auto",
+        )
+    assert gemini_calls == 2
+    assert "," not in voice_label, f"Mixed voices detected: {voice_label}"
+    assert voice_label.startswith("kokoro-82m:")
+    assert len(timings) == 5
+    assert total_dur > 0.1
+
+
+def test_split_words_into_beats() -> None:
     texts = ["First sentence ends here.", "Second beat starts now."]
     words = [
         WordTiming(text="First", start=0.0, end=0.2),
@@ -49,10 +119,11 @@ def test_library_episodes_valid_and_unique() -> None:
         assert len(ep.title) <= 100
         assert "#shorts" not in ep.title.lower()
         assert len(ep.chapters) >= 3
-        total_words = sum(
-            len(strip_tts_tags(b.narration or b.quote_text).split()) for _, _, b in ep.all_beats()
-        )
-        assert 650 <= total_words <= 1250, f"{ep.episode_id} word count outside 5-7 min range: {total_words}"
+        beats = ep.all_beats()
+        total_words = sum(len(strip_tts_tags(b.narration or b.quote_text).split()) for _, _, b in beats)
+        assert 650 <= total_words <= 1250, f"{ep.episode_id} word count outside range: {total_words}"
+        total_shots = sum(len(b.resolved_shots()) for _, _, b in beats)
+        assert total_shots >= len(beats) * 1.8, f"Expected sub-beat rapid cutting, got {total_shots} shots"
         assert all(s.url.startswith("https://") for s in ep.sources)
 
 
@@ -61,7 +132,7 @@ def test_select_next_episode_skips_history(tmp_path: Path) -> None:
     hist = tmp_path / "history.json"
     hist.write_text(f'[{{"episode_id": "{lib[0].episode_id}"}}]', encoding="utf-8")
     picked = select_next_episode(use_gemini=False, library_path=Path("episodes/library.json"), history_path=hist)
-    assert picked.episode_id == lib[0].episode_id  # recycles cleanly when only 1 episode exists
+    assert picked.episode_id == lib[0].episode_id
 
 
 def test_format_chapters_starts_at_zero_and_skips_short() -> None:

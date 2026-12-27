@@ -4,9 +4,20 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-BeatKind = Literal["portrait", "archival_photo", "diagram", "broll_video", "interview_clip"]
+BeatKind = Literal[
+    "portrait",
+    "archival_photo",
+    "diagram",
+    "broll_video",
+    "interview_clip",
+    "text_document",
+    "terminal_snippet",
+    "editorial_stat",
+]
 AudioMode = Literal["narration", "clip_only", "muted_broll"]
-MotionStyle = Literal["auto", "push_in", "pull_out", "pan_left", "pan_right", "static"]
+MotionStyle = Literal["auto", "push_in", "pull_out", "pan_left", "pan_right", "reframe_tight", "static"]
+TreatmentStyle = Literal["natural", "bw_archival", "muted_warm"]
+ChapterMood = Literal["tension", "curious", "build", "resolve", "calm"]
 
 
 class SourceRef(BaseModel):
@@ -24,7 +35,7 @@ class SourceRef(BaseModel):
 
 
 class ClipSource(BaseModel):
-    """Optional real interview/talk/archival video clip source (no fragile CI YouTube scraping)."""
+    """Real interview/talk/archival video clip source (supports direct HTTP range seeking via FFmpeg)."""
 
     local_path: str = Field(default="", max_length=260)
     direct_url: str = Field(default="", max_length=500)
@@ -46,23 +57,88 @@ class ClipSource(BaseModel):
         return self
 
 
-class Beat(BaseModel):
-    """One editorial shot (~4-10s) matching a single spoken sentence or real clip moment."""
+class TextDocumentSpec(BaseModel):
+    """Authentic raw archival document (Usenet post, mailing-list email, or README excerpt)."""
+
+    header_lines: list[str] = Field(default_factory=list, max_length=8)
+    body_lines: list[str] = Field(min_length=1, max_length=18)
+    highlight_substr: str = Field(default="", max_length=160)
+    theme: Literal["paper", "dark_terminal"] = "paper"
+
+
+class TerminalSnippetSpec(BaseModel):
+    """Minimal raw dark monospace console readout (no fake window chrome or traffic lights)."""
+
+    lines: list[str] = Field(min_length=1, max_length=16)
+    accent_tokens: list[str] = Field(default_factory=list, max_length=12)
+
+
+class EditorialStatSpec(BaseModel):
+    """Stark full-bleed typographic figure or contrast held 2.5-3.5s for punctuation (zero boxes)."""
+
+    figure: str = Field(min_length=1, max_length=28)
+    label: str = Field(default="", max_length=90)
+    detail: str = Field(default="", max_length=110)
+    accent_color: str = Field(default="#D6B26B", max_length=16)
+
+
+class Shot(BaseModel):
+    """Single visual cut (~2.5-6s) inside a Beat so visuals change on every new noun, number, or twist."""
 
     id: str = Field(min_length=2, max_length=48)
     kind: BeatKind
-    narration: str = Field(default="", max_length=650)
-    quote_text: str = Field(default="", max_length=280)
-    attribution: str = Field(default="", max_length=140)
+    fraction: float = Field(default=1.0, gt=0.0, le=10.0)
+    wiki_page: str = Field(default="", max_length=100)
+    direct_image_url: str = Field(default="", max_length=500)
+    media_queries: list[str] = Field(default_factory=list)
+    clip: ClipSource | None = None
+    motion: MotionStyle = "auto"
+    treatment: TreatmentStyle = "natural"
+    diagram_bg: str = Field(default="", max_length=16)
+    attribution: str = Field(default="", max_length=160)
+    era_stamp: str = Field(default="", max_length=64)
+    visual_goal: str = Field(default="", max_length=220)
+    crop_x_pct: float = Field(default=0.5, ge=0.0, le=1.0)
+    crop_y_pct: float = Field(default=0.34, ge=0.0, le=1.0)
+    anchor_phrase: str = Field(default="", max_length=64)
+    video_crop_box: tuple[float, float, float, float] | None = None
+    document: TextDocumentSpec | None = None
+    terminal: TerminalSnippetSpec | None = None
+    stat: EditorialStatSpec | None = None
+
+    @field_validator("direct_image_url")
+    @classmethod
+    def _validate_shot_image_url(cls, v: str) -> str:
+        if v and not (v.startswith("https://") or v.startswith("http://")):
+            raise ValueError("Shot.direct_image_url must start with http:// or https://")
+        return v
+
+
+class Beat(BaseModel):
+    """One cohesive spoken thought (~6-15s) backed by 1-4 rapid editorial Shot cuts."""
+
+    id: str = Field(min_length=2, max_length=48)
+    kind: BeatKind
+    narration: str = Field(default="", max_length=750)
+    tts_text: str = Field(default="", max_length=900)
+    quote_text: str = Field(default="", max_length=320)
+    attribution: str = Field(default="", max_length=160)
     audio_mode: AudioMode = "narration"
     wiki_page: str = Field(default="", max_length=100)
     direct_image_url: str = Field(default="", max_length=500)
     media_queries: list[str] = Field(default_factory=list)
     clip: ClipSource | None = None
     motion: MotionStyle = "auto"
+    treatment: TreatmentStyle = "natural"
     diagram_bg: str = Field(default="", max_length=16)
+    era_stamp: str = Field(default="", max_length=64)
     visual_goal: str = Field(default="", max_length=220)
-    pause_after_s: float = Field(default=0.18, ge=0.0, le=2.0)
+    pause_after_s: float = Field(default=0.16, ge=0.0, le=2.0)
+    silence_before_s: float = Field(default=0.0, ge=0.0, le=2.5)
+    document: TextDocumentSpec | None = None
+    terminal: TerminalSnippetSpec | None = None
+    stat: EditorialStatSpec | None = None
+    shots: list[Shot] = Field(default_factory=list, max_length=8)
 
     @field_validator("direct_image_url")
     @classmethod
@@ -79,13 +155,40 @@ class Beat(BaseModel):
             raise ValueError(f"Beat '{self.id}' diagram_bg must be a hex color like #F7F6F2")
         return self
 
+    def resolved_shots(self) -> list[Shot]:
+        """Return explicit sub-shots if defined, otherwise synthesize one shot from legacy beat fields."""
+        if self.shots:
+            return self.shots
+        return [
+            Shot(
+                id=self.id,
+                kind=self.kind,
+                fraction=1.0,
+                wiki_page=self.wiki_page,
+                direct_image_url=self.direct_image_url,
+                media_queries=list(self.media_queries),
+                clip=self.clip,
+                motion=self.motion,
+                treatment=self.treatment,
+                diagram_bg=self.diagram_bg,
+                attribution=self.attribution,
+                era_stamp=self.era_stamp,
+                visual_goal=self.visual_goal,
+                crop_y_pct=0.28 if self.kind in {"portrait", "interview_clip"} else 0.40,
+                document=self.document,
+                terminal=self.terminal,
+                stat=self.stat,
+            )
+        ]
+
 
 class Chapter(BaseModel):
-    """Logical chapter used ONLY for pacing & YouTube description timestamps (no on-screen cards)."""
+    """Logical chapter driving scoring mood, subtle dip-to-black transitions, and YouTube timestamps."""
 
     id: str = Field(min_length=2, max_length=48)
     title: str = Field(min_length=2, max_length=80)
-    pause_before_s: float = Field(default=0.35, ge=0.0, le=2.0)
+    mood: ChapterMood = "curious"
+    pause_before_s: float = Field(default=0.38, ge=0.0, le=2.0)
     beats: list[Beat] = Field(min_length=1, max_length=25)
 
 
@@ -146,10 +249,12 @@ class BeatTiming(BaseModel):
     beat_id: str
     chapter_index: int
     chapter_title: str
+    chapter_mood: ChapterMood = "curious"
     start: float
     end: float
     speech_start: float
     speech_end: float
+    silence_before_s: float = 0.0
     audio_path: str
     audio_source: str  # "tts" or "clip"
     is_quote: bool = False

@@ -75,7 +75,6 @@ def _chunk_words(
             cur = [w]
         else:
             cur.append(w)
-        # Prefer natural editorial clause breaks.
         if tok.endswith((".", "!", "?")) or (tok.endswith((";", ":", "—")) and len(cur) >= 4):
             chunks.append(cur)
             cur = []
@@ -84,7 +83,6 @@ def _chunk_words(
             cur = []
     if cur:
         chunks.append(cur)
-    # Merge tiny lonely trailing 1-word cue back into previous if it fits cleanly.
     if len(chunks) >= 2 and len(chunks[-1]) == 1:
         prev_txt = " ".join(w.text.strip() for w in chunks[-2])
         last_txt = chunks[-1][0].text.strip()
@@ -94,22 +92,42 @@ def _chunk_words(
     return chunks
 
 
+def _is_light_at(
+    ts: float,
+    span_light_flags: list[tuple[float, float, bool]] | None,
+    fallback_flag: bool,
+) -> bool:
+    if span_light_flags:
+        for s_start, s_end, is_light in span_light_flags:
+            if s_start - 0.05 <= ts < s_end + 0.05:
+                return is_light
+    return fallback_flag
+
+
 def build_subtitle_cues(
     timings: list[BeatTiming],
     light_bg_flags: list[bool] | None = None,
+    shot_light_spans: list[tuple[float, float, bool]] | None = None,
 ) -> list[SubtitleCue]:
     cues: list[SubtitleCue] = []
     for idx, bt in enumerate(timings):
-        light_bg = light_bg_flags[idx] if light_bg_flags and idx < len(light_bg_flags) else False
+        fallback_light = light_bg_flags[idx] if light_bg_flags and idx < len(light_bg_flags) else False
         chunks = _chunk_words(bt.words)
         if not chunks:
             raw = bt.quote_text.strip()
             if raw:
                 text = f"“{raw}”" if bt.is_quote and not raw.startswith("“") else raw
-                cues.append(SubtitleCue(text=text, start=bt.speech_start, end=bt.speech_end, is_light_bg=light_bg))
+                mid = (bt.speech_start + bt.speech_end) * 0.5
+                cues.append(
+                    SubtitleCue(
+                        text=text,
+                        start=bt.speech_start,
+                        end=bt.speech_end,
+                        is_light_bg=_is_light_at(mid, shot_light_spans, fallback_light),
+                    )
+                )
             continue
 
-        # If this beat is an explicit verbatim quote, wrap first/last cue in typographic quotes.
         wrap_quotes = bt.is_quote and bool(bt.quote_text.strip()) and bt.audio_source == "clip"
         for c_idx, ch in enumerate(chunks):
             txt = " ".join(w.text.strip() for w in ch).strip()
@@ -124,13 +142,20 @@ def build_subtitle_cues(
             c_end = ch[-1].end
             if c_idx < len(chunks) - 1:
                 next_start = chunks[c_idx + 1][0].start
-                # Hold line cleanly if gap is tiny so subtitles don't flicker.
                 if 0.0 <= next_start - c_end <= 0.25:
                     c_end = next_start - 0.02
             else:
                 c_end = min(bt.end - 0.02, c_end + 0.14)
             c_end = max(c_start + 0.35, c_end)
-            cues.append(SubtitleCue(text=txt, start=c_start, end=c_end, is_light_bg=light_bg))
+            mid = (c_start + c_end) * 0.5
+            cues.append(
+                SubtitleCue(
+                    text=txt,
+                    start=c_start,
+                    end=c_end,
+                    is_light_bg=_is_light_at(mid, shot_light_spans, fallback_light),
+                )
+            )
     return cues
 
 
@@ -138,6 +163,8 @@ def write_ass_subtitles(
     timings: list[BeatTiming],
     out_ass: Path,
     light_bg_flags: list[bool] | None = None,
+    shot_light_spans: list[tuple[float, float, bool]] | None = None,
+    credit_spans: list[tuple[float, float, str, bool]] | None = None,
 ) -> Path:
     """Write clean 16:9 EB Garamond ASS subtitles: bottom-center text + tiny italic bottom-left credit."""
     style_fmt = (
@@ -175,7 +202,7 @@ def write_ass_subtitles(
     )
     lines: list[str] = [header.rstrip("\n")]
 
-    cues = build_subtitle_cues(timings, light_bg_flags=light_bg_flags)
+    cues = build_subtitle_cues(timings, light_bg_flags=light_bg_flags, shot_light_spans=shot_light_spans)
     for cue in cues:
         style = "SubtitleDark" if cue.is_light_bg else "Subtitle"
         text = _escape_ass(cue.text)
@@ -183,17 +210,27 @@ def write_ass_subtitles(
             f"Dialogue: 1,{_ass_time(cue.start)},{_ass_time(cue.end)},{style},,0,0,0,,{{\\fad(80,80)}}{text}"
         )
 
-    for idx, bt in enumerate(timings):
-        if not bt.attribution.strip():
-            continue
-        light_bg = light_bg_flags[idx] if light_bg_flags and idx < len(light_bg_flags) else False
-        style = "CreditDark" if light_bg else "Credit"
-        attr = _escape_ass(bt.attribution)
-        c_start = bt.start + 0.08
-        c_end = max(c_start + 0.5, bt.end - 0.08)
-        lines.append(
-            f"Dialogue: 0,{_ass_time(c_start)},{_ass_time(c_end)},{style},,0,0,0,,{{\\fad(180,180)}}{attr}"
-        )
+    if credit_spans is not None:
+        for cs, ce, attr_txt, is_light in credit_spans:
+            if not attr_txt.strip():
+                continue
+            style = "CreditDark" if is_light else "Credit"
+            lines.append(
+                f"Dialogue: 0,{_ass_time(cs + 0.08)},{_ass_time(max(cs + 0.58, ce - 0.08))},"
+                f"{style},,0,0,0,,{{\\fad(160,160)}}{_escape_ass(attr_txt)}"
+            )
+    else:
+        for idx, bt in enumerate(timings):
+            if not bt.attribution.strip():
+                continue
+            light_bg = light_bg_flags[idx] if light_bg_flags and idx < len(light_bg_flags) else False
+            style = "CreditDark" if light_bg else "Credit"
+            attr = _escape_ass(bt.attribution)
+            c_start = bt.start + 0.08
+            c_end = max(c_start + 0.5, bt.end - 0.08)
+            lines.append(
+                f"Dialogue: 0,{_ass_time(c_start)},{_ass_time(c_end)},{style},,0,0,0,,{{\\fad(180,180)}}{attr}"
+            )
 
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     out_ass.write_text("\n".join(lines) + "\n", encoding="utf-8")

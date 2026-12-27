@@ -8,9 +8,9 @@ from pathlib import Path
 
 from src.audio_mix import build_master_audio
 from src.episodes import HISTORY_PATH, LIBRARY_PATH, format_chapters, load_history, save_history, select_next_episode
-from src.media import BeatMedia, fetch_beat_media
+from src.media import BeatMedia, fetch_shot_media
 from src.renderer import render_documentary_video
-from src.schema import Beat
+from src.schema import Shot
 from src.thumbnail import build_thumbnail
 from src.tts import DEFAULT_RATE, synthesize_episode_beats
 from src.uploader import upload_episode
@@ -21,12 +21,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="Render video & thumbnail without uploading.")
     parser.add_argument("--episode-id", default=None, help="Explicit episode_id from episodes/library.json.")
     parser.add_argument("--no-gemini", action="store_true", help="Skip live Gemini script generation.")
-    parser.add_argument("--no-media", action="store_true", help="Skip downloading media (plain calm backdrop).")
-    parser.add_argument("--no-underscore", action="store_true", help="Disable subtle background music bed.")
+    parser.add_argument("--no-media", action="store_true", help="Skip downloading media (plain/artifact frames).")
+    parser.add_argument("--no-underscore", action="store_true", help="Disable dynamic background music score.")
     parser.add_argument("--privacy", default=os.getenv("PRIVACY_STATUS", "private"), help="private/unlisted/public.")
     parser.add_argument("--engine", default=os.getenv("TTS_ENGINE", "auto"), help="auto, gemini, kokoro, or edge.")
     parser.add_argument("--voice", default=os.getenv("TTS_VOICE", ""), help="Optional TTS voice override.")
-    parser.add_argument("--rate", default=os.getenv("TTS_RATE", DEFAULT_RATE), help="Narration rate (e.g. +2%).")
+    parser.add_argument("--rate", default=os.getenv("TTS_RATE", DEFAULT_RATE), help="Narration rate (e.g. +8%).")
     parser.add_argument("--out-dir", default="output", help="Output directory for MP4, thumbnail, and manifest.")
     return parser.parse_args()
 
@@ -48,32 +48,49 @@ def main() -> int:
     )
     beat_tuples = episode.all_beats()
     beats = [b for _, _, b in beat_tuples]
+    total_shots = sum(len(b.resolved_shots()) for b in beats)
     print(
         f"[main] Episode: {episode.episode_id} | '{episode.title}' "
-        f"({len(episode.chapters)} chapters, {len(beats)} beats)",
+        f"({len(episode.chapters)} chapters, {len(beats)} beats, {total_shots} shots)",
         flush=True,
     )
 
     used_urls: set[str] = set()
-    beat_media: list[BeatMedia | None] = []
-    if not args.no_media:
-        for idx, beat in enumerate(beats):
-            sm = fetch_beat_media(beat, out_stem=media_dir / f"beat_{idx:03d}", used_urls=used_urls)
+    used_authors: set[str] = set()
+    url_cache: dict[str, Path] = {}
+    shot_media_by_beat: list[list[BeatMedia | None]] = []
+    first_shot_media: list[BeatMedia | None] = []
+    shot_idx = 0
+    for b_idx, beat in enumerate(beats):
+        shots = beat.resolved_shots()
+        resolved_list: list[BeatMedia | None] = []
+        for shot in shots:
+            shot_idx += 1
+            if args.no_media and shot.kind not in {"text_document", "terminal_snippet", "editorial_stat"}:
+                resolved_list.append(None)
+                continue
+            sm = fetch_shot_media(
+                shot,
+                out_stem=media_dir / f"b{b_idx:02d}_{shot.id}",
+                used_urls=used_urls,
+                used_authors=used_authors,
+                url_cache=url_cache,
+            )
             if sm is not None:
                 print(
-                    f"[media] {idx + 1}/{len(beats)} {beat.id} ({beat.kind}) -> "
+                    f"[media] {shot_idx}/{total_shots} {shot.id} ({shot.kind}) -> "
                     f"{sm.kind}:{sm.source} ({sm.credit[:48]})",
                     flush=True,
                 )
             else:
-                print(f"[media] {idx + 1}/{len(beats)} {beat.id} ({beat.kind}) -> fallback backdrop", flush=True)
-            beat_media.append(sm)
-    else:
-        beat_media = [None for _ in beats]
+                print(f"[media] {shot_idx}/{total_shots} {shot.id} ({shot.kind}) -> fallback frame", flush=True)
+            resolved_list.append(sm)
+        shot_media_by_beat.append(resolved_list)
+        first_shot_media.append(resolved_list[0] if resolved_list else None)
 
     timings, total_duration, voice_label = synthesize_episode_beats(
         beat_tuples,
-        beat_media=beat_media,
+        beat_media=first_shot_media,
         work_dir=work_dir,
         voice=args.voice,
         rate=args.rate,
@@ -88,6 +105,9 @@ def main() -> int:
     if total_duration > 900.0:
         raise RuntimeError(f"Generated video is {total_duration:.1f}s (>15 min safety cap).")
 
+    from src.renderer import collect_foley_events
+
+    foley_events = collect_foley_events(beats, timings)
     master_wav = work_dir / "master.wav"
     build_master_audio(
         timings,
@@ -95,33 +115,33 @@ def main() -> int:
         out_wav=master_wav,
         seed=abs(hash(episode.episode_id)) % 1000,
         enable_underscore=not args.no_underscore,
+        foley_events=foley_events,
     )
 
     video_path = out_dir / f"{episode.episode_id}.mp4"
     render_documentary_video(
         beats=beats,
         beat_timings=timings,
-        beat_media=beat_media,
+        shot_media_by_beat=shot_media_by_beat,
         master_audio_wav=master_wav,
         out_mp4=video_path,
         work_dir=work_dir,
     )
     size_mb = video_path.stat().st_size / (1024 * 1024)
-    print(f"[main] Rendered video: {video_path} ({size_mb:.2f} MB)", flush=True)
+    avg_shot = total_duration / max(1, total_shots)
+    print(f"[main] Rendered video: {video_path} ({size_mb:.2f} MB, avg {avg_shot:.1f}s/shot)", flush=True)
 
-    # Fetch dedicated thumbnail hero portrait (separate URL tracker so it can reuse the subject's best photo).
     thumb_path = out_dir / f"{episode.episode_id}_thumb.jpg"
     thumb_hero: Path | None = None
     if not args.no_media:
-        thumb_beat = Beat(
+        thumb_shot = Shot(
             id="thumbnail_hero",
             kind="portrait",
-            narration=episode.thumbnail.headline,
             wiki_page=episode.thumbnail.wiki_page,
             direct_image_url=episode.thumbnail.direct_image_url,
             media_queries=episode.thumbnail.media_queries,
         )
-        t_media = fetch_beat_media(thumb_beat, out_stem=media_dir / "thumb_hero", used_urls=set())
+        t_media = fetch_shot_media(thumb_shot, out_stem=media_dir / "thumb_hero", used_urls=set())
         if t_media is not None and t_media.kind == "image":
             thumb_hero = t_media.path
     build_thumbnail(episode.thumbnail, hero_image_path=thumb_hero, out_jpg=thumb_path)
@@ -135,6 +155,8 @@ def main() -> int:
                 "episode_id": episode.episode_id,
                 "title": episode.title,
                 "duration_sec": round(total_duration, 2),
+                "total_shots": total_shots,
+                "avg_shot_sec": round(avg_shot, 2),
                 "voice": voice_label,
                 "chapters": chapters_text,
                 "video_path": str(video_path),
@@ -142,12 +164,23 @@ def main() -> int:
                 "media": [
                     {
                         "beat_id": b.id,
-                        "kind": b.kind,
-                        "resolved": None
-                        if sm is None
-                        else {"kind": sm.kind, "source": sm.source, "credit": sm.credit, "is_diagram": sm.is_diagram},
+                        "shots": [
+                            {
+                                "shot_id": s.id,
+                                "kind": s.kind,
+                                "resolved": None
+                                if sm is None
+                                else {
+                                    "kind": sm.kind,
+                                    "source": sm.source,
+                                    "credit": sm.credit,
+                                    "is_diagram": sm.is_diagram,
+                                },
+                            }
+                            for s, sm in zip(b.resolved_shots(), sm_list, strict=True)
+                        ],
                     }
-                    for b, sm in zip(beats, beat_media, strict=True)
+                    for b, sm_list in zip(beats, shot_media_by_beat, strict=True)
                 ],
             },
             indent=2,
@@ -185,6 +218,7 @@ def main() -> int:
             "title": episode.title,
             "voice": voice_label,
             "duration_sec": round(total_duration, 2),
+            "avg_shot_sec": round(avg_shot, 2),
             "privacy_status": args.privacy,
             "thumbnail_uploaded": bool(resp.get("thumbnail_uploaded", False)),
             "sources_count": len(episode.sources),
