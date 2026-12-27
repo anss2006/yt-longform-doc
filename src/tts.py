@@ -25,7 +25,7 @@ FALLBACK_EDGE_VOICES = (
     "en-US-GuyNeural",
     "en-US-ChristopherNeural",
 )
-DEFAULT_RATE = "+8%"  # crisp, engaging modern documentary pace (not sleepy)
+DEFAULT_RATE = "+4%"  # natural modern documentary pace (~5:00-6:00 target, not rushed)
 TICKS_PER_SECOND = 10_000_000.0
 # Keep Gemini TTS to 1-2 requests/video (well under Free Tier 10 RPD and 16,384 output token limit).
 MAX_WORDS_PER_GEMINI_CALL = 480
@@ -49,6 +49,65 @@ def strip_tts_tags(text: str, replace_pause_with: str = " ") -> str:
     if "..." in replace_pause_with:
         cleaned = re.sub(r"\.\s*\.\.\.", "...", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+_ONES = (
+    "",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+)
+_TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+_YEAR_RE = re.compile(r"\b(19\d{2}|20\d{2})\b")
+
+
+def _two_digit_words(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    tens, ones = divmod(n, 10)
+    return f"{_TENS[tens]}-{_ONES[ones]}" if ones else _TENS[tens]
+
+
+def normalize_tts_years(text: str) -> str:
+    """Convert 4-digit years (1900-2099) to natural spoken English for TTS only.
+
+    Prevents Kokoro/espeak-ng from reading 1991 as 'nineteen hundred ninety-one'.
+    Never applied to beat.narration so subtitles keep clean numerals.
+    """
+
+    def _repl(match: re.Match[str]) -> str:
+        year = int(match.group(1))
+        century, rem = divmod(year, 100)
+        if century == 19:
+            if rem == 0:
+                return "nineteen hundred"
+            if rem < 10:
+                return f"nineteen oh {_ONES[rem]}"
+            return f"nineteen {_two_digit_words(rem)}"
+        # 2000-2099
+        if rem == 0:
+            return "two thousand"
+        if rem < 10:
+            return f"two thousand and {_ONES[rem]}"
+        return f"twenty {_two_digit_words(rem)}"
+
+    return _YEAR_RE.sub(_repl, text)
 
 
 def get_audio_duration(audio_path: Path) -> float:
@@ -279,7 +338,7 @@ def extract_clip_audio(
     cmd += [
         "-vn",
         "-af",
-        "highpass=f=85,lowpass=f=13500,loudnorm=I=-16:TP=-1.5:LRA=9",
+        "highpass=f=85,lowpass=f=13500,acompressor=threshold=-20dB:ratio=2.4:attack=10:release=140:makeup=2.0",
         "-ar",
         "48000",
         "-ac",
@@ -367,18 +426,50 @@ def _split_words_into_beats(
     return out
 
 
+def _snap_cut_to_silence_trough(
+    wav_data: np.ndarray,
+    sr: int,
+    target_s: float,
+    min_s: float,
+    max_s: float,
+) -> float:
+    """Snap a beat slice boundary to the quietest 15ms RMS trough in [min_s, max_s]."""
+    n_samples = len(wav_data)
+    if n_samples == 0 or max_s <= min_s + 0.015:
+        return target_s
+    lo = max(0, min(n_samples - 1, int(round(min_s * sr))))
+    hi = max(lo + 1, min(n_samples, int(round(max_s * sr))))
+    win = max(1, int(round(0.015 * sr)))
+    if hi - lo <= win:
+        return target_s
+    mono_sq = np.mean(wav_data[lo:hi] ** 2, axis=1)
+    kernel = np.ones(win, dtype=np.float32) / float(win)
+    energy = np.convolve(mono_sq, kernel, mode="valid")
+    if len(energy) == 0:
+        return target_s
+    best_rel = int(np.argmin(energy))
+    return (lo + best_rel + win // 2) / float(sr)
+
+
 def _slice_wav(src_wav: Path, dst_wav: Path, start_s: float, end_s: float) -> float:
-    """Slice [start_s, end_s] from a 48kHz stereo PCM WAV cleanly via numpy/soundfile."""
+    """Slice [start_s, end_s] from a 48kHz stereo PCM WAV cleanly with 6ms click-free edge fades."""
     data, sr = sf.read(str(src_wav), dtype="float32", always_2d=True)
     i0 = max(0, min(len(data), int(round(start_s * sr))))
     i1 = max(i0 + 1, min(len(data), int(round(end_s * sr))))
-    sf.write(str(dst_wav), data[i0:i1], sr, subtype="PCM_16")
+    seg = data[i0:i1].copy()
+    fade_n = min(len(seg) // 8, int(round(0.006 * sr)))
+    if fade_n > 1:
+        ramp = np.linspace(0.0, 1.0, fade_n, dtype=np.float32)[:, None]
+        seg[:fade_n] *= ramp
+        seg[-fade_n:] *= ramp[::-1]
+    sf.write(str(dst_wav), seg, sr, subtype="PCM_16")
     return (i1 - i0) / float(sr)
 
 
 def _beat_tts_text(beat: Beat) -> str:
-    """Return expressive TTS transcript (prefers beat.tts_text when present, falls back to narration)."""
-    return (beat.tts_text.strip() or beat.narration.strip() or beat.quote_text.strip())
+    """Return expressive TTS transcript with spoken-year normalization (subtitles stay clean)."""
+    raw = beat.tts_text.strip() or beat.narration.strip() or beat.quote_text.strip()
+    return normalize_tts_years(raw)
 
 
 def _beat_caption_text(beat: Beat) -> str:
@@ -406,7 +497,13 @@ def _partition_narration_chunks(
     cur: list[int] = []
     cur_w = 0
     for idx, wc in zip(narr_indices, word_counts, strict=True):
+        is_chapter_break = bool(cur) and beats[idx][0] != beats[cur[-1]][0]
+        near_target_chapter = is_chapter_break and (0.78 * target <= cur_w <= max_words)
         if cur and cur_w + wc > max_words and len(chunks) < n_parts - 1:
+            chunks.append(cur)
+            cur = [idx]
+            cur_w = wc
+        elif cur and len(chunks) < n_parts - 1 and near_target_chapter:
             chunks.append(cur)
             cur = [idx]
             cur_w = wc
@@ -490,6 +587,21 @@ def _synthesize_all_chunks_with_engine(
             ]
 
         slices = _split_words_into_beats(caption_texts, rel_words, dur)
+        if len(slices) > 1 and chunk_wav.exists():
+            chunk_data, chunk_sr = sf.read(str(chunk_wav), dtype="float32", always_2d=True)
+            refined = list(slices)
+            for si in range(len(refined) - 1):
+                cur_s, cur_e, cur_ws = refined[si]
+                nxt_s, nxt_e, nxt_ws = refined[si + 1]
+                prev_word_end = cur_ws[-1].end if cur_ws else max(cur_s + 0.1, cur_e - 0.1)
+                next_word_start = nxt_ws[0].start if nxt_ws else min(nxt_e - 0.1, nxt_s + 0.1)
+                mid = 0.5 * (prev_word_end + next_word_start) if next_word_start > prev_word_end else cur_e
+                win_lo = max(cur_s + 0.15, min(prev_word_end, mid) - 0.04)
+                win_hi = min(nxt_e - 0.15, max(next_word_start, mid) + 0.04)
+                cut_s = _snap_cut_to_silence_trough(chunk_data, chunk_sr, cur_e, win_lo, win_hi)
+                refined[si] = (cur_s, cut_s, cur_ws)
+                refined[si + 1] = (cut_s, nxt_e, nxt_ws)
+            slices = refined
         print(f"[tts] Ready part {c_idx + 1}/{len(chunks)}: {dur:.2f}s [{eng_label}]", flush=True)
         for idx, (rs, re_s, ws) in zip(idx_list, slices, strict=True):
             beat = beats[idx][2]
