@@ -655,7 +655,7 @@ def render_documentary_video(
             is_light = False
             era_png: Path | None = None
             dip_in = is_ch_start and s_idx == 0
-            dip_out = is_ch_end and s_idx == len(shots) - 1
+            dip_out = is_ch_end and s_idx == len(shots) - 1 and bt.audio_source != "clip"
             tag = f"s{shot_counter:03d}"
 
             if shot.kind == "text_document" and shot.document is not None:
