@@ -20,5 +20,10 @@ Human- and AI-readable log of architectural choices, design constraints, and not
 - **Vertical portrait framing (`src/renderer.py`)**: strongly vertical Wikipedia headshots (`w/h < 0.95`) now preserve full head and shoulders over a softly darkened blurred ambient backdrop instead of over-cropping faces.
 - **Thumbnail feathering (`src/thumbnail.py`)**: anchored the left-to-right matte charcoal gradient dynamically to the hero image's actual left edge (eliminating seam lines) and narrowed headline wrap width to `450px` so text never covers the subject.
 
+### Media Relevance Fixes (After First Scheduled Render `51883173502`)
+- **First full render succeeded**: `linus-torvalds-pragmatist` rendered end-to-end (`6.85 min`, `118.81 MB`, `82 KB` thumbnail) before OAuth secrets were added.
+- **Wikipedia single-token false-match bug (`src/media.py`)**: `_search_wikipedia_images()` previously accepted any 1 matching word, allowing `Linus Sebastian` (YouTuber) and `Budd Dairy Food Hall`. Added `_wiki_result_is_relevant()` requiring multi-token match + `wikibase-shortdesc` filtering, and blocked `.svg`/logo URLs inside rasterized Wikipedia `pageimages` thumbnails (`1280px-Git-logo.svg.png`).
+- **Pilot episode upgrades (`episodes/library.json`)**: switched atmospheric shots to `broll_video` (so Pixabay HD landscape clips + Gemini contact-sheet director run), and pinned verified Wikimedia Commons assets for University of Helsinki (`Public domain`), Linus Torvalds IEEE 2018 (`CC BY-SA 4.0`), and Git data-flow diagram (`CC BY-SA 3.0`).
+
 ### Pilot Episode
 - `linus-torvalds-pragmatist`: *How One Pragmatic Engineer Quietly Built Modern Computing* (6 chapters, 24 beats, 966 spoken words ≈ 6.4 min, fact-checked sources, zero cards, diagram contain-fit, interview-clip slot with portrait fallback).

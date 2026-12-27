@@ -65,12 +65,13 @@
           },
           {
             "id": "b02_scale_hook",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "Today, nearly every cloud server on Earth, every machine on the world's top five hundred supercomputers list, and billions of Android phones quietly run on the kernel that student started. And most of the world's software teams collaborate using the second tool he wrote out of sheer impatience.",
             "media_queries": [
               "data center server racks",
-              "supercomputer server room"
+              "server room lights"
             ],
+            "visual_goal": "quiet real data center server racks aisle in landscape",
             "motion": "pan_right"
           },
           {
@@ -111,10 +112,11 @@
             "id": "b05_helsinki",
             "kind": "archival_photo",
             "narration": "To understand why that mindset worked so well, you have to go back to Helsinki in 1991. Linus was twenty-one years old, studying computer science at the University of Helsinki, spending his savings on an Intel 80386 PC.",
+            "attribution": "University of Helsinki Main Building · Public Domain (Wikimedia Commons)",
+            "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/HU-main-building-1944b.jpg",
             "wiki_page": "University of Helsinki",
             "media_queries": [
-              "University of Helsinki main building",
-              "Helsinki 1990s"
+              "University of Helsinki main building"
             ],
             "motion": "pan_left"
           },
@@ -142,24 +144,26 @@
           },
           {
             "id": "b08_usenet",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "On August 25, 1991, he sent a short message to the comp dot os dot minix Usenet newsgroup. He wrote that he was building a free operating system, adding in parentheses: just a hobby, won't be big and professional like GNU.",
             "quote_text": "I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones.",
             "attribution": "Linus Torvalds · comp.os.minix Usenet post (Aug 25, 1991)",
             "media_queries": [
-              "CRT computer terminal vintage",
-              "retro computer keyboard 1990s"
+              "vintage computer terminal",
+              "typing keyboard close up"
             ],
+            "visual_goal": "authentic computer keyboard or terminal screen",
             "motion": "push_in"
           },
           {
             "id": "b09_v001",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "He wasn't even selling a grand vision in that post. He ended by asking strangers what they liked and disliked about Minix, promising nothing in return. By September 1991, Linux version zero point zero one appeared online at ten thousand two hundred and thirty-nine lines of code.",
             "media_queries": [
-              "Linux kernel code",
-              "old IBM PC AT computer"
+              "programming code screen",
+              "software code monitor"
             ],
+            "visual_goal": "real software code on a dark computer monitor",
             "motion": "pan_right"
           }
         ]
@@ -171,20 +175,20 @@
         "beats": [
           {
             "id": "b10_gpl",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "What turned a bedroom project into infrastructure wasn't marketing. In 1992, Linus relicensed the kernel under the GNU General Public License version two. Suddenly anyone could read it, fix a bug, ship it on real hardware, and send the improvement back.",
-            "wiki_page": "GNU General Public License",
             "media_queries": [
-              "Tux Linux penguin",
-              "Linux server"
+              "computer server room",
+              "engineers collaborating office"
             ],
+            "visual_goal": "real developers or server hardware representing open collaboration",
             "motion": "pull_out"
           },
           {
             "id": "b11_gnu_diagram",
             "kind": "diagram",
             "narration": "Crucially, Linus didn't rebuild everything alone. His kernel plugged straight into existing GNU tools like bash and the GCC compiler, turning a fragile hobby kernel into a complete working system.",
-            "attribution": "Linux kernel architecture · Wikimedia Commons",
+            "attribution": "Linux kernel layers · Wikimedia Commons (CC0)",
             "media_queries": [
               "Linux kernel diagram",
               "Linux kernel map architecture"
@@ -220,12 +224,13 @@
         "beats": [
           {
             "id": "b14_patches",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "Then came the second crisis nobody expected. By the early 2000s, managing thousands of Linux patches by email was breaking down. In 2002, the kernel adopted BitKeeper, a proprietary version control tool whose founder, Larry McVoy, gave open-source developers a free license.",
             "media_queries": [
-              "early 2000s office computer programmer",
-              "software developer monitor desk"
+              "software developer typing",
+              "office computer workstation"
             ],
+            "visual_goal": "grounded footage of a developer working at a computer",
             "motion": "push_in"
           },
           {
@@ -242,21 +247,23 @@
             "id": "b16_nobitter",
             "kind": "portrait",
             "narration": "Typically, a moment like that ends in endless mailing-list blame games. Instead, Linus wrote a calm message telling contributors not to blame BitMover, saying Larry had genuinely tried to make it work. Then he looked at existing free tools and hated all of them.",
+            "attribution": "Linus Torvalds · IEEE Ibuka Award 2018 · CC BY-SA 4.0 (Wikimedia Commons)",
+            "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Linus-Torvalds_IEEE_Ibuka_Award_2018.jpg/1920px-Linus-Torvalds_IEEE_Ibuka_Award_2018.jpg",
             "wiki_page": "Linus Torvalds",
             "media_queries": [
-              "Linus Torvalds interview",
-              "Linus Torvalds portrait 2005"
+              "Linus Torvalds IEEE"
             ],
             "motion": "pan_right"
           },
           {
             "id": "b17_three_sec",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "His complaint was brutally concrete. Some systems needed thirty seconds just to apply a single patch and update metadata. Synchronizing with fellow kernel maintainers could mean two hundred and fifty patches at once. Linus set one hard target: patching had to take under three seconds, and it had to prevent corruption by design.",
             "media_queries": [
-              "stopwatch clock dark desk",
-              "typing keyboard dark room"
+              "stopwatch timer clock",
+              "typing keyboard close up"
             ],
+            "visual_goal": "minimal close-up of a stopwatch, clock, or hands typing",
             "motion": "push_in"
           }
         ]
@@ -268,43 +275,46 @@
         "beats": [
           {
             "id": "b18_april3",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "On April 3, 2005, immediately after releasing Linux 2.6.12-rc2, Linus stopped kernel work and started writing C code from scratch. Three days later, on April 6, he announced the new project. By April 7, Git was already tracking its own source code.",
             "media_queries": [
-              "C programming source code terminal",
-              "Linux terminal code screen"
+              "coding computer screen",
+              "developer terminal code"
             ],
+            "visual_goal": "real programming code on a clean monitor, no neon holograms",
             "motion": "pan_left"
           },
           {
             "id": "b19_dag",
             "kind": "diagram",
             "narration": "Its core idea was surprisingly small. Instead of storing messy patch histories on a central server, Git treated every snapshot as an immutable object hashed by its content, linked backward in a directed acyclic graph. If even one bit changed, the entire cryptographic chain noticed.",
-            "attribution": "Git object graph (commit, tree, blob) · Wikimedia Commons",
+            "attribution": "Git data flow diagram · Wikimedia Commons (CC BY-SA 3.0)",
+            "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Git_data_flow_simplified.svg/1920px-Git_data_flow_simplified.svg.png",
             "media_queries": [
-              "Git data model diagram",
-              "Git object graph commit tree blob"
+              "Git data flow"
             ],
             "motion": "static"
           },
           {
             "id": "b20_bench",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "On April 18, Git performed its first multi-branch merge. Eleven days later, on April 29, it was recording patches into the Linux kernel tree at 6.7 patches per second—far faster than his original three-second goal.",
             "media_queries": [
-              "server motherboard circuit board",
-              "computer hardware closeup"
+              "motherboard circuit board",
+              "microchip hardware closeup"
             ],
+            "visual_goal": "authentic macro shot of a real server motherboard or silicon chip",
             "motion": "push_in"
           },
           {
             "id": "b21_junio",
-            "kind": "portrait",
+            "kind": "broll_video",
             "narration": "By June 16, 2005, Git managed the full Linux 2.6.12 release. And just over a month later, on July 26, Linus did something rare for famous founders: he handed Git maintainership over to contributor Junio Hamano, who shipped version 1.0 that December and still leads it.",
-            "wiki_page": "Junio Hamano",
             "media_queries": [
-              "Junio Hamano"
+              "laptop coding desk",
+              "programmer working office"
             ],
+            "visual_goal": "grounded shot of an engineer working calmly on a laptop",
             "motion": "pull_out"
           }
         ]
@@ -316,13 +326,13 @@
         "beats": [
           {
             "id": "b22_why_name",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "Even the name showed his refusal to sound important. Linus joked that Git was simply a random three-letter word no common Unix command used—either global information tracker when it worked, or a mild insult when it didn't. He didn't even assume it would survive forever.",
-            "wiki_page": "Git",
             "media_queries": [
-              "Git command line terminal",
-              "software developer laptop code"
+              "computer terminal typing",
+              "programmer hands laptop"
             ],
+            "visual_goal": "clean close-up of typing or code terminal",
             "motion": "pan_right"
           },
           {
@@ -338,12 +348,13 @@
           },
           {
             "id": "b24_closing",
-            "kind": "archival_photo",
+            "kind": "broll_video",
             "narration": "Two tools built without venture money, without grand manifestos, and without trying to impress anyone outside a mailing list. And yet almost every piece of modern software still sits on top of them. Sometimes the future isn't built by the loudest visionary in the room—it's built by the one engineer who refuses to live with a broken tool.",
             "media_queries": [
-              "modern server hall night lights",
-              "programmer working desk warm light"
+              "data center corridor",
+              "developer desk night"
             ],
+            "visual_goal": "calm, atmospheric real data center corridor or engineer desk at night",
             "motion": "pull_out",
             "pause_after_s": 0.6
           }

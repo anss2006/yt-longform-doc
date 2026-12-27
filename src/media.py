@@ -243,7 +243,8 @@ def _search_wikipedia_pageimage(
             url = str(img.get("source", ""))
             if not url or (url in used_urls and not allow_reuse):
                 continue
-            if url.lower().endswith(".svg") and not is_diagram:
+            low_url = url.lower()
+            if (not is_diagram) and (".svg" in low_url or any(b in low_url for b in BAD_PHOTO_WORDS)):
                 continue
             target = out_path.with_suffix(".png" if is_diagram else ".jpg")
             if _download_valid_image(url, target, is_diagram=is_diagram):
@@ -262,6 +263,38 @@ def _search_wikipedia_pageimage(
     return None
 
 
+def _wiki_result_is_relevant(title: str, shortdesc: str, q_tokens: list[str]) -> bool:
+    """Require strict multi-token relevance and reject unrelated entertainment/food venues."""
+    bad_desc = (
+        "youtuber",
+        "food hall",
+        "restaurant",
+        "singer",
+        "actor",
+        "actress",
+        "rapper",
+        "musician",
+        "footballer",
+        "basketball",
+        "album",
+        "song by",
+        "film",
+        "novel",
+        "television series",
+        "video game",
+        "disambiguation",
+    )
+    desc_low = shortdesc.lower()
+    if any(b in desc_low for b in bad_desc):
+        return False
+    if not q_tokens:
+        return True
+    haystack = f"{title} {shortdesc}".lower()
+    hits = sum(1 for tok in q_tokens if tok in haystack)
+    required = min(2, len(q_tokens))
+    return hits >= required
+
+
 def _search_wikipedia_images(
     query: str,
     out_path: Path,
@@ -273,7 +306,7 @@ def _search_wikipedia_images(
     q_tokens = [
         tok
         for tok in "".join(c if c.isalnum() else " " for c in query.lower()).split()
-        if len(tok) >= 3 and tok not in TECH_STOP_WORDS
+        if len(tok) >= 3 and tok not in TECH_STOP_WORDS and tok not in {"portrait", "night", "lights", "hall"}
     ]
     try:
         resp = _http_get_json(
@@ -284,7 +317,8 @@ def _search_wikipedia_images(
                 "generator": "search",
                 "gsrsearch": query,
                 "gsrlimit": 10,
-                "prop": "pageimages",
+                "prop": "pageimages|pageprops",
+                "ppprop": "wikibase-shortdesc",
                 "piprop": "thumbnail",
                 "pithumbsize": 1920,
             },
@@ -292,8 +326,8 @@ def _search_wikipedia_images(
         pages = sorted((resp.get("query", {}) or {}).get("pages", {}).values(), key=lambda x: x.get("index", 99))
         for pg in pages:
             title = str(pg.get("title", ""))
-            title_low = title.lower()
-            if q_tokens and not any(tok in title_low for tok in q_tokens):
+            desc = str((pg.get("pageprops") or {}).get("wikibase-shortdesc", ""))
+            if not _wiki_result_is_relevant(title, desc, q_tokens):
                 continue
             img = pg.get("thumbnail") or {}
             url = str(img.get("source", ""))

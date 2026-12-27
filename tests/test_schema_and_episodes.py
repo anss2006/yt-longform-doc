@@ -3,8 +3,16 @@ from __future__ import annotations
 from pathlib import Path
 
 from src.episodes import format_chapters, load_library, select_next_episode
+from src.media import _wiki_result_is_relevant
 from src.schema import BeatTiming
 from src.tts import strip_tts_tags
+
+
+def test_wiki_relevance_rejects_false_matches() -> None:
+    assert not _wiki_result_is_relevant("Linus Sebastian", "Canadian YouTuber", ["linus", "torvalds"])
+    assert not _wiki_result_is_relevant("Budd Dairy Food Hall", "Food hall in Columbus, Ohio", ["modern", "server"])
+    assert _wiki_result_is_relevant("Linus Torvalds", "Finnish software engineer", ["linus", "torvalds"])
+    assert _wiki_result_is_relevant("Intel 80386", "Microprocessor", ["intel", "80386"])
 
 
 def test_library_episodes_valid_and_unique() -> None:
