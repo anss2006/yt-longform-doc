@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -92,17 +94,17 @@ def _add_sub_pulse_layer(
         cursor += beat_s
 
 
-def _add_chapter_hit(buf: np.ndarray, at_s: float, amp: float = 0.048) -> None:
-    """Restrained low muffled swell at major act pivots only (zero whoosh/pop clutter)."""
+def _add_chapter_hit(buf: np.ndarray, at_s: float, amp: float = 0.011) -> None:
+    """Ultra-subtle warm low pad swell at major act pivots (never a loud boom)."""
     if at_s < 0.08:
         return
     i0 = int(at_s * SAMPLE_RATE)
-    n = min(len(buf) - i0, int(1.0 * SAMPLE_RATE))
+    n = min(len(buf) - i0, int(1.2 * SAMPLE_RATE))
     if n <= 20:
         return
     t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
-    env = (1.0 - np.exp(-t / 0.032)) * np.exp(-t / 0.40)
-    freq = 72.0 - 26.0 * (t / 1.0)
+    env = (1.0 - np.exp(-t / 0.12)) * np.exp(-t / 0.55)
+    freq = 64.0 - 14.0 * (t / 1.2)
     phase = 2.0 * np.pi * np.cumsum(freq) / SAMPLE_RATE
     sig = np.sin(phase) * env * amp
     buf[i0 : i0 + n, 0] += sig
@@ -174,20 +176,42 @@ def generate_documentary_underscore(
     else:
         spans = [(0.0, duration, "curious")]
 
-    for st, en, mood in spans:
+    xfade_s = 1.8
+    half_xf = xfade_s * 0.5
+    for s_idx, (st, en, mood) in enumerate(spans):
+        ext_st = max(0.0, st - half_xf) if s_idx > 0 else st
+        ext_en = min(duration, en + half_xf) if s_idx < len(spans) - 1 else en
+        sp_l = np.zeros(n_samples, dtype=np.float32)
+        sp_r = np.zeros(n_samples, dtype=np.float32)
         if mood == "tension":
-            _add_sub_pulse_layer(left, right, st, en, root_hz=55.0, bpm=94.0, amp=0.22)
-            _add_felt_pluck_layer(left, right, st, en, (110.0, 130.81, 123.47, 110.0), step_s=1.28, amp=0.14)
+            _add_sub_pulse_layer(sp_l, sp_r, ext_st, ext_en, root_hz=55.0, bpm=94.0, amp=0.22)
+            _add_felt_pluck_layer(sp_l, sp_r, ext_st, ext_en, (110.0, 130.81, 123.47, 110.0), step_s=1.28, amp=0.14)
         elif mood == "build":
-            _add_sub_pulse_layer(left, right, st, en, root_hz=65.41, bpm=104.0, amp=0.16)
-            _add_felt_pluck_layer(left, right, st, en, (130.81, 164.81, 196.0, 174.61), step_s=1.15, amp=0.18)
+            _add_sub_pulse_layer(sp_l, sp_r, ext_st, ext_en, root_hz=65.41, bpm=104.0, amp=0.16)
+            _add_felt_pluck_layer(sp_l, sp_r, ext_st, ext_en, (130.81, 164.81, 196.0, 174.61), step_s=1.15, amp=0.18)
         elif mood == "resolve":
             _add_felt_pluck_layer(
-                left, right, st, en, (130.81, 196.0, 220.0, 246.94, 174.61, 220.0), step_s=1.9, amp=0.20
+                sp_l, sp_r, ext_st, ext_en, (130.81, 196.0, 220.0, 246.94, 174.61, 220.0), step_s=1.9, amp=0.20
             )
         else:
             notes = (110.0, 164.81, 196.0, 146.83, 130.81, 196.0)
-            _add_felt_pluck_layer(left, right, st, en, notes, step_s=1.65, amp=0.16)
+            _add_felt_pluck_layer(sp_l, sp_r, ext_st, ext_en, notes, step_s=1.65, amp=0.16)
+
+        i0 = max(0, int(ext_st * SAMPLE_RATE))
+        i1 = min(n_samples, int(ext_en * SAMPLE_RATE))
+        span_n = i1 - i0
+        if span_n > 20:
+            env = np.ones(span_n, dtype=np.float32)
+            if s_idx > 0:
+                fi = min(span_n // 2, int(xfade_s * SAMPLE_RATE))
+                if fi > 1:
+                    env[:fi] = 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, fi, dtype=np.float32))
+            if s_idx < len(spans) - 1:
+                fo = min(span_n // 2, int(xfade_s * SAMPLE_RATE))
+                if fo > 1:
+                    env[-fo:] = 0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, fo, dtype=np.float32))
+            left[i0:i1] += sp_l[i0:i1] * env
+            right[i0:i1] += sp_r[i0:i1] * env
 
     t = np.arange(n_samples, dtype=np.float32) / SAMPLE_RATE
     warm = 0.045 * np.sin(2.0 * np.pi * 55.0 * t + rng.uniform(0.0, 0.2))
@@ -202,19 +226,21 @@ def generate_documentary_underscore(
         prev_ch = beat_timings[0].chapter_index
         for bt in beat_timings[1:]:
             if bt.chapter_index != prev_ch:
-                _add_chapter_hit(stereo, max(0.0, bt.start - 0.05), amp=0.048)
+                _add_chapter_hit(stereo, max(0.0, bt.start - 0.05), amp=0.011)
                 prev_ch = bt.chapter_index
             if bt.silence_before_s > 0.05 or bt.audio_source == "clip":
                 drop_start = max(0.0, bt.speech_start - max(0.55, bt.silence_before_s))
                 drop_end = min(duration, bt.speech_end if bt.audio_source == "clip" else bt.speech_start + 0.35)
                 i0, i1 = int(drop_start * SAMPLE_RATE), int(drop_end * SAMPLE_RATE)
-                fade_in_n = min((i1 - i0) // 2, int(0.24 * SAMPLE_RATE))
-                fade_out_n = min((i1 - i0) // 2, int(0.30 * SAMPLE_RATE))
+                fade_in_n = min((i1 - i0) // 2, int(0.32 * SAMPLE_RATE))
+                fade_out_n = min((i1 - i0) // 2, int(0.42 * SAMPLE_RATE))
                 if fade_in_n > 10 and i1 > i0:
                     floor = 0.08 if bt.audio_source == "clip" else 0.0
                     gain = np.full(i1 - i0, floor, dtype=np.float32)
-                    gain[:fade_in_n] = np.linspace(1.0, floor, fade_in_n, dtype=np.float32)
-                    gain[-fade_out_n:] = np.linspace(floor, 1.0, fade_out_n, dtype=np.float32)
+                    fi_curve = 0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, fade_in_n, dtype=np.float32))
+                    fo_curve = 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, fade_out_n, dtype=np.float32))
+                    gain[:fade_in_n] = floor + (1.0 - floor) * fi_curve
+                    gain[-fade_out_n:] = floor + (1.0 - floor) * fo_curve
                     stereo[i0:i1] *= gain[:, None]
 
     fade_in = min(n_samples, int(1.0 * SAMPLE_RATE))
@@ -277,12 +303,14 @@ def build_master_audio(
         if end_idx <= start_idx:
             continue
         segment = clip[: end_idx - start_idx].copy()
-        # Slightly longer smooth J-cut fade on real interview stage room tone (no digital cliff).
-        fade_s = 0.085 if bt.audio_source == "clip" else 0.014
-        fade = min(len(segment) // 4, int(fade_s * SAMPLE_RATE))
-        if fade > 0:
-            segment[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)[:, None]
-            segment[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)[:, None]
+        fade_in_s = 0.035 if bt.audio_source == "clip" else 0.014
+        fade_out_s = 0.020 if bt.audio_source == "clip" else 0.014
+        fade_in = min(len(segment) // 4, int(fade_in_s * SAMPLE_RATE))
+        fade_out = min(len(segment) // 4, int(fade_out_s * SAMPLE_RATE))
+        if fade_in > 0:
+            segment[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)[:, None]
+        if fade_out > 0:
+            segment[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)[:, None]
         if bt.audio_source == "clip":
             clip_track[start_idx:end_idx] += segment
         else:
@@ -307,10 +335,10 @@ def build_master_audio(
             beat_timings=beat_timings,
         )[:n_total]
         mag = np.max(np.abs(speech_mix), axis=1)
-        win_len = int(0.16 * SAMPLE_RATE)
+        win_len = int(0.28 * SAMPLE_RATE)
         win = np.ones(win_len, dtype=np.float32) / float(win_len)
-        activity = np.clip(np.convolve(mag, win, mode="same") * 7.5, 0.0, 1.0)
-        duck_gain = 1.0 - 0.58 * activity
+        activity = np.clip(np.convolve(mag, win, mode="same") * 7.0, 0.0, 1.0)
+        duck_gain = 1.0 - 0.45 * activity
         mixed = speech_mix + bed * duck_gain[:, None]
     else:
         mixed = speech_mix
@@ -321,6 +349,47 @@ def build_master_audio(
     raw_mix = out_wav.with_name(out_wav.stem + "_raw.wav")
     _write_stereo_wav(raw_mix, mixed)
 
+    _two_pass_loudnorm(raw_mix, out_wav)
+    raw_mix.unlink(missing_ok=True)
+    return out_wav
+
+
+def _two_pass_loudnorm(raw_wav: Path, out_wav: Path) -> None:
+    """Two-pass linear loudnorm to -14 LUFS (eliminates single-pass transition volume pumping)."""
+    measure = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(raw_wav),
+            "-af",
+            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    m = re.search(r'\{\s*"input_i".*?\}', measure.stderr or "", re.DOTALL)
+    af = "loudnorm=I=-14:TP=-1.5:LRA=11"
+    if m:
+        try:
+            stats = json.loads(m.group(0))
+            if all(
+                k in stats and str(stats[k]).lower() not in {"-inf", "inf", "nan"}
+                for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")
+            ):
+                af = (
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+                    f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+                    f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+                    f"offset={stats['target_offset']}"
+                )
+        except Exception:
+            pass
     subprocess.run(
         [
             "ffmpeg",
@@ -328,9 +397,9 @@ def build_master_audio(
             "-v",
             "error",
             "-i",
-            str(raw_mix),
+            str(raw_wav),
             "-af",
-            "loudnorm=I=-14:TP=-1.5:LRA=11",
+            af,
             "-ar",
             str(SAMPLE_RATE),
             "-ac",
@@ -339,5 +408,3 @@ def build_master_audio(
         ],
         check=True,
     )
-    raw_mix.unlink(missing_ok=True)
-    return out_wav
