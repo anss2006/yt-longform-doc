@@ -481,8 +481,18 @@ def _search_wikimedia_commons_video(query: str, out_path: Path, used_urls: set[s
                 "srlimit": 8,
             },
         )
+        q_tokens = [
+            tok
+            for tok in "".join(c if c.isalnum() else " " for c in query.lower()).split()
+            if len(tok) >= 3 and tok not in TECH_STOP_WORDS and tok not in {"night", "lights", "hall"}
+        ]
         titles = [str(item.get("title", "")) for item in search.get("query", {}).get("search", [])]
-        titles = [t for t in titles if t.lower().endswith((".webm", ".mp4", ".ogv"))]
+        titles = [
+            t
+            for t in titles
+            if t.lower().endswith((".webm", ".mp4", ".ogv"))
+            and _wiki_result_is_relevant(t.replace("File:", ""), "", q_tokens)
+        ]
         if not titles:
             return None
         info = _http_get_json(
@@ -1009,10 +1019,11 @@ def fetch_beat_media(beat: Beat, out_stem: Path, used_urls: set[str]) -> BeatMed
         if wps is not None:
             return wps
 
-    for q in queries:
-        pimg = _search_pixabay_photo(q, out_stem.with_suffix(".jpg"), used_urls)
-        if pimg is not None:
-            return pimg
+    if not prefer_portrait:
+        for q in queries:
+            pimg = _search_pixabay_photo(q, out_stem.with_suffix(".jpg"), used_urls)
+            if pimg is not None:
+                return pimg
 
     # Last-resort reuse of wiki_page image if already used on an earlier shot (never blank!).
     if beat.wiki_page:

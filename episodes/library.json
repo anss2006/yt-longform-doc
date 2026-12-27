@@ -78,9 +78,11 @@
             "id": "b03_portland",
             "kind": "portrait",
             "narration": "No venture funding. No keynote hype cycle. Just Linus Torvalds, working out of a quiet home office in Oregon, still reviewing code decades after he started.",
+            "attribution": "Linus Torvalds · LinuxCon Europe · CC BY-SA 4.0 (Wikimedia Commons)",
+            "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg",
+            "wiki_page": "Linus Torvalds",
             "media_queries": [
-              "Linus Torvalds office",
-              "Linus Torvalds desk"
+              "Linus Torvalds LinuxCon"
             ],
             "motion": "pull_out"
           },
@@ -351,10 +353,10 @@
             "kind": "broll_video",
             "narration": "Two tools built without venture money, without grand manifestos, and without trying to impress anyone outside a mailing list. And yet almost every piece of modern software still sits on top of them. Sometimes the future isn't built by the loudest visionary in the room—it's built by the one engineer who refuses to live with a broken tool.",
             "media_queries": [
-              "data center corridor",
-              "developer desk night"
+              "server room lights",
+              "coding laptop desk"
             ],
-            "visual_goal": "calm, atmospheric real data center corridor or engineer desk at night",
+            "visual_goal": "calm real server room lights or engineer coding at a laptop",
             "motion": "pull_out",
             "pause_after_s": 0.6
           }
