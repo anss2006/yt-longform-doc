@@ -10,5 +10,18 @@
     "thumbnail_uploaded": true,
     "sources_count": 5,
     "uploaded_at_utc": "2026-12-27T13:44:33.729798+00:00"
+  },
+  {
+    "video_id": "ksCYg7ceSBs",
+    "url": "https://www.youtube.com/watch?v=ksCYg7ceSBs",
+    "episode_id": "linus-torvalds-pragmatist",
+    "title": "He Lost His Tool in April 2005. Ten Days Later, He Built Git.",
+    "voice": "kokoro-82m:am_fenrir+am_michael",
+    "duration_sec": 273.75,
+    "avg_shot_sec": 5.48,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 5,
+    "uploaded_at_utc": "2026-12-27T15:27:13.959441+00:00"
   }
 ]
