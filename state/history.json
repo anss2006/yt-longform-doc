@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "video_id": "v46Ae1TTymI",
+    "url": "https://www.youtube.com/watch?v=v46Ae1TTymI",
+    "episode_id": "linus-torvalds-pragmatist",
+    "title": "How One Pragmatic Engineer Quietly Built Modern Computing",
+    "voice": "gemini-3.8-flash-tts:Charon, kokoro-82m:am_michael+am_fenrir",
+    "duration_sec": 396.62,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 5,
+    "uploaded_at_utc": "2026-12-27T13:44:33.729798+00:00"
+  }
+]
