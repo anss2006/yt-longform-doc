@@ -53,19 +53,21 @@
         "beats": [
           {
             "id": "b01_cold_open",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "In April 2005, the biggest software project on Earth lost its memory overnight. No corporate rescue team. No backup plan. Just thousands of engineers suddenly staring at a brick wall.",
             "tts_text": "In April 2005, the biggest software project on Earth lost its memory <short pause> overnight. <breath> No corporate rescue team. No backup plan. Just thousands of engineers <short pause> suddenly staring at a brick wall.",
             "shots": [
               {
                 "id": "s01_date",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.28,
-                "stat": {
-                  "figure": "APRIL 2005",
-                  "label": "Version control revoked",
-                  "detail": "Linux kernel development hits a wall"
-                }
+                "era_stamp": "APRIL 2005",
+                "search_queries": [
+                  "server room data center racks dark",
+                  "computer server corridor lights"
+                ],
+                "visual_goal": "Moody dark server room corridor representing global Linux infrastructure in crisis",
+                "treatment": "natural"
               },
               {
                 "id": "s02_linus_dark",
@@ -79,41 +81,47 @@
               },
               {
                 "id": "s03_no_backup",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.24,
                 "anchor_phrase": "No corporate",
-                "stat": {
-                  "figure": "ZERO BACKUPS",
-                  "label": "License revoked overnight"
-                }
+                "search_queries": [
+                  "network cables blinking server lights",
+                  "data center hardware closeup"
+                ],
+                "visual_goal": "Blinking server rack hardware and network cables with no backup plan",
+                "treatment": "natural"
               },
               {
                 "id": "s03b_engineers_stage",
-                "kind": "portrait",
+                "kind": "broll_video",
                 "fraction": 0.24,
                 "anchor_phrase": "thousands of engineers",
-                "treatment": "bw_archival",
-                "motion": "reframe_tight",
-                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/LinuxCon_Europe_Linus_Torvalds_01.jpg/1920px-LinuxCon_Europe_Linus_Torvalds_01.jpg",
-                "attribution": "Linus Torvalds · LinuxCon Europe · CC BY-SA 4.0"
+                "treatment": "muted_warm",
+                "search_queries": [
+                  "software engineers office monitors night",
+                  "developers working computer screens"
+                ],
+                "visual_goal": "Engineers at monitors staring at a sudden workflow blockade"
               }
             ]
           },
           {
             "id": "b02_ten_days_hook",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "So one guy stopped everything, locked in on his keyboard, and replaced the broken system in days. Today, almost every software team on the planet runs on what he tossed together out of sheer impatience. Oh—and he named it after a British insult.",
             "tts_text": "So one guy stopped everything, locked in on his keyboard, and replaced the broken system <short pause> in DAYS. Today, almost EVERY software team on the planet runs on what he tossed together out of sheer impatience. <chuckle> Oh — and he named it after a British insult.",
             "shots": [
               {
                 "id": "s04_stat_10",
-                "kind": "editorial_stat",
-                "fraction": 0.30,
-                "stat": {
-                  "figure": "10 DAYS",
-                  "label": "From scratch to self-hosting",
-                  "detail": "April 2005 · Portland, Oregon"
-                }
+                "kind": "broll_video",
+                "fraction": 0.3,
+                "era_stamp": "APRIL 2005 · PORTLAND, OREGON",
+                "search_queries": [
+                  "programmer typing mechanical keyboard dark",
+                  "developer hands keyboard closeup"
+                ],
+                "visual_goal": "Close-up of rapid focused typing on a keyboard in low light",
+                "treatment": "natural"
               },
               {
                 "id": "s05_git_flow",
@@ -177,18 +185,23 @@
             "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
             "audio_mode": "clip_only",
             "silence_before_s": 0.35,
-            "pause_after_s": 0.40,
+            "pause_after_s": 0.4,
             "shots": [
               {
                 "id": "s09b_clip_cu",
                 "kind": "interview_clip",
                 "fraction": 1.0,
                 "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
-                "video_crop_box": [0.04, 0.22, 0.56, 0.56],
+                "video_crop_box": [
+                  0.04,
+                  0.22,
+                  0.56,
+                  0.56
+                ],
                 "clip": {
                   "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Keynote-_Linus_Torvalds%2C_Creator_of_Linux_%26_Git%2C_in_Conversation_with_Dirk_Hohndel.webm",
                   "start_s": 1719.15,
-                  "end_s": 1726.35
+                  "end_s": 1727.55
                 },
                 "wiki_page": "Linus Torvalds"
               }
@@ -221,9 +234,9 @@
               {
                 "id": "s11_i386",
                 "kind": "archival_photo",
-                "fraction": 0.30,
+                "fraction": 0.3,
                 "anchor_phrase": "Intel 386",
-                "crop_x_pct": 0.50,
+                "crop_x_pct": 0.5,
                 "crop_y_pct": 0.44,
                 "motion": "push_in",
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/KL_Intel_i386DX.jpg",
@@ -287,69 +300,64 @@
           },
           {
             "id": "b07_v001_lines",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "Read that line again: just a hobby, won't be big and professional. Weeks later, Linux zero point zero one hit the internet. Ten thousand, two hundred and thirty-nine lines of code.",
             "tts_text": "<short pause> Read that line again. Just a hobby, won't be big and professional. <breath> Weeks later, Linux zero point zero one hit the internet. Ten thousand, two hundred and thirty-nine lines of code.",
-            "silence_before_s": 0.30,
+            "silence_before_s": 0.3,
             "shots": [
               {
                 "id": "s15_stat_10239",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.46,
-                "stat": {
-                  "figure": "10,239",
-                  "label": "Lines of code · Linux v0.01",
-                  "detail": "Released September 1991"
-                }
+                "search_queries": [
+                  "vintage computer keyboard typing retro",
+                  "old computer monitor closeup"
+                ],
+                "visual_goal": "Retro desktop computer hardware evoking early 1990s student coding",
+                "treatment": "muted_warm"
               },
               {
                 "id": "s16_term_001",
-                "kind": "terminal_snippet",
+                "kind": "broll_video",
                 "fraction": 0.54,
                 "anchor_phrase": "Weeks later",
-                "terminal": {
-                  "lines": [
-                    "# September 1991 · Helsinki FTP archive",
-                    "$ wc -l linux-0.01/**/*",
-                    "  10239 total",
-                    "",
-                    "# Hardware supported:",
-                    "  386 task switching · AT hard disks only"
-                  ],
-                  "accent_tokens": ["10239", "386"]
-                }
+                "search_queries": [
+                  "computer code screen scrolling dark",
+                  "source code monitor closeup"
+                ],
+                "visual_goal": "Real source code scrolling on a dark display",
+                "treatment": "natural"
               }
             ]
           },
           {
             "id": "b07b_freax",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "He didn't even want to name it Linux. His working title was Freax—a mashed-up joke for free Unix. The volunteer running the university FTP server thought that sounded awful, renamed the folder Linux behind the scenes, and accidentally branded the modern internet.",
             "tts_text": "He didn't even want to name it Linux. <chuckle> His working title was Freax — a mashed-up joke for free Unix. The volunteer running the university FTP server thought that sounded awful, renamed the folder Linux behind the scenes, and accidentally branded the modern internet.",
             "shots": [
               {
                 "id": "s16b_freax_stat",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.44,
-                "stat": {
-                  "figure": "FREAX → LINUX",
-                  "label": "Renamed on the FTP server",
-                  "detail": "Ari Lemmke · Helsinki University of Technology, 1991"
-                }
+                "search_queries": [
+                  "helsinki finland architecture city street",
+                  "nordic university building winter"
+                ],
+                "visual_goal": "Helsinki academic atmosphere where the FTP server sat",
+                "treatment": "muted_warm"
               },
               {
                 "id": "s16c_freax_term",
-                "kind": "terminal_snippet",
+                "kind": "broll_video",
                 "fraction": 0.56,
                 "anchor_phrase": "volunteer running",
-                "terminal": {
-                  "lines": [
-                    "ftp.funet.fi> ls /pub/OS/",
-                    "  drwxr-xr-x   freax   # Linus's working title",
-                    "  drwxr-xr-x   Linux   # Chosen by Ari Lemmke"
-                  ],
-                  "accent_tokens": ["freax", "Linux"]
-                }
+                "search_queries": [
+                  "server rack hard drive lights blinking",
+                  "university computer lab vintage"
+                ],
+                "visual_goal": "FTP server hardware silently hosting the renamed Linux directory",
+                "treatment": "natural"
               }
             ]
           }
@@ -395,7 +403,7 @@
               {
                 "id": "s20_debconf",
                 "kind": "portrait",
-                "fraction": 0.50,
+                "fraction": 0.5,
                 "motion": "pan_right",
                 "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Linus_Torvalds_at_DebConf14.jpg/1920px-Linus_Torvalds_at_DebConf14.jpg",
                 "attribution": "Linus Torvalds · DebConf14 · CC BY 2.0"
@@ -403,7 +411,7 @@
               {
                 "id": "s19_greg_bw",
                 "kind": "portrait",
-                "fraction": 0.50,
+                "fraction": 0.5,
                 "anchor_phrase": "chain of trust",
                 "crop_y_pct": 0.04,
                 "treatment": "bw_archival",
@@ -420,7 +428,7 @@
             "quote_text": "To be a maintainer, you have to have a certain amount of good taste so you can judge other people's code.",
             "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
             "audio_mode": "clip_only",
-            "silence_before_s": 0.30,
+            "silence_before_s": 0.3,
             "pause_after_s": 0.35,
             "shots": [
               {
@@ -428,11 +436,16 @@
                 "kind": "interview_clip",
                 "fraction": 1.0,
                 "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
-                "video_crop_box": [0.04, 0.22, 0.56, 0.56],
+                "video_crop_box": [
+                  0.04,
+                  0.22,
+                  0.56,
+                  0.56
+                ],
                 "clip": {
                   "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Keynote-_Linus_Torvalds%2C_Creator_of_Linux_%26_Git%2C_in_Conversation_with_Dirk_Hohndel.webm",
-                  "start_s": 721.20,
-                  "end_s": 727.55
+                  "start_s": 721.2,
+                  "end_s": 728.95
                 },
                 "wiki_page": "Linus Torvalds"
               }
@@ -440,19 +453,20 @@
           },
           {
             "id": "b11_top500_explosion",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "That chain of trust scaled absurdly fast. By November 2017, every single one of the world's five hundred fastest supercomputers ran Linux. And the codebase? Over twenty-three million lines.",
             "tts_text": "That chain of trust scaled absurdly fast. By November 2017, EVERY single one of the world's five hundred fastest supercomputers ran Linux. And the codebase? Over TWENTY-THREE million lines.",
             "shots": [
               {
                 "id": "s21_stat_500",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.38,
-                "stat": {
-                  "figure": "500 / 500",
-                  "label": "TOP500 supercomputers",
-                  "detail": "Running Linux · November 2017"
-                }
+                "search_queries": [
+                  "supercomputer server hall wide aisle",
+                  "large data center racks lights"
+                ],
+                "visual_goal": "Expansive high-performance computing hall representing the TOP500",
+                "treatment": "natural"
               },
               {
                 "id": "s22_ornl",
@@ -465,14 +479,15 @@
               },
               {
                 "id": "s23_stat_23m",
-                "kind": "editorial_stat",
-                "fraction": 0.30,
+                "kind": "broll_video",
+                "fraction": 0.3,
                 "anchor_phrase": "twenty-three million",
-                "stat": {
-                  "figure": "23M+",
-                  "label": "Lines of kernel code",
-                  "detail": "By 2018 · up from 10,239 in 1991"
-                }
+                "search_queries": [
+                  "fiber optic cables data center glow",
+                  "server infrastructure corridor"
+                ],
+                "visual_goal": "Massive modern server infrastructure powered by 23M+ lines of Linux",
+                "treatment": "natural"
               }
             ]
           }
@@ -482,7 +497,7 @@
         "id": "ch04_bitkeeper_collapse",
         "title": "The Breakup",
         "mood": "tension",
-        "pause_before_s": 0.50,
+        "pause_before_s": 0.5,
         "beats": [
           {
             "id": "b12_email_hell",
@@ -538,7 +553,7 @@
           },
           {
             "id": "b14_hard_target",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "Most mailing lists would've spent six months blaming each other. Linus told everyone to stop attacking BitMover—then set a brutal rule for whatever replaced it. Existing free tools took thirty seconds just to apply one patch. He demanded under three seconds, with zero silent corruption.",
             "tts_text": "Most mailing lists would have spent six months blaming each other. Linus told everyone to stop attacking BitMover — then set a brutal rule for whatever replaced it. <breath> Existing free tools took thirty seconds just to apply one patch. He demanded under THREE seconds, with zero silent corruption.",
             "silence_before_s": 0.25,
@@ -553,14 +568,15 @@
               },
               {
                 "id": "s29_stat_30_3",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.56,
                 "anchor_phrase": "thirty seconds",
-                "stat": {
-                  "figure": "30s → 3s",
-                  "label": "The patching speed limit",
-                  "detail": "250 patches at a time · zero silent corruption"
-                }
+                "search_queries": [
+                  "fast typing keyboard coding closeup",
+                  "stopwatch timer mechanical closeup"
+                ],
+                "visual_goal": "High-speed engineering focus on cutting patch latency from 30s to under 3s",
+                "treatment": "natural"
               }
             ]
           }
@@ -574,25 +590,21 @@
         "beats": [
           {
             "id": "b15_timeline_sprint",
-            "kind": "terminal_snippet",
+            "kind": "broll_video",
             "narration": "April 3, 2005: Linus freezes kernel work and starts typing C from scratch. April 6: he announces the new tool. April 7: Git is already tracking its own source code.",
             "tts_text": "April 3rd, 2005: Linus freezes kernel work and starts typing C from scratch. <short pause> April 6th: he announces the new tool. <short pause> April 7th: Git is already tracking its own source code.",
             "shots": [
               {
                 "id": "s30_sprint_log",
-                "kind": "terminal_snippet",
+                "kind": "broll_video",
                 "fraction": 0.72,
                 "era_stamp": "APRIL 3–7, 2005",
-                "terminal": {
-                  "lines": [
-                    "2005-04-03  Linux 2.6.12-rc2 released · coding begins",
-                    "2005-04-06  Project announced on mailing list",
-                    "2005-04-07  Git becomes self-hosting",
-                    "2005-04-18  First multi-branch merge completes",
-                    "2005-04-29  6.7 patches/sec into Linux tree"
-                  ],
-                  "accent_tokens": ["2005-04-03", "2005-04-06", "2005-04-07", "2005-04-18", "2005-04-29", "6.7 patches/sec"]
-                }
+                "search_queries": [
+                  "late night coding laptop desk lamp",
+                  "programmer coding dark room"
+                ],
+                "visual_goal": "Solo engineer coding relentlessly through a 10-day sprint",
+                "treatment": "muted_warm"
               },
               {
                 "id": "s31_ibm_museum",
@@ -633,36 +645,32 @@
           },
           {
             "id": "b16b_offline_sha",
-            "kind": "terminal_snippet",
+            "kind": "broll_video",
             "narration": "Every developer got the entire history right on their own laptop. No waiting for a central server. No terrified fear of branching. You could experiment offline on a plane, merge cleanly with anyone on Earth, and verify every byte with a single hash.",
             "tts_text": "Every developer got the entire history right on their own laptop. <short pause> No waiting for a central server. No terrified fear of breaking the trunk. You could branch offline on a plane, merge cleanly with anyone on Earth, and verify every byte with a single hash.",
             "shots": [
               {
                 "id": "s33b_sha_term",
-                "kind": "terminal_snippet",
+                "kind": "broll_video",
                 "fraction": 0.48,
-                "terminal": {
-                  "lines": [
-                    "$ git cat-file -p HEAD",
-                    "tree    9d4f2c18a6e...",
-                    "parent  3a81e7b0c12...",
-                    "author  Linus Torvalds <torvalds@osdl.org>",
-                    "",
-                    "# One bit flipped -> completely different SHA-1"
-                  ],
-                  "accent_tokens": ["9d4f2c18a6e...", "3a81e7b0c12...", "SHA-1"]
-                }
+                "search_queries": [
+                  "laptop coding coffee shop desk",
+                  "software developer laptop screen"
+                ],
+                "visual_goal": "Developer working locally with full repository history on a laptop",
+                "treatment": "natural"
               },
               {
                 "id": "s33c_stat_offline",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.26,
                 "anchor_phrase": "experiment offline",
-                "stat": {
-                  "figure": "100% LOCAL",
-                  "label": "Every clone carries the full history",
-                  "detail": "Distributed · Cryptographically verified"
-                }
+                "search_queries": [
+                  "airplane window clouds laptop travel",
+                  "passenger working laptop flight"
+                ],
+                "visual_goal": "Working offline on a plane with full distributed Git history",
+                "treatment": "muted_warm"
               },
               {
                 "id": "s33d_branch_tight",
@@ -676,19 +684,20 @@
           },
           {
             "id": "b17_benchmark_junio",
-            "kind": "editorial_stat",
+            "kind": "broll_video",
             "narration": "By April 29, Git wasn't hitting three seconds a patch—it was ripping through six point seven patches every single second. On June 16, it shipped Linux 2.6.12. And six weeks later, Linus did what almost no famous founder does: he handed Git over to Junio Hamano, and walked back to the kernel.",
             "tts_text": "By April 29th, Git wasn't hitting three seconds a patch — it was ripping through six point seven patches EVERY single second. <breath> On June 16th, it shipped Linux 2.6.12. And six weeks later, Linus did what almost NO famous founder does: he handed Git over to Junio Hamano, and walked right back to the kernel.",
             "shots": [
               {
                 "id": "s34_stat_67",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.38,
-                "stat": {
-                  "figure": "6.7 / sec",
-                  "label": "Patches recorded · April 29, 2005",
-                  "detail": "20× faster than his original 3-second goal"
-                }
+                "search_queries": [
+                  "high speed data center server aisle",
+                  "network switch lights blinking fast"
+                ],
+                "visual_goal": "Rapid throughput evoking 6.7 patches per second into the kernel tree",
+                "treatment": "natural"
               },
               {
                 "id": "s35_summit_racks",
@@ -701,14 +710,15 @@
               },
               {
                 "id": "s36_stat_junio",
-                "kind": "editorial_stat",
-                "fraction": 0.30,
+                "kind": "broll_video",
+                "fraction": 0.3,
                 "anchor_phrase": "six weeks later",
-                "stat": {
-                  "figure": "JULY 26",
-                  "label": "Maintainership handed to Junio Hamano",
-                  "detail": "Git 1.0 shipped December 2005"
-                }
+                "search_queries": [
+                  "tech conference auditorium audience",
+                  "developers collaborating desk monitors"
+                ],
+                "visual_goal": "Open-source community and maintainership handoff",
+                "treatment": "muted_warm"
               }
             ]
           }
@@ -752,13 +762,15 @@
               },
               {
                 "id": "s38_linus_stage_reframe",
-                "kind": "portrait",
+                "kind": "broll_video",
                 "fraction": 0.32,
                 "anchor_phrase": "good mood",
                 "treatment": "muted_warm",
-                "motion": "reframe_tight",
-                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/LinuxCon_Europe_Linus_Torvalds_01.jpg/1920px-LinuxCon_Europe_Linus_Torvalds_01.jpg",
-                "attribution": "Linus Torvalds · LinuxCon Europe · CC BY-SA 4.0"
+                "search_queries": [
+                  "developer smiling laptop office",
+                  "software engineer coding desk"
+                ],
+                "visual_goal": "Everyday software engineer using Git in a good mood"
               }
             ]
           },
@@ -769,19 +781,24 @@
             "quote_text": "Well, I mean, that kind of proves how bad I am at predicting them.",
             "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
             "audio_mode": "clip_only",
-            "silence_before_s": 0.30,
-            "pause_after_s": 0.40,
+            "silence_before_s": 0.3,
+            "pause_after_s": 0.4,
             "shots": [
               {
                 "id": "s38b_clip_predict_cu",
                 "kind": "interview_clip",
                 "fraction": 1.0,
                 "attribution": "Linus Torvalds · Linux Foundation Keynote (Dec 2023) · CC BY 3.0",
-                "video_crop_box": [0.04, 0.22, 0.56, 0.56],
+                "video_crop_box": [
+                  0.04,
+                  0.22,
+                  0.56,
+                  0.56
+                ],
                 "clip": {
                   "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Keynote-_Linus_Torvalds%2C_Creator_of_Linux_%26_Git%2C_in_Conversation_with_Dirk_Hohndel.webm",
-                  "start_s": 1736.50,
-                  "end_s": 1742.55
+                  "start_s": 1736.5,
+                  "end_s": 1743.55
                 },
                 "wiki_page": "Linus Torvalds"
               }
@@ -796,22 +813,26 @@
             "shots": [
               {
                 "id": "s39_summit_end",
-                "kind": "archival_photo",
+                "kind": "broll_video",
                 "fraction": 0.36,
-                "motion": "pull_out",
-                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Summit_Supercomputer_2018.jpg/1920px-Summit_Supercomputer_2018.jpg",
-                "attribution": "Summit Supercomputer · Oak Ridge National Lab · CC BY 2.0"
+                "search_queries": [
+                  "modern server farm wide corridor",
+                  "cloud computing data center lights"
+                ],
+                "visual_goal": "Modern global computing infrastructure resting on Linux and Git",
+                "treatment": "natural"
               },
               {
                 "id": "s40_stat_32",
-                "kind": "editorial_stat",
+                "kind": "broll_video",
                 "fraction": 0.28,
                 "anchor_phrase": "almost every piece",
-                "stat": {
-                  "figure": "1991 – TODAY",
-                  "label": "Two tools beneath modern computing",
-                  "detail": "Linux · Git"
-                }
+                "search_queries": [
+                  "city skyline night lights aerial",
+                  "earth night lights technology"
+                ],
+                "visual_goal": "Global scale of software infrastructure built on two pragmatic tools",
+                "treatment": "natural"
               },
               {
                 "id": "s41_linus_final",
