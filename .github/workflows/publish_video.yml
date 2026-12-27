@@ -94,7 +94,7 @@ jobs:
           PRIVACY_STATUS: ${{ inputs.privacy_status || vars.PRIVACY_STATUS || 'private' }}
           TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'auto' }}
           TTS_VOICE: ${{ vars.TTS_VOICE || '' }}
-          TTS_RATE: ${{ vars.TTS_RATE || '+8%' }}
+          TTS_RATE: ${{ vars.TTS_RATE || '+4%' }}
           CONTAINS_SYNTHETIC_MEDIA: ${{ vars.CONTAINS_SYNTHETIC_MEDIA || 'false' }}
           UPLOAD_THUMBNAIL: ${{ vars.UPLOAD_THUMBNAIL || 'true' }}
           USE_GEMINI_SCRIPTS: ${{ vars.USE_GEMINI_SCRIPTS || 'false' }}
