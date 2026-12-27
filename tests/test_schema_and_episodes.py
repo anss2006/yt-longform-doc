@@ -8,7 +8,9 @@ from src.media import _wiki_result_is_relevant
 from src.schema import Beat, BeatTiming, Chapter, WordTiming
 from src.tts import (
     _partition_narration_chunks,
+    _snap_cut_to_silence_trough,
     _split_words_into_beats,
+    normalize_tts_years,
     strip_tts_tags,
     synthesize_episode_beats,
 )
@@ -187,3 +189,34 @@ def test_format_chapters_starts_at_zero_and_skips_short() -> None:
     assert "Too Short" not in text
     assert "0:30 Origins" in text
     assert "1:35 Legacy" in text
+
+
+def test_normalize_tts_years_handles_1900s_and_2000s() -> None:
+    assert normalize_tts_years("Helsinki, 1991.") == "Helsinki, nineteen ninety-one."
+    assert normalize_tts_years("In 1992 and 2002.") == "In nineteen ninety-two and two thousand and two."
+    assert normalize_tts_years("April 2005.") == "April two thousand and five."
+    assert normalize_tts_years("November 2017.") == "November twenty seventeen."
+    assert normalize_tts_years("In 1905 and 2000.") == "In nineteen oh five and two thousand."
+    # Must not mangle non-year tokens like resolutions
+    assert normalize_tts_years("1920px image") == "1920px image"
+
+
+def test_snap_cut_to_silence_trough_finds_quietest_point() -> None:
+    import numpy as np
+
+    sr = 1000
+    wav = np.ones((1000, 2), dtype=np.float32) * 0.5
+    # Quiet trough centered at 0.50s (samples 460..540)
+    wav[460:540] = 0.001
+    cut = _snap_cut_to_silence_trough(wav, sr, target_s=0.40, min_s=0.35, max_s=0.65)
+    assert 0.46 <= cut <= 0.54
+
+
+def test_library_has_no_banned_ai_slop_slides() -> None:
+    library = load_library(Path("episodes/library.json"))
+    for ep in library:
+        shots = [s for _, _, b in ep.all_beats() for s in b.resolved_shots()]
+        assert not any(s.kind == "editorial_stat" for s in shots)
+        assert not any(s.kind == "terminal_snippet" for s in shots)
+        assert sum(1 for s in shots if s.kind == "text_document") <= 2
+        assert sum(1 for s in shots if s.kind in {"broll_video", "interview_clip"}) >= 10
