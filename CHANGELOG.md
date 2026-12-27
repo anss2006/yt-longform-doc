@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — V3 Kokoro Private Upload Review (`ksCYg7ceSBs`, Run `52128766594`)
+Run `52128766594` (commit `18229f2`) succeeded in `10m44s` (`4.56 min` / `273.75s`, `50` shots, `5.48s` avg/shot, `64.06 MB`, `83 KB` thumb, single voice `kokoro-82m:am_fenrir+am_michael`, all 3 `CC BY 3.0` clips via HTTP range-seek). User review flagged 4 issues — all root-caused and documented in [`README.md`](README.md) §2 for handoff:
+- **Clip cut-offs (verified vs `output/qa/k1_transcript.txt`):** `b04_real_clip_plodding` (`1726.35` vs `1726.9`, ~0.55s early — cuts *"announcements"*), `b10_real_clip_taste` (`727.55` vs `728.3`, ~0.75s early), `b19_real_clip_predict` (`1742.55` vs `1742.9`, ~0.35s early). Compounded by `0.085s` clip fade-out (`src/audio_mix.py:281`) and `0.22s` chapter dip-to-black (`src/renderer.py:658`).
+- **Incorrect year pronunciation (verified via `kokoro_onnx` Tokenizer):** Kokoro/`espeak-ng` phonemizes `1991` → *"nineteen hundred ninety-one"* and `1992` → *"nineteen hundred ninety-two"* (heard immediately at ~40–46s in `b05_helsinki_intro`). Needs spoken-year normalization inside TTS text only.
+- **Cheap AI-slop slides & boring visual rhythm:** `18/50` shots (`36%`) were synthetic slides (`12` `editorial_stat`, `4` `terminal_snippet`, `2` `text_document`), with only `3` real moving video clips (`broll_video: 0`) and repeated Wikimedia portraits. User explicitly rejected the synthetic slides as cheap; next pass should prioritize real footage, real archival imagery, and stronger edits.
+- **Weird chapter-boundary audio:** `_add_chapter_hit()` injects a `72→46 Hz` sine boom (`amp=0.048`, ~70% of the `0.068` bed peak), `generate_documentary_underscore()` hard-cuts moods with zero crossfade, silence drops collide with `duck_gain` (`58%` cut), cross-chapter TTS chunks slice on blind `word.start - 0.04` Whisper bounds, and clips undergo double single-pass `loudnorm`.
+- **Docs updated:** Rewrote [`README.md`](README.md) as a complete handoff & rejected-decisions guide and aligned [`AGENTS.md`](AGENTS.md).
+
 ## 2026-12-27 — V3 Master Editor Polish (Cinema-Grade Documentary Craft)
 Following deep study of pro documentary editing craft (saved as reusable `documentary-editing` skill) and a **full visual audit of all 29 photo/diagram shots**, upgraded every craft layer to eliminate any automated/AI-slop feel:
 - **Full 29-Shot Visual Audit Fixes (`episodes/library.json`):**
