@@ -1472,5 +1472,462 @@
         "id": "ch06"
       }
     ]
+  },
+  {
+    "episode_id": "psychology-of-obsession",
+    "title": "The Psychology of Obsession: How History's Greatest Minds Rewired Their Brains",
+    "description": "Most people think discipline is about forcing yourself to work when you are tired. History's most formidable minds—Nikola Tesla, Alan Turing, Leonardo da Vinci, and Marcus Aurelius—never relied on willpower alone. They rewired their brains to crave the problem itself. Here is the true psychology of obsession, the neurochemistry behind relentless focus, and the quiet human price of becoming unstoppable.",
+    "tags": [
+      "psychology of obsession",
+      "Nikola Tesla",
+      "Alan Turing",
+      "Leonardo da Vinci",
+      "Marcus Aurelius",
+      "deep focus",
+      "dopamine psychology",
+      "documentary",
+      "Coreplane"
+    ],
+    "category_id": "27",
+    "sources": [
+      {
+        "name": "Nikola Tesla — My Inventions (1919)",
+        "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+      },
+      {
+        "name": "Alan Turing and Bletchley Park",
+        "url": "https://en.wikipedia.org/wiki/Alan_Turing"
+      },
+      {
+        "name": "Leonardo da Vinci Notebooks",
+        "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+      },
+      {
+        "name": "Marcus Aurelius — Meditations",
+        "url": "https://en.wikipedia.org/wiki/Marcus_Aurelius"
+      },
+      {
+        "name": "Zeigarnik Effect (Psychology)",
+        "url": "https://en.wikipedia.org/wiki/Zeigarnik_effect"
+      }
+    ],
+    "thumbnail": {
+      "headline": "WHY OBSESSION WINS",
+      "subline": "TESLA · TURING · DA VINCI",
+      "wiki_page": "Nikola Tesla",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tesla_circa_1890.jpeg",
+      "focus_x_pct": 0.72
+    },
+    "chapters": [
+      {
+        "id": "ch1_hook",
+        "title": "The Quiet Madness",
+        "music_mood": "mystery",
+        "beats": [
+          {
+            "id": "b1_hook_open",
+            "kind": "broll_video",
+            "narration": "Look closely at the people who bent history to their will. <short pause> They did not wake up with a morning routine, a cold shower, and a color-coded calendar. <breath> They woke up haunted by a single unanswered question that refused to let them sleep. While everyone else negotiated with comfort, something inside their mind locked onto one target and never let go.",
+            "shots": [
+              {
+                "id": "s1_rain_window",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "dark rain night window city lights",
+                  "man thinking alone night window"
+                ]
+              },
+              {
+                "id": "s1_tesla_portrait",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tesla_circa_1890.jpeg",
+                "caption": "Nikola Tesla, circa 1890",
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b2_willpower_lie",
+            "kind": "broll_video",
+            "narration": "We are taught that greatness is built on willpower—forcing yourself to push through misery. <short pause> But willpower is a battery that dies by four in the afternoon. <breath> Obsession is different. Obsession rewires the brain so the work itself becomes the only relief.",
+            "shots": [
+              {
+                "id": "s2_clock_ticking",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "antique pocket watch ticking close up",
+                  "dark desk lamp writing notebook"
+                ]
+              },
+              {
+                "id": "s2_machiavelli",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg",
+                "caption": "Niccolò Machiavelli",
+                "motion": "pan_right"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2_tesla",
+        "title": "Nikola Tesla and the Mental Blueprint",
+        "music_mood": "tension",
+        "beats": [
+          {
+            "id": "b3_tesla_mind",
+            "kind": "motion_graphic",
+            "narration": "In Budapest, 1882, a twenty-five-year-old Nikola Tesla was walking through a city park at sunset when the rotating magnetic field flashed into his mind in complete three-dimensional detail. <breath> He dropped to his knees and sketched the diagram straight into the dirt with a stick. Tesla didn't build physical prototypes to test his ideas. He ran the motors inside his own head for weeks at a time, listening for imaginary friction and checking which virtual bearings wore down first.",
+            "shots": [
+              {
+                "id": "s3_tesla_board",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "THE MENTAL LABORATORY",
+                  "subtitle": "CASE FILE 01 · NIKOLA TESLA",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "NIKOLA TESLA",
+                      "value": "BUDAPEST, 1882",
+                      "year_or_time": "AGE 25",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tesla_circa_1890.jpeg"
+                    },
+                    {
+                      "label": "MENTAL SIMULATION",
+                      "value": "ZERO PHYSICAL DRAFTS",
+                      "year_or_time": "1919 MEMOIR",
+                      "detail": "Tesla ran AC motors inside his imagination for weeks to inspect virtual wear before cutting metal.",
+                      "highlight_phrase": "inside his imagination",
+                      "stamp_text": "VERIFIED"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s3_sparks_broll",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "electricity sparks dark laboratory",
+                  "vintage copper wire coil"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b4_tesla_cost",
+            "kind": "broll_video",
+            "narration": "He slept barely two hours a night, worked until his hands shook from exhaustion, and turned away love, comfort, and fortune. <short pause> He lit up the entire modern world with alternating current—and yet he died penniless and alone in Room 3327 of the New Yorker Hotel, feeding wounded pigeons from his window. <breath> That is the quiet tragedy of pure obsession: it can hand humanity the future, while silently hollowing out the person who built it.",
+            "shots": [
+              {
+                "id": "s4_lonely_room",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "empty dark hotel room window light",
+                  "city street night fog"
+                ]
+              },
+              {
+                "id": "s4_tesla_close",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tesla_circa_1890.jpeg",
+                "caption": "Tesla's final years in New York",
+                "motion": "pull_out"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3_turing",
+        "title": "Alan Turing and the Unbreakable Code",
+        "music_mood": "tension",
+        "beats": [
+          {
+            "id": "b5_bletchley",
+            "kind": "broll_video",
+            "narration": "Half a century later, in a quiet English estate called Bletchley Park, another obsessive mind walked into Hut Eight. <short pause> Every midnight, the German Enigma machine scrambled its rotors into one of 158 quintillion possible settings. <breath> To a normal mind, that number meant defeat. To Alan Turing, it was an invitation.",
+            "shots": [
+              {
+                "id": "s5_bletchley_mansion",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bletchley_Park_Mansion.jpg/1920px-Bletchley_Park_Mansion.jpg",
+                "caption": "Bletchley Park, Buckinghamshire",
+                "motion": "push_in"
+              },
+              {
+                "id": "s5_enigma_machine",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg",
+                "caption": "German Enigma Cipher Machine",
+                "motion": "pan_left"
+              }
+            ]
+          },
+          {
+            "id": "b6_turing_cascade",
+            "kind": "motion_graphic",
+            "narration": "Turing chained his coffee mug to the radiator so nobody would move it, biked to work wearing a gas mask so pollen wouldn't break his concentration, and designed the Bombe—an electromechanical engine that tore through Enigma's daily keys in twenty minutes. <breath> Historians estimate his relentless fixation shortened World War Two by two full years and saved over fourteen million lives. And yet, the very country he saved would later prosecute him in silence—proving that history rarely rewards obsessive minds while they are still alive.",
+            "shots": [
+              {
+                "id": "s6_turing_metrics",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "The Mathematics of Relentless Focus",
+                  "subtitle": "BLETCHLEY PARK · HUT 8",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "ENIGMA DAILY KEYS",
+                      "value": "158Q",
+                      "detail": "158,962,555,217,826,360,000 possible rotor combinations reset every midnight.",
+                      "numeric_value": 100,
+                      "stamp_text": "14M LIVES"
+                    },
+                    {
+                      "label": "WAR SHORTENED",
+                      "value": "2 YEARS",
+                      "detail": "Estimated impact of Hut 8's daily naval Enigma decryptions.",
+                      "numeric_value": 86
+                    },
+                    {
+                      "label": "BOMBE SPEED",
+                      "value": "20 MIN",
+                      "detail": "Time required to eliminate false rotor settings once a crib was found.",
+                      "numeric_value": 72
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s6_turing_portrait",
+                "kind": "archival_photo",
+                "duration_weight": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Alan_turing_header.jpg",
+                "caption": "Alan Turing (1912–1954)",
+                "motion": "push_in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch4_davinci",
+        "title": "Leonardo da Vinci and Endless Curiosity",
+        "music_mood": "awe",
+        "beats": [
+          {
+            "id": "b7_davinci_notebooks",
+            "kind": "broll_video",
+            "narration": "Then there is Leonardo da Vinci—a man who could not watch a bird tilt its wing or a river curl around a stone without tearing reality apart to see how it worked. <short pause> By flickering candlelight in Florence, he secretly dissected thirty human corpses in a basement just to map the tiny facial muscles behind a single human smile. <breath> He left behind over seven thousand pages of mirror-written notebooks—filled with flying machines, diving suits, and anatomy sketches centuries ahead of his time.",
+            "shots": [
+              {
+                "id": "s7_candle_writing",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "old parchment manuscript candlelight",
+                  "antique sketchbook drawing hand"
+                ]
+              },
+              {
+                "id": "s7_leonardo_portrait",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+                "caption": "Leonardo da Vinci, by Francesco Melzi",
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b8_vitruvian",
+            "kind": "broll_video",
+            "narration": "Notice what Leonardo, Turing, and Tesla all shared. <short pause> None of them were trying to impress a crowd or chase applause. <breath> Their curiosity was so fierce that leaving a question half-answered felt physically painful.",
+            "shots": [
+              {
+                "id": "s8_vitruvian_man",
+                "kind": "archival_photo",
+                "duration_weight": 1.1,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg",
+                "caption": "Vitruvian Man, circa 1490",
+                "motion": "push_in"
+              },
+              {
+                "id": "s8_library_dust",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "ancient library sunlight dust",
+                  "renaissance architecture shadows"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch5_neurochemistry",
+        "title": "The Neurochemistry of Relentless Focus",
+        "music_mood": "mystery",
+        "beats": [
+          {
+            "id": "b9_zeigarnik_doc",
+            "kind": "motion_graphic",
+            "narration": "Modern neuroscience has a name for this mental grip. <short pause> In 1927, psychologist Bluma Zeigarnik discovered that the human brain locks onto unfinished tasks with twice the cognitive tension of completed ones. <breath> Combine that open loop with dopamine—the molecule not of pleasure, but of relentless craving—and your brain stops asking for comfort.",
+            "shots": [
+              {
+                "id": "s9_doc_highlight",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Why the Brain Cannot Let Go",
+                  "subtitle": "PSYCHOLOGICAL RESEARCH · ZEIGARNIK EFFECT (1927)",
+                  "theme": "editorial_paper",
+                  "items": [
+                    {
+                      "label": "FINDING 01",
+                      "value": "Open Cognitive Loops",
+                      "detail": "An interrupted or unsolved problem creates a persistent state of mental tension that keeps the subconscious running around the clock.",
+                      "highlight_phrase": "persistent state of mental tension"
+                    },
+                    {
+                      "label": "FINDING 02",
+                      "value": "Dopamine as Pursuit",
+                      "detail": "Neuroscience shows dopamine spikes highest during anticipation and friction—turning hard problems into an addictive chase.",
+                      "highlight_phrase": "anticipation and friction"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s9_brain_focus",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "chess player thinking deeply dark",
+                  "person writing equations glass board"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b10_stoic_fortress",
+            "kind": "motion_graphic",
+            "narration": "That is why Roman emperor Marcus Aurelius sat alone by oil lamp on the frozen Danube frontier, writing private reminders to himself night after night—never intending for another soul to read them. <breath> He understood a timeless psychological truth: an unfocused mind is dragged around by every passing noise and fear, while a mind anchored to one worthy purpose becomes an unbreakable fortress that chaos cannot touch.",
+            "shots": [
+              {
+                "id": "s10_evidence_board",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "evidence_board",
+                  "title": "THE ARCHITECTURE OF AN UNBREAKABLE MIND",
+                  "subtitle": "COREPLANE SYNTHESIS",
+                  "accent_hex": "#D93829",
+                  "items": [
+                    {
+                      "label": "MARCUS AURELIUS",
+                      "value": "MEDITATIONS, 170 AD",
+                      "year_or_time": "STOIC DISCIPLINE",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/MSR-ra-61-b-1-DM.jpg"
+                    },
+                    {
+                      "label": "THE CORE RULE",
+                      "value": "CHOOSE YOUR OBSESSION",
+                      "year_or_time": "INNER CITADEL",
+                      "detail": "When you narrow your attention to one meaningful craft, distraction loses its power over you.",
+                      "highlight_phrase": "one meaningful craft",
+                      "stamp_text": "LOCKED IN"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s10_fire_embers",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "mountain sunrise fog cinematic",
+                  "roman marble statue shadow"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch6_outro",
+        "title": "The Price of Becoming Unstoppable",
+        "music_mood": "warm_outro",
+        "beats": [
+          {
+            "id": "b11_reflection",
+            "kind": "broll_video",
+            "narration": "You do not need to destroy your health like Tesla, or vanish into a wooden hut like Turing, to harness this force. <short pause> You only need to stop treating your attention like cheap currency to be spent on endless feeds and borrowed opinions. <breath> Pick one craft, one question, one problem that genuinely pulls at your chest—and stay with it long after everyone else has grown bored and walked away.",
+            "shots": [
+              {
+                "id": "s11_night_walk",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "silhouette person looking at horizon sunrise",
+                  "calm ocean waves golden hour"
+                ]
+              },
+              {
+                "id": "s11_writing_desk",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "hands opening notebook morning light",
+                  "coffee steam morning desk"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b12_coreplane_outro",
+            "kind": "broll_video",
+            "narration": "Because in a world engineered to scatter your mind into a thousand pieces, <short pause> the quiet courage to care deeply about one thing is still the rarest superpower on Earth. <breath> If this story stayed with you, subscribe to Coreplane—and tell us in the comments which mind we should dissect next. I'll see you in the next episode.",
+            "shots": [
+              {
+                "id": "s12_stars_sky",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "starry night sky time lapse dark",
+                  "cinematic clouds golden sunset"
+                ]
+              },
+              {
+                "id": "s12_horizon_fade",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "aerial misty mountains dawn",
+                  "quiet library lamp turning off"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
