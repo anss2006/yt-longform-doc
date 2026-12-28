@@ -49,3 +49,11 @@ Every episode MUST match the **Hybrid Cinematic Standard** derived from our two 
 8. **Zero slogan/logo SVGs** (e.g., `Ada_horizon_green_logo_with_slogan.svg.png`): use only high-res photographic portraits, archival photos, or clean B-roll.
 9. **High-CTR Thumbnails** (`src/thumbnail.py`): full-bleed Aperture/Shonen Growth layout (114px bold uppercase headline with `#F5B841` gold punch line, deep directional obsidian gradient, zero grey left-half boxes).
 10. **Emotional, Humane Voice** (`src/tts.py`): Gemini TTS style directs warm, intimate, deeply human storytelling with natural breaths and emotional dynamics.
+
+## V8 Cinema Overhaul (Zero AI Cards, Zero Blank Opening, Zero Audio Glitches)
+1. **Zero floating CSS cards / Polaroids / progress bars (`src/motion.py`)**: Replaced with Lemmino/Aperture full-bleed darkened archival cinema sequences, stark centered serif kinetic counters, and full-bleed declassified quote reveals.
+2. **Zero blank opening seconds (`src/renderer.py`)**: Pre-seed `last_good_image` from the first available image in `beat_media` before Shot 1 renders.
+3. **Zero random mismatched Wikimedia videos (`src/media.py`)**: Skip `_search_wikimedia_commons_video` whenever a `broll_video` shot carries a verified `direct_image_url` fallback.
+4. **Zero audio splice glitches (`src/tts.py`, `src/renderer.py`)**: Upgraded `_slice_wav` to an 18ms raised-cosine (Hann) fade and removed harsh synthetic `shutter` and `stamp_hit` white-noise SFX bursts.
+5. **1-Second / 2-Element Viral Thumbnails (`src/thumbnail.py`)**: Full-bleed dramatic hero subject + 1–2 massive curiosity-gap words (`146px`), zero subline or accent-bar clutter.
+6. **Single-Story High-CTR Topics (`episodes/library.json`)**: No generic multi-person motivational listicles. Focus on one gripping, high-stakes true story (e.g., Episode 4 `agent-garbo-dday-deception`).

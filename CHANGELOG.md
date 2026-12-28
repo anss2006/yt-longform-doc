@@ -1,5 +1,14 @@
 # Changelog
 
+## [V8] — Card-Free Cinema Motion, Glitch-Free Audio, 1:1 Matched Visuals & Episode 4 (`agent-garbo-dday-deception`)
+- **Scrapped all AI-slop CSS cards, Polaroids, pushpins, and progress bars** in `src/motion.py`, replacing them with full-bleed Lemmino/Aperture cinema sequences, stark centered serif kinetic counters, and full-bleed declassified cables.
+- **Eliminated blank opening seconds** in `src/renderer.py` by pre-seeding `last_good_image` from `beat_media` before Shot 1 renders.
+- **Eliminated mismatched random Wikimedia videos** in `src/media.py` by honoring verified `direct_image_url` fallbacks on `broll_video` shots before Wikimedia video search.
+- **Eliminated audio glitches** by upgrading `_slice_wav` in `src/tts.py` to an 18ms raised-cosine (Hann) fade and removing harsh `shutter`/`stamp_hit` white-noise SFX in `src/renderer.py`.
+- **Upgraded `src/thumbnail.py`** to the V8 1-Second / 2-Element viral formula (146px bold headline, zero subline/bar clutter).
+- **Added Episode 4 (`agent-garbo-dday-deception`)**: *"The Chicken Farmer Who Fooled Hitler (And Changed D-Day)"* with 100% hand-verified WWII archival imagery.
+
+
 ## [V7] — Cinema Polish, Kinetic 3D Cards, High-CTR Thumbnails & Episode 3 (`psychology-of-obsession`)
 - **Removed dark `#vignette` and bottom red `#timeline-bar`** across all motion graphics (`src/motion.py`).
 - **Upgraded `intel_desk` & `evidence_board`** to kinetic 3D perspective card-drop spring reveals (`rotateX` + `translateY` + `easeOutBack`).
