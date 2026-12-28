@@ -196,31 +196,6 @@ def _build_intel_or_board_html(spec: MotionGraphicSpec, items_data: list[dict]) 
     z-index: 20; pointer-events: none;
   }}
   #hero-year span {{ color: {accent}; font-weight: 700; }}
-  #timeline-bar {{
-    position: absolute; left: 96px; right: 96px; bottom: 42px; height: 42px;
-    z-index: 20; pointer-events: none;
-    display: flex; align-items: center;
-  }}
-  .tl-track {{
-    position: relative; width: 100%; height: 2px; background: rgba(243,239,230,0.22);
-  }}
-  .tl-fill {{
-    position: absolute; left: 0; top: 0; height: 2px; width: 0%; background: {accent};
-  }}
-  .tl-dot {{
-    position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%;
-    background: {accent}; transform: translateX(-50%);
-    box-shadow: 0 0 14px {accent};
-  }}
-  .tl-label {{
-    position: absolute; top: -30px; transform: translateX(-50%);
-    font-family: "Courier New", monospace; font-size: 18px;
-    letter-spacing: 0.16em; color: rgba(243,239,230,0.88); font-weight: 700;
-  }}
-  #vignette {{
-    position: absolute; inset: 0; pointer-events: none; z-index: 18;
-    background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.72) 100%);
-  }}
   #grain {{
     position: absolute; inset: 0; pointer-events: none; z-index: 19; opacity: 0.055;
   }}
@@ -236,14 +211,6 @@ def _build_intel_or_board_html(spec: MotionGraphicSpec, items_data: list[dict]) 
       <span>●</span> {_esc(spec.subtitle or "COREPLANE DOSSIER")}
       &nbsp;·&nbsp; {_esc(spec.title)}
     </div>
-    <div id="timeline-bar">
-      <div class="tl-track">
-        <div class="tl-fill" id="tl-fill"></div>
-        <div class="tl-dot" id="tl-dot"></div>
-        <div class="tl-label" id="tl-label"></div>
-      </div>
-    </div>
-    <div id="vignette"></div>
     <canvas id="grain" width="480" height="270"></canvas>
   </div>
 <script>
@@ -253,9 +220,6 @@ const ACCENT = {json.dumps(accent)};
 const world = document.getElementById("world");
 const mapSvg = document.getElementById("map-svg");
 const stationsRoot = document.getElementById("stations");
-const tlFill = document.getElementById("tl-fill");
-const tlDot = document.getElementById("tl-dot");
-const tlLabel = document.getElementById("tl-label");
 
 if (!IS_BOARD) {{
   for (let i = 0; i < 14; i++) {{
@@ -376,6 +340,13 @@ function easeInOutCubic(x) {{
   return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 }}
 
+function easeOutBack(x) {{
+  const c = Math.max(0, Math.min(1, x));
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+}}
+
 window.__setFrame = function(frameIdx, totalFrames, tSec) {{
   drawGrain(frameIdx + 1);
   const p = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 1;
@@ -414,8 +385,28 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
     const el = document.getElementById("st_" + idx);
     if (!el) return;
     const isAct = idx === activeIdx;
-    el.style.opacity = isAct ? "1" : "0.34";
-    el.style.filter = isAct ? "blur(0px)" : "blur(2.8px) brightness(0.65)";
+    if (isAct) {{
+      const rev = Math.min(1, localP / 0.24);
+      const spring = easeOutBack(rev);
+      const dropY = 58 * (1 - spring);
+      const tiltX = 24 * (1 - Math.min(1, rev * 1.2));
+      const popScale = 0.86 + 0.14 * spring;
+      const op = Math.min(1, 0.25 + rev * 0.95);
+      const blurPx = Math.max(0, 3.2 * (1 - rev));
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = `blur(${{blurPx.toFixed(2)}}px)`;
+      el.style.transform =
+        `perspective(1100px) translateY(${{dropY.toFixed(1)}}px) `
+        + `rotateX(${{tiltX.toFixed(2)}}deg) rotate(${{st.rot}}deg) scale(${{popScale.toFixed(4)}})`;
+    }} else if (idx < activeIdx) {{
+      el.style.opacity = "0.48";
+      el.style.filter = "blur(1.4px) brightness(0.84)";
+      el.style.transform = `perspective(1100px) rotate(${{st.rot}}deg) scale(0.96)`;
+    }} else {{
+      el.style.opacity = "0.18";
+      el.style.filter = "blur(3.2px) brightness(0.70)";
+      el.style.transform = `perspective(1100px) translateY(58px) rotateX(24deg) rotate(${{st.rot}}deg) scale(0.86)`;
+    }}
 
     const circle = document.getElementById("circle_" + idx);
     if (circle) {{
@@ -438,11 +429,6 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
     tp.el.setAttribute("stroke-dashoffset", String((tp.len * (1 - drawP)).toFixed(1)));
   }});
 
-  const pct = (p * 100).toFixed(2) + "%";
-  tlFill.style.width = pct;
-  tlDot.style.left = pct;
-  tlLabel.style.left = pct;
-  tlLabel.textContent = stationMeta[activeIdx]?.it?.year_or_time || stationMeta[activeIdx]?.it?.label || "";
 }};
 </script>
 </body>
@@ -450,7 +436,7 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
 
 
 def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) -> str:
-    """V6 Dark Cinema Live Counter + HTML5 Canvas Node/Telemetry Particle Stream."""
+    """V7 Studio Editorial 2-Column Data Cascade + Live Counter + Progress Bars."""
     accent = spec.accent_hex or "#D93829"
     items_json = json.dumps(items_data)
     return f"""<!doctype html>
@@ -461,62 +447,121 @@ def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) ->
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: {W}px; height: {H}px; overflow: hidden;
-    background: #06090c; color: #f3efe6;
+    background: #0c0e13; color: #f3efe6;
     font-family: "Inter", "Liberation Sans", sans-serif;
   }}
-  #bg-canvas {{ position: absolute; inset: 0; width: {W}px; height: {H}px; }}
-  .hud {{
-    position: absolute; left: 110px; top: 108px; max-width: 920px; z-index: 10;
+  #stage {{
+    position: relative; width: {W}px; height: {H}px;
+    background-color: #0c0e13;
+    background-image:
+      linear-gradient(to right, rgba(243,239,230,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243,239,230,0.04) 1px, transparent 1px);
+    background-size: 120px 120px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 88px;
+    align-items: center;
+    padding: 96px 112px;
+  }}
+  .left-col {{
+    display: flex; flex-direction: column; justify-content: center;
   }}
   .kicker {{
-    font-family: "Courier New", monospace; font-size: 22px;
-    letter-spacing: 0.24em; text-transform: uppercase; color: rgba(243,239,230,0.68);
-    margin-bottom: 18px;
+    font-family: "Courier New", monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase; color: {accent};
+    margin-bottom: 20px;
   }}
   .counter {{
-    font-family: "Courier New", monospace; font-size: 132px; font-weight: 700;
-    line-height: 0.98; color: {accent}; letter-spacing: -0.02em;
-    text-shadow: 0 0 42px rgba(217, 56, 41, 0.35);
-    margin-bottom: 24px;
+    font-family: "EB Garamond", "Georgia", serif; font-size: 158px; font-weight: 700;
+    line-height: 0.95; color: #f3efe6; letter-spacing: -0.025em;
+    margin-bottom: 26px;
+  }}
+  .accent-rule {{
+    height: 4px; width: 0px; background: {accent}; margin-bottom: 28px;
   }}
   .headline {{
     font-family: "EB Garamond", "Georgia", serif;
-    font-size: 54px; line-height: 1.12; color: #f3efe6; margin-bottom: 16px;
+    font-size: 56px; line-height: 1.1; color: #f3efe6; margin-bottom: 18px;
   }}
   .sub {{
-    font-size: 27px; line-height: 1.45; color: rgba(243,239,230,0.74);
+    font-size: 26px; line-height: 1.48; color: rgba(243,239,230,0.72);
+    max-width: 720px;
   }}
-  #vignette {{
-    position: absolute; inset: 0; pointer-events: none; z-index: 12;
-    background: radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.76) 100%);
+  .right-col {{
+    display: flex; flex-direction: column; gap: 24px;
+  }}
+  .row {{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(243,239,230,0.10);
+    border-radius: 6px;
+    padding: 24px 28px;
+    opacity: 0; transform: translateY(18px);
+  }}
+  .row-top {{
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; margin-bottom: 8px;
+  }}
+  .row-label {{
+    font-family: "Courier New", monospace; font-size: 18px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243,239,230,0.62);
+  }}
+  .row-value {{
+    font-family: "Inter", "Liberation Sans", sans-serif; font-size: 30px;
+    font-weight: 700; color: #f3efe6;
+  }}
+  .row-detail {{
+    font-size: 20px; line-height: 1.38; color: rgba(243,239,230,0.68);
+    margin-bottom: 16px;
+  }}
+  .bar-track {{
+    width: 100%; height: 6px; background: rgba(243,239,230,0.10); border-radius: 3px;
+    overflow: hidden;
+  }}
+  .bar-fill {{
+    height: 100%; width: 0%; background: {accent}; border-radius: 3px;
   }}
 </style>
 </head>
 <body>
-  <canvas id="bg-canvas" width="{W}" height="{H}"></canvas>
-  <div class="hud">
-    <div class="kicker" id="kicker">{_esc(spec.subtitle or "LIVE TELEMETRY")}</div>
-    <div class="counter" id="counter">0</div>
-    <div class="headline" id="headline">{_esc(spec.title)}</div>
-    <div class="sub" id="sub"></div>
+  <div id="stage">
+    <div class="left-col">
+      <div class="kicker" id="kicker">{_esc(spec.subtitle or "DATA DOSSIER")}</div>
+      <div class="counter" id="counter">0</div>
+      <div class="accent-rule" id="accent-rule"></div>
+      <div class="headline" id="headline">{_esc(spec.title)}</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="right-col" id="rows"></div>
   </div>
-  <div id="vignette"></div>
 <script>
 const ITEMS = {items_json};
-const ACCENT = {json.dumps(accent)};
-const canvas = document.getElementById("bg-canvas");
-const ctx = canvas.getContext("2d");
 const counterEl = document.getElementById("counter");
+const ruleEl = document.getElementById("accent-rule");
 const subEl = document.getElementById("sub");
+const rowsEl = document.getElementById("rows");
 
-const LAYERS = [6, 9, 9, 5];
-const nodes = [];
-LAYERS.forEach((cnt, li) => {{
-  const x = 1040 + li * 235;
-  for (let i = 0; i < cnt; i++) {{
-    const y = 540 + (i - (cnt - 1) / 2) * 86;
-    nodes.push({{ x, y, layer: li, id: nodes.length }});
-  }}
+function esc(s) {{
+  return String(s || "").replace(/[&<>"']/g, m => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[m]));
+}}
+function easeOutExpo(x) {{
+  const c = Math.max(0, Math.min(1, x));
+  return c === 1 ? 1 : 1 - Math.pow(2, -10 * c);
+}}
+
+const displayItems = ITEMS.slice(0, 4);
+const maxNum = Math.max(1, ...displayItems.map(it => Number(it.numeric_value) || parseFloat(String(it.value || "").replace(/[^0-9.]/g, "")) || 0));
+displayItems.forEach((it, idx) => {{
+  const row = document.createElement("div");
+  row.className = "row";
+  row.id = "row_" + idx;
+  row.innerHTML =
+    `<div class="row-top">` +
+      `<div class="row-label">${{esc(it.label || it.year_or_time || ("ITEM " + (idx + 1)))}}</div>` +
+      `<div class="row-value">${{esc(it.value || "")}}</div>` +
+    `</div>` +
+    `<div class="row-detail">${{esc(it.detail || "")}}</div>` +
+    `<div class="bar-track"><div class="bar-fill" id="bar_${{idx}}"></div></div>`;
+  rowsEl.appendChild(row);
 }});
 
 const primary = ITEMS[0] || {{ label: "LIMIT", value: "32,767", detail: "", numeric_value: 100 }};
@@ -525,40 +570,9 @@ const prefix = String(primary.value).startsWith("$") ? "$" : "";
 const suffix = String(primary.value).endsWith("M") ? "M" : (String(primary.value).endsWith("%") ? "%" : "");
 const stampFinal = (ITEMS[1] && ITEMS[1].value) || primary.stamp_text || "";
 
-function easeOutExpo(x) {{
-  const c = Math.max(0, Math.min(1, x));
-  return c === 1 ? 1 : 1 - Math.pow(2, -10 * c);
-}}
-
 window.__setFrame = function(frameIdx, totalFrames, tSec) {{
   const p = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 1;
-  ctx.fillStyle = "#06090c";
-  ctx.fillRect(0, 0, {W}, {H});
-
-  const overload = p > 0.72;
-  nodes.forEach(a => {{
-    nodes.forEach(b => {{
-      if (b.layer === a.layer + 1) {{
-        const wave = Math.sin(tSec * 4.5 - a.layer * 1.1 + a.id * 0.7);
-        const hot = overload || wave > 0.55;
-        ctx.strokeStyle = hot ? "rgba(217, 56, 41, 0.34)" : "rgba(170, 200, 215, 0.10)";
-        ctx.lineWidth = hot ? 1.8 : 1.0;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }}
-    }});
-  }});
-
-  nodes.forEach(n => {{
-    const pulse = 0.5 + 0.5 * Math.sin(tSec * 5.0 + n.id);
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, overload ? 5.5 + pulse * 3 : 4.0 + pulse * 1.8, 0, Math.PI * 2);
-    ctx.fillStyle = overload ? ACCENT : (pulse > 0.65 ? "#f3efe6" : "rgba(170,200,215,0.55)");
-    ctx.fill();
-  }});
-
+  const overload = p > 0.78;
   const countP = easeOutExpo(Math.min(1, p / 0.70));
   const curVal = Math.round(rawNum * countP);
   if (overload && stampFinal) {{
@@ -566,7 +580,24 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
   }} else {{
     counterEl.textContent = prefix + curVal.toLocaleString("en-US") + suffix;
   }}
+  ruleEl.style.width = (148 * easeOutExpo(Math.min(1, p / 0.45))).toFixed(1) + "px";
   subEl.textContent = overload && ITEMS[1] ? (ITEMS[1].detail || primary.detail) : (primary.detail || "");
+
+  displayItems.forEach((it, idx) => {{
+    const row = document.getElementById("row_" + idx);
+    const bar = document.getElementById("bar_" + idx);
+    const start = 0.08 + idx * 0.14;
+    const rp = easeOutExpo(Math.max(0, Math.min(1, (p - start) / 0.42)));
+    if (row) {{
+      row.style.opacity = rp.toFixed(3);
+      row.style.transform = `translateY(${{(18 * (1 - rp)).toFixed(1)}}px)`;
+    }}
+    if (bar) {{
+      const val = Number(it.numeric_value) || parseFloat(String(it.value || "").replace(/[^0-9.]/g, "")) || 0;
+      const targetPct = Math.max(12, Math.min(100, (val / maxNum) * 100));
+      bar.style.width = (targetPct * rp).toFixed(2) + "%";
+    }}
+  }});
 }};
 </script>
 </body>
@@ -615,10 +646,6 @@ def _build_doc_highlight_html(spec: MotionGraphicSpec, items_data: list[dict]) -
     padding: 2px 5px;
     border-radius: 3px;
   }}
-  #vignette {{
-    position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,0.68) 100%);
-  }}
 </style>
 </head>
 <body>
@@ -627,7 +654,6 @@ def _build_doc_highlight_html(spec: MotionGraphicSpec, items_data: list[dict]) -
     <div class="doc-title">{_esc(spec.title)}</div>
     <div id="body"></div>
   </div>
-  <div id="vignette"></div>
 <script>
 const ITEMS = {items_json};
 const body = document.getElementById("body");
