@@ -91,12 +91,25 @@ class MotionGraphicItem(BaseModel):
     detail: str = Field(default="", max_length=140)
     numeric_value: float = Field(default=50.0, ge=0.0, le=100.0)
     accent: bool = False
+    image_url: str = Field(default="", max_length=500)
+    highlight_phrase: str = Field(default="", max_length=140)
+    stamp_text: str = Field(default="", max_length=32)
+    year_or_time: str = Field(default="", max_length=24)
 
 
 class MotionGraphicSpec(BaseModel):
     """Programmatic 1080p HTML/CSS/SVG motion graphic rendered via Playwright + FFmpeg."""
 
-    template: Literal["custom_html", "timeline", "chart_bar", "callout_collage"] = "timeline"
+    template: Literal[
+        "intel_desk",
+        "evidence_board",
+        "data_cascade",
+        "doc_highlight",
+        "custom_html",
+        "timeline",
+        "chart_bar",
+        "callout_collage",
+    ] = "intel_desk"
     html_path: str = Field(default="", max_length=260)
     title: str = Field(default="", max_length=120)
     subtitle: str = Field(default="", max_length=90)
