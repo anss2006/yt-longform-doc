@@ -220,3 +220,11 @@ def test_library_has_no_banned_ai_slop_slides() -> None:
         assert not any(s.kind == "terminal_snippet" for s in shots)
         assert sum(1 for s in shots if s.kind == "text_document") <= 2
         assert sum(1 for s in shots if s.kind in {"broll_video", "interview_clip"}) >= 10
+
+def test_broll_shots_have_media_queries() -> None:
+    library = load_library(Path("episodes/library.json"))
+    for ep in library:
+        for _, _, b in ep.all_beats():
+            for s in b.resolved_shots():
+                if s.kind == "broll_video" and s.clip is None:
+                    assert len(s.media_queries) >= 1, f"Shot {s.id} is missing media_queries"
