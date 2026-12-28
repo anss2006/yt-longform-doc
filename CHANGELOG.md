@@ -107,3 +107,23 @@ Human- and AI-readable log of architectural choices, design constraints, and not
 
 ### Pilot Episode
 - `linus-torvalds-pragmatist`: *How One Pragmatic Engineer Quietly Built Modern Computing* (6 chapters, 24 beats, 966 spoken words ≈ 6.4 min, fact-checked sources, zero cards, diagram contain-fit, interview-clip slot with portrait fallback).
+
+
+---
+
+## V6 — Continuous 2.5D Cinematic Canvas + Real Music Stems & Layered SFX (2026-12-28)
+### Why V5 Episode 2 (`ariane-5-flight-501`, Run #7) Was Rejected
+- **Lifeless audio:** `assets/music/` had no audio files yet, so `audio_mix.py` fell back to a quiet synthesized drone (`-23 dBFS`) with tiny foley ticks.
+- **Cheap-looking graphics:** V5 `motion.py` used flat CSS card grids (`timeline`, `chart_bar`, `callout_collage`) that felt like PowerPoint slides.
+- **Flat pacing:** Script read like an encyclopedia summary instead of punchy, high-tension documentary beats.
+
+### What V6 Changed
+- **`src/motion.py` & `src/schema.py`:** Replaced flat slide templates with 4 Netflix/Zane-Hoyer/Coding-Gopher-grade continuous-camera HTML5 Canvas / CSS 3D worlds:
+  - `intel_desk`: Dark intelligence map/desk with one continuous eased 2.5D camera gliding across real base64-embedded archival Polaroids, primary-source clippings, animated crimson threads, red ink circles, rubber stamps, handheld sway, film grain, vignette, and timeline scrubber.
+  - `evidence_board`: Warm corkboard detective wall with red pushpins, catenary red yarn, Polaroids, and rubber stamp slams.
+  - `data_cascade`: Dark cinema live-ticking counter (`32,767` -> `OVERFLOW`, `$370M`) + HTML5 Canvas node-network stream.
+  - `doc_highlight`: Tactile floating primary document with animated yellow highlighter sweeps.
+- **`assets/music/` & `src/uploader.py`:** Committed 4 real mastered CC BY 4.0 documentary tracks (*Crypto*, *Rising Tide*, *Black Vortex*, *Clean Soul* by Kevin MacLeod) and auto-appended the required CC BY 4.0 attribution in `build_video_metadata()`.
+- **`src/audio_mix.py` & `src/renderer.py`:** Raised real-music bed peak from `0.068` to `0.165` (`-15.6 dBFS` in pauses, 52% smooth ducking under speech), disabled the raw 55Hz sine drone when real stems are present, and added studio-crafted layered SFX (`whoosh`, `sub_boom`, `pen_circle`, `stamp_hit`, `shutter`) auto-triggered by camera moves, highlights, stamps, and silence reveals.
+- **`episodes/library.json`:** Rebuilt `ariane-5-flight-501` in V6 Hybrid Cinematic style with 6 continuous-camera/document/cascade sequences and punchy pause-paced narration.
+- **`AGENTS.md`:** Replaced with a full V1→V6 AI handoff & DO/DO NOT playbook.
