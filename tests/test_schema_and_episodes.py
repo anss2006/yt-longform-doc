@@ -134,7 +134,7 @@ def test_select_next_episode_skips_history(tmp_path: Path) -> None:
     hist = tmp_path / "history.json"
     hist.write_text(f'[{{"episode_id": "{lib[0].episode_id}"}}]', encoding="utf-8")
     picked = select_next_episode(use_gemini=False, library_path=Path("episodes/library.json"), history_path=hist)
-    assert picked.episode_id == lib[0].episode_id
+    assert picked.episode_id == (lib[1].episode_id if len(lib) > 1 else lib[0].episode_id)
 
 
 def test_format_chapters_starts_at_zero_and_skips_short() -> None:
