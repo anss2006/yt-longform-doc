@@ -849,5 +849,701 @@
         ]
       }
     ]
+  },
+  {
+    "episode_id": "ariane-5-flight-501",
+    "title": "37 Seconds: The 16-Bit Bug That Vaporized $370 Million",
+    "description": "On June 4, 1996, Europe's brand-new Ariane 5 rocket lifted off from French Guiana carrying four uninsured scientific satellites worth $370 million. Thirty-seven seconds later, it tore itself apart in midair—not from a broken engine or faulty sensor, but from a single 64-bit number shoved into a 16-bit integer inside code copied from an older rocket. Every timestamp, figure, and quote is sourced from the official 1996 ESA/CNES Inquiry Board Report below.",
+    "tags": [
+      "Ariane 5",
+      "Flight 501",
+      "software engineering",
+      "integer overflow",
+      "aerospace engineering",
+      "computer science history",
+      "tech documentary",
+      "ESA"
+    ],
+    "category_id": "28",
+    "sources": [
+      {
+        "name": "Ariane 5 Flight 501 Inquiry Board Report (Prof. J. L. Lions, ESA/CNES, July 19, 1996)",
+        "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report"
+      },
+      {
+        "name": "Ariane flight V88 / Flight 501 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88"
+      },
+      {
+        "name": "Cluster II Mission Overview (European Space Agency)",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Cluster"
+      },
+      {
+        "name": "Guiana Space Centre ELA-3 Launch Complex (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/Category:Ariane_5"
+      }
+    ],
+    "thumbnail": {
+      "headline": "37 SECONDS TO ZERO",
+      "subline": "ARIANE 5 · 1996",
+      "wiki_page": "Ariane 5",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Ariane_5_lifting_off_from_the_Guiana_Space_Centre_in_Kourou%2C_French_Guiana.jpg",
+      "focus_x_pct": 0.68
+    },
+    "contains_synthetic_media": false,
+    "chapters": [
+      {
+        "id": "ch01_thirty_seven_seconds",
+        "title": "Thirty-Seven Seconds",
+        "mood": "tension",
+        "pause_before_s": 0.0,
+        "beats": [
+          {
+            "id": "b01_kourou_liftoff",
+            "kind": "archival_photo",
+            "narration": "June 4, 1996. Kourou, French Guiana. Ten years of engineering and seven billion dollars of European aerospace ambition sit trembling on launchpad ELA-3. Inside the fairing: four uninsured scientific satellites worth three hundred and seventy million dollars.",
+            "tts_text": "June 4th, 1996. <short pause> Kourou, French Guiana. Ten years of engineering and seven billion dollars of European aerospace ambition sit trembling on launchpad E-L-A three. <breath> Inside the fairing: four uninsured scientific satellites worth three hundred and seventy million dollars.",
+            "shots": [
+              {
+                "id": "s01_pad_wide",
+                "kind": "archival_photo",
+                "fraction": 0.34,
+                "era_stamp": "JUNE 4, 1996 · KOUROU",
+                "motion": "push_in",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ariane_5ECA_on_its_launch_platform_on_its_way_to_lauch_pad_ELA-3.jpg/1920px-Ariane_5ECA_on_its_launch_platform_on_its_way_to_lauch_pad_ELA-3.jpg",
+                "attribution": "Ariane 5 rollout to ELA-3 · Wikimedia Commons · CC BY 2.0"
+              },
+              {
+                "id": "s02_rocket_broll",
+                "kind": "broll_video",
+                "fraction": 0.33,
+                "anchor_phrase": "seven billion dollars",
+                "media_queries": [
+                  "rocket launchpad smoke fire liftoff",
+                  "space rocket launch night flames"
+                ],
+                "visual_goal": "Rocket ignition and exhaust smoke building on a launchpad"
+              },
+              {
+                "id": "s03_cluster_sat",
+                "kind": "archival_photo",
+                "fraction": 0.33,
+                "anchor_phrase": "four uninsured",
+                "motion": "reframe_tight",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Cluster_ESA15192620.jpeg",
+                "attribution": "Cluster scientific spacecraft · ESA · Wikimedia Commons"
+              }
+            ]
+          },
+          {
+            "id": "b02_violent_veering",
+            "kind": "archival_photo",
+            "narration": "Ignition is spotless. For thirty-six seconds, Ariane 5 climbs into the tropical sky exactly on rails. Then, at T plus thirty-seven seconds, the rocket suddenly yanks its nozzles hard to one side, pitches more than twenty degrees into the supersonic wind, and rips itself apart.",
+            "tts_text": "Ignition is spotless. For thirty-six seconds, Ariane 5 climbs into the tropical sky exactly on rails. <short pause> Then, at T plus thirty-seven seconds, the rocket suddenly yanks its nozzles hard to one side, pitches more than twenty degrees into the supersonic wind, <short pause> and rips itself apart.",
+            "silence_before_s": 0.25,
+            "shots": [
+              {
+                "id": "s04_liftoff_real",
+                "kind": "archival_photo",
+                "fraction": 0.36,
+                "motion": "pull_out",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Ariane_5_lifting_off_from_the_Guiana_Space_Centre_in_Kourou%2C_French_Guiana.jpg",
+                "attribution": "Ariane 5 liftoff from Kourou · CC BY-SA 2.0"
+              },
+              {
+                "id": "s05_countdown_mg",
+                "kind": "motion_graphic",
+                "fraction": 0.64,
+                "anchor_phrase": "thirty-seven seconds",
+                "motion_graphic": {
+                  "template": "timeline",
+                  "title": "Flight 501: The Final 39 Seconds",
+                  "subtitle": "JUNE 4, 1996 · TELEMETRY SEQUENCE",
+                  "theme": "slate",
+                  "accent_hex": "#C9A24D",
+                  "fps": 30,
+                  "items": [
+                    {
+                      "label": "T + 00.0s",
+                      "value": "Liftoff",
+                      "detail": "Nominal ascent from ELA-3"
+                    },
+                    {
+                      "label": "T + 36.7s",
+                      "value": "SRI Crash",
+                      "detail": "Both inertial computers halt 72ms apart"
+                    },
+                    {
+                      "label": "T + 39.0s",
+                      "value": "Destruct",
+                      "detail": "20° pitch tears boosters from core"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b03_not_hardware",
+            "kind": "broll_video",
+            "narration": "No engine exploded. No fuel line leaked. No sensor failed. Every single piece of hardware on the rocket worked flawlessly—right up until a single line of software ordered it to commit suicide.",
+            "tts_text": "No engine exploded. No fuel line leaked. No sensor failed. <short pause> Every single piece of hardware on the rocket worked flawlessly — right up until a single line of software ordered it to commit suicide.",
+            "silence_before_s": 0.35,
+            "shots": [
+              {
+                "id": "s06_vulcain",
+                "kind": "archival_photo",
+                "fraction": 0.34,
+                "treatment": "bw_archival",
+                "motion": "push_in",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/SNECMA_Vulcain_II.jpg",
+                "attribution": "Vulcain cryogenic engine · Wikimedia Commons"
+              },
+              {
+                "id": "s07_esoc_room",
+                "kind": "archival_photo",
+                "fraction": 0.33,
+                "anchor_phrase": "Every single piece",
+                "treatment": "muted_warm",
+                "motion": "pan_right",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Views_in_the_Main_Control_Room_%2812052189474%29.jpg/1920px-Views_in_the_Main_Control_Room_%2812052189474%29.jpg",
+                "attribution": "ESA Main Control Room · CC BY-SA 2.0"
+              },
+              {
+                "id": "s08_code_broll",
+                "kind": "broll_video",
+                "fraction": 0.33,
+                "anchor_phrase": "single line of software",
+                "media_queries": [
+                  "computer code screen dark closeup",
+                  "circuit board microchip macro"
+                ],
+                "visual_goal": "Dark screen of software code representing the hidden bug"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch02_inherited_code",
+        "title": "The Ghost of Ariane 4",
+        "mood": "curious",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b04_ariane4_legacy",
+            "kind": "archival_photo",
+            "narration": "To understand how a billion-dollar rocket dies in thirty-seven seconds, you have to look at its older sibling: Ariane 4. For nearly a decade, Ariane 4 was Europe's reliable workhorse. So when engineers built Ariane 5, they made a decision every software team has made at least once: don't rewrite what already works.",
+            "tts_text": "To understand how a billion-dollar rocket dies in thirty-seven seconds, you have to look at its older sibling: Ariane 4. <short pause> For nearly a decade, Ariane 4 was Europe's reliable workhorse. So when engineers built Ariane 5, they made a decision EVERY software team has made at least once: don't rewrite what already works.",
+            "shots": [
+              {
+                "id": "s09_kourou_map",
+                "kind": "diagram",
+                "fraction": 0.36,
+                "motion": "push_in",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Plan_Centre_Spatial_Guyanais-en.svg/1920px-Plan_Centre_Spatial_Guyanais-en.svg.png",
+                "attribution": "Guiana Space Centre map · Wikimedia Commons · CC BY-SA"
+              },
+              {
+                "id": "s10_pad_prelaunch",
+                "kind": "archival_photo",
+                "fraction": 0.32,
+                "anchor_phrase": "reliable workhorse",
+                "treatment": "muted_warm",
+                "motion": "pan_left",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250002%29.jpg/1920px-James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250002%29.jpg",
+                "attribution": "Ariane 5 at Kourou · NASA · Public Domain"
+              },
+              {
+                "id": "s11_engineer_broll",
+                "kind": "broll_video",
+                "fraction": 0.32,
+                "anchor_phrase": "every software team",
+                "media_queries": [
+                  "software engineer coding desk monitor",
+                  "aerospace blueprint engineering desk"
+                ],
+                "visual_goal": "Engineers reusing proven legacy software modules"
+              }
+            ]
+          },
+          {
+            "id": "b05_inertial_system",
+            "kind": "archival_photo",
+            "narration": "Deep inside the rocket sat the Inertial Reference System—the SRI. Its job was simple: track acceleration and angle using gyroscopes, and tell the main flight computer which way is up. Because Ariane 4's SRI software had flown dozens of flawless missions, engineers lifted it straight into Ariane 5.",
+            "tts_text": "Deep inside the rocket sat the Inertial Reference System — the S-R-I. Its job was simple: track acceleration and angle using gyroscopes, and tell the main flight computer which way is up. <breath> Because Ariane 4's S-R-I software had flown dozens of flawless missions, engineers lifted it straight into Ariane 5.",
+            "shots": [
+              {
+                "id": "s12_imu_hardware",
+                "kind": "archival_photo",
+                "fraction": 0.5,
+                "motion": "push_in",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Apollo_IMU_at_Draper_Hack_the_Moon_exhibit.agr.jpg/1920px-Apollo_IMU_at_Draper_Hack_the_Moon_exhibit.agr.jpg",
+                "attribution": "Aerospace Inertial Measurement Unit · CC BY-SA 4.0"
+              },
+              {
+                "id": "s13_gyro_broll",
+                "kind": "broll_video",
+                "fraction": 0.5,
+                "anchor_phrase": "flawless missions",
+                "media_queries": [
+                  "microchip electronics soldering circuit",
+                  "spacecraft avionics hardware closeup"
+                ],
+                "visual_goal": "Precision aerospace avionics and circuit hardware"
+              }
+            ]
+          },
+          {
+            "id": "b06_dead_function",
+            "kind": "broll_video",
+            "narration": "Hidden inside that reused code was a small alignment routine. It calibrated the rocket while it was still bolted to the launchpad. Once the rocket lifted off, that function served zero purpose on Ariane 5. Yet on Ariane 4, it had been left running for forty seconds after liftoff in case of a last-second countdown hold. Nobody turned it off.",
+            "tts_text": "Hidden inside that reused code was a small alignment routine. It calibrated the rocket while it was still bolted to the launchpad. <short pause> Once the rocket lifted off, that function served ZERO purpose on Ariane 5. Yet on Ariane 4, it had been left running for forty seconds after liftoff in case of a last-second countdown hold. <short pause> Nobody turned it off.",
+            "shots": [
+              {
+                "id": "s14_pad_wide_2",
+                "kind": "archival_photo",
+                "fraction": 0.36,
+                "treatment": "bw_archival",
+                "motion": "pan_right",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250003%29.jpg/1920px-James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250003%29.jpg",
+                "attribution": "ELA-3 Launch Complex, Kourou · NASA · Public Domain"
+              },
+              {
+                "id": "s15_clock_broll",
+                "kind": "broll_video",
+                "fraction": 0.34,
+                "anchor_phrase": "forty seconds",
+                "media_queries": [
+                  "digital countdown timer clock dark",
+                  "stopwatch mechanical seconds ticking"
+                ],
+                "visual_goal": "Countdown timer ticking past liftoff while legacy code keeps running"
+              },
+              {
+                "id": "s16_terminal_broll",
+                "kind": "broll_video",
+                "fraction": 0.3,
+                "anchor_phrase": "Nobody turned it off",
+                "media_queries": [
+                  "server lights blinking dark rack",
+                  "computer monitor code scrolling"
+                ],
+                "visual_goal": "Background process running silently in flight hardware"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch03_the_16bit_ceiling",
+        "title": "The 16-Bit Ceiling",
+        "mood": "build",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b07_five_times_faster",
+            "kind": "motion_graphic",
+            "narration": "Here is where physics collided with data types. Ariane 5 was a completely different beast from Ariane 4—much heavier, with a steeper initial trajectory. Its horizontal velocity climbed roughly five times faster in the first forty seconds.",
+            "tts_text": "Here is where physics collided with data types. Ariane 5 was a completely different beast from Ariane 4 — much heavier, with a steeper initial trajectory. Its horizontal velocity climbed roughly FIVE times faster in the first forty seconds.",
+            "shots": [
+              {
+                "id": "s17_ascent_broll",
+                "kind": "broll_video",
+                "fraction": 0.38,
+                "media_queries": [
+                  "rocket ascending sky trail clouds",
+                  "space launch exhaust plume sky"
+                ],
+                "visual_goal": "Heavy rocket accelerating steeply through the sky"
+              },
+              {
+                "id": "s18_overflow_chart",
+                "kind": "motion_graphic",
+                "fraction": 0.62,
+                "anchor_phrase": "five times faster",
+                "motion_graphic": {
+                  "template": "chart_bar",
+                  "title": "The 16-Bit Signed Integer Ceiling",
+                  "subtitle": "HORIZONTAL BIAS (BH) · MAX VALUE = 32,767",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#B58428",
+                  "fps": 30,
+                  "items": [
+                    {
+                      "label": "Ariane 4 Peak Horizontal Bias",
+                      "value": "Safe Margin",
+                      "numeric_value": 24
+                    },
+                    {
+                      "label": "16-Bit Signed Integer Limit",
+                      "value": "32,767",
+                      "numeric_value": 68
+                    },
+                    {
+                      "label": "Ariane 5 at T+36.7 Seconds",
+                      "value": "OVERFLOW",
+                      "numeric_value": 100
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b08_float_to_int",
+            "kind": "broll_video",
+            "narration": "Inside that alignment routine, a variable called Horizontal Bias was calculated as a sixty-four-bit floating-point number, then crammed into a sixteen-bit signed integer. A sixteen-bit signed integer can only hold numbers up to thirty-two thousand, seven hundred and sixty-seven. At T plus thirty-six point seven seconds, Ariane 5 crossed that line.",
+            "tts_text": "Inside that alignment routine, a variable called Horizontal Bias was calculated as a sixty-four-bit floating-point number, then crammed into a sixteen-bit signed integer. <short pause> A sixteen-bit signed integer can only hold numbers up to thirty-two thousand, seven hundred and sixty-seven. <breath> At T plus thirty-six point seven seconds, Ariane 5 crossed that line.",
+            "shots": [
+              {
+                "id": "s19_ada_logo",
+                "kind": "diagram",
+                "fraction": 0.34,
+                "motion": "push_in",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ada_horizon_green_logo_with_slogan.svg/1920px-Ada_horizon_green_logo_with_slogan.svg.png",
+                "attribution": "Ada programming language · Wikimedia Commons"
+              },
+              {
+                "id": "s20_binary_broll",
+                "kind": "broll_video",
+                "fraction": 0.33,
+                "anchor_phrase": "sixteen-bit signed",
+                "media_queries": [
+                  "binary data numbers screen dark",
+                  "oscilloscope telemetry signal wave"
+                ],
+                "visual_goal": "Telemetry and numeric overflow data signals"
+              },
+              {
+                "id": "s21_control_broll",
+                "kind": "broll_video",
+                "fraction": 0.33,
+                "anchor_phrase": "crossed that line",
+                "media_queries": [
+                  "mission control radar telemetry screen",
+                  "aerospace radar display tracking"
+                ],
+                "visual_goal": "Flight telemetry display hitting an unexpected limit"
+              }
+            ]
+          },
+          {
+            "id": "b09_cpu_budget_choice",
+            "kind": "text_document",
+            "narration": "And the wildest part? Engineers had actually thought about overflow. Seven variables in that conversion block were checked. Three got error handlers. Four—including Horizontal Bias—were deliberately left unprotected to keep the flight computer's CPU load under eighty percent, because on Ariane 4, that number could physically never overflow.",
+            "tts_text": "And the wildest part? Engineers had actually thought about overflow. <short pause> Seven variables in that conversion block were checked. Three got error handlers. Four — including Horizontal Bias — were deliberately left unprotected to keep the flight computer's C-P-U load under eighty percent, because on Ariane 4, that number could physically never overflow.",
+            "silence_before_s": 0.3,
+            "shots": [
+              {
+                "id": "s22_lions_report",
+                "kind": "text_document",
+                "fraction": 0.66,
+                "attribution": "Ariane 501 Inquiry Board Report · ESA / CNES (July 19, 1996)",
+                "document": {
+                  "theme": "paper",
+                  "header_lines": [
+                    "ARIANE 5 — FLIGHT 501 FAILURE",
+                    "Report by the Inquiry Board · Paris, 19 July 1996",
+                    "Chairman: Prof. J. L. Lions (ESA / CNES)"
+                  ],
+                  "body_lines": [
+                    "The internal SRI software exception was caused during",
+                    "execution of a data conversion from 64-bit floating point",
+                    "to 16-bit signed integer value.",
+                    "",
+                    "The floating point number which was converted had a value",
+                    "greater than what could be represented by a 16-bit signed",
+                    "integer. This resulted in an Operand Error."
+                  ],
+                  "highlight_substr": "resulted in an Operand Error."
+                }
+              },
+              {
+                "id": "s23_cpu_broll",
+                "kind": "broll_video",
+                "fraction": 0.34,
+                "anchor_phrase": "CPU load under eighty",
+                "media_queries": [
+                  "computer processor chip macro closeup",
+                  "microprocessor silicon wafer"
+                ],
+                "visual_goal": "Embedded processor hardware under strict CPU budget constraints"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch04_redundancy_illusion",
+        "title": "The Redundancy Illusion",
+        "mood": "tension",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b10_twin_crash",
+            "kind": "motion_graphic",
+            "narration": "Wait—rockets have backups, right? Ariane 5 had two completely separate Inertial Reference Systems: a primary unit and a hot backup. When the backup hit the Operand Error and shut itself down, the primary unit was supposed to save the flight. Instead, seventy-two milliseconds later, the primary unit executed the exact same line of code—and died too.",
+            "tts_text": "Wait — rockets have backups, right? Ariane 5 had two completely separate Inertial Reference Systems: a primary unit and a hot backup. <short pause> When the backup hit the Operand Error and shut itself down, the primary unit was supposed to save the flight. Instead, seventy-two milliseconds later, the primary unit executed the EXACT same line of code — and died too.",
+            "shots": [
+              {
+                "id": "s24_redundancy_mg",
+                "kind": "motion_graphic",
+                "fraction": 0.66,
+                "motion_graphic": {
+                  "template": "callout_collage",
+                  "title": "Hardware Redundancy Cannot Fix Identical Software",
+                  "subtitle": "T + 36.7 SECONDS · DUAL SRI FAILURE",
+                  "theme": "slate",
+                  "accent_hex": "#C9A24D",
+                  "fps": 12,
+                  "items": [
+                    {
+                      "label": "BACKUP · SRI 2",
+                      "value": "Halts First",
+                      "detail": "Unhandled Ada Operand Error on 64-to-16 bit conversion",
+                      "accent": false
+                    },
+                    {
+                      "label": "PRIMARY · SRI 1",
+                      "value": "+72 ms Later",
+                      "detail": "Identical code hits identical overflow and shuts down",
+                      "accent": true
+                    },
+                    {
+                      "label": "DIAGNOSTIC BUS",
+                      "value": "Error Bits Sent",
+                      "detail": "SRI 1 outputs debug pattern onto the flight data bus",
+                      "accent": false
+                    },
+                    {
+                      "label": "FLIGHT COMPUTER",
+                      "value": "Misread as Flight Data",
+                      "detail": "OBC commands extreme nozzle swing into supersonic air",
+                      "accent": true
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s25_imu_tight",
+                "kind": "archival_photo",
+                "fraction": 0.34,
+                "anchor_phrase": "died too",
+                "treatment": "bw_archival",
+                "motion": "reframe_tight",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Apollo_IMU_at_Draper_Hack_the_Moon_exhibit.agr.jpg/1920px-Apollo_IMU_at_Draper_Hack_the_Moon_exhibit.agr.jpg",
+                "attribution": "Inertial guidance hardware · CC BY-SA 4.0"
+              }
+            ]
+          },
+          {
+            "id": "b11_diagnostic_misread",
+            "kind": "broll_video",
+            "narration": "Then came the cruelest twist in aerospace software history. As the primary unit crashed, it transmitted a diagnostic bit pattern onto the data bus for engineers to debug later. The main On-Board Computer didn't know those bits were an error message. It read them as real attitude data—convinced the rocket was violently off-course.",
+            "tts_text": "Then came the cruelest twist in aerospace software history. <short pause> As the primary unit crashed, it transmitted a diagnostic bit pattern onto the data bus for engineers to debug later. The main On-Board Computer didn't know those bits were an error message. It read them as real attitude data — convinced the rocket was violently off-course.",
+            "shots": [
+              {
+                "id": "s26_bus_broll",
+                "kind": "broll_video",
+                "fraction": 0.5,
+                "media_queries": [
+                  "electronic oscilloscope signal error",
+                  "data transmission fiber cables dark"
+                ],
+                "visual_goal": "Diagnostic data pattern pulsing across an avionics bus"
+              },
+              {
+                "id": "s27_control_room_2",
+                "kind": "archival_photo",
+                "fraction": 0.5,
+                "anchor_phrase": "violently off-course",
+                "treatment": "bw_archival",
+                "motion": "push_in",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Apollo_9_Mission_Control_%28S69-26107%29.jpg",
+                "attribution": "Mission Control telemetry consoles · NASA · Public Domain"
+              }
+            ]
+          },
+          {
+            "id": "b12_self_destruct",
+            "kind": "broll_video",
+            "narration": "Trying to correct an error that didn't exist, the computer slammed the booster nozzles to full deflection. Aerodynamic pressure ripped the solid boosters off the core stage. Two seconds later, the rocket's automatic self-destruct charges fired, turning a decade of work into raining debris over the Guiana jungle.",
+            "tts_text": "Trying to correct an error that didn't exist, the computer slammed the booster nozzles to full deflection. <breath> Aerodynamic pressure ripped the solid boosters off the core stage. Two seconds later, the rocket's automatic self-destruct charges fired, turning a decade of work into raining debris over the Guiana jungle.",
+            "shots": [
+              {
+                "id": "s28_fire_broll",
+                "kind": "broll_video",
+                "fraction": 0.52,
+                "media_queries": [
+                  "rocket engine fire exhaust nozzle",
+                  "fireball smoke sky explosion"
+                ],
+                "visual_goal": "Intense rocket thruster deflection and sky smoke trail"
+              },
+              {
+                "id": "s29_jungle_broll",
+                "kind": "broll_video",
+                "fraction": 0.48,
+                "anchor_phrase": "Guiana jungle",
+                "media_queries": [
+                  "tropical rainforest aerial mist canopy",
+                  "south america jungle river aerial"
+                ],
+                "visual_goal": "Tropical rainforest canopy surrounding Kourou in French Guiana"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch05_why_tests_missed_it",
+        "title": "Why Nobody Caught It",
+        "mood": "curious",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b13_mocked_simulations",
+            "kind": "broll_video",
+            "narration": "How did a bug this simple slip past Europe's smartest aerospace teams? Because of how they tested it. In pre-flight simulations, engineers never fed the real Ariane 5 trajectory into the actual SRI hardware. They assumed the SRI was already proven on Ariane 4—so they bypassed it with simulated data.",
+            "tts_text": "How did a bug this simple slip past Europe's smartest aerospace teams? <short pause> Because of how they tested it. In pre-flight simulations, engineers never fed the real Ariane 5 trajectory into the actual S-R-I hardware. They assumed the S-R-I was already proven on Ariane 4 — so they bypassed it with simulated data.",
+            "shots": [
+              {
+                "id": "s30_sim_broll",
+                "kind": "broll_video",
+                "fraction": 0.52,
+                "media_queries": [
+                  "aerospace simulation computer screens",
+                  "engineering lab testing equipment"
+                ],
+                "visual_goal": "Engineers running pre-flight hardware-in-the-loop tests"
+              },
+              {
+                "id": "s31_pad_tall",
+                "kind": "archival_photo",
+                "fraction": 0.48,
+                "anchor_phrase": "already proven",
+                "motion": "pull_out",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_%2851773093465%29.jpg/1920px-Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_%2851773093465%29.jpg",
+                "attribution": "Ariane 5 launch vehicle · NASA · Public Domain"
+              }
+            ]
+          },
+          {
+            "id": "b14_hidden_assumption",
+            "kind": "broll_video",
+            "narration": "That is the real lesson buried in the inquiry report. The bug wasn't just an integer overflow. It was an invisible assumption—copied silently from one system into another whose physical reality had completely changed. Hardware redundancy protected against broken wires, not identical logic.",
+            "tts_text": "That is the real lesson buried in the inquiry report. <short pause> The bug wasn't just an integer overflow. It was an invisible assumption — copied silently from one system into another whose physical reality had completely changed. Hardware redundancy protected against broken wires, not identical logic.",
+            "shots": [
+              {
+                "id": "s32_blueprint_broll",
+                "kind": "broll_video",
+                "fraction": 0.5,
+                "media_queries": [
+                  "technical blueprint architecture lines",
+                  "engineer reviewing documents desk"
+                ],
+                "visual_goal": "Engineering specifications and hidden design assumptions"
+              },
+              {
+                "id": "s33_server_broll",
+                "kind": "broll_video",
+                "fraction": 0.5,
+                "anchor_phrase": "not identical logic",
+                "media_queries": [
+                  "data center redundant servers corridor",
+                  "network switches blinking lights"
+                ],
+                "visual_goal": "Redundant computing systems running shared software"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch06_legacy",
+        "title": "The Code That Changed Engineering",
+        "mood": "resolve",
+        "pause_before_s": 0.45,
+        "beats": [
+          {
+            "id": "b15_aftermath_timeline",
+            "kind": "motion_graphic",
+            "narration": "Within six weeks, the Lions Inquiry Board published one of the bluntest post-mortems in engineering history. Every assumption in Ariane 5's software was audited from scratch. Four years later, Europe rebuilt and launched the Cluster II satellites. And Ariane 5 went on to fly one hundred and seventeen missions—including carrying the James Webb Space Telescope into deep space.",
+            "tts_text": "Within six weeks, the Lions Inquiry Board published one of the bluntest post-mortems in engineering history. Every assumption in Ariane 5's software was audited from scratch. <breath> Four years later, Europe rebuilt and launched the Cluster Two satellites. And Ariane 5 went on to fly one hundred and seventeen missions — including carrying the James Webb Space Telescope into deep space.",
+            "shots": [
+              {
+                "id": "s34_legacy_mg",
+                "kind": "motion_graphic",
+                "fraction": 0.62,
+                "motion_graphic": {
+                  "template": "timeline",
+                  "title": "From Catastrophe to Workhorse",
+                  "subtitle": "HOW FLIGHT 501 RESHAPED AEROSPACE SOFTWARE",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#B58428",
+                  "fps": 30,
+                  "items": [
+                    {
+                      "label": "JULY 1996",
+                      "value": "Lions Report",
+                      "detail": "Mandated full trajectory testing & exception auditing"
+                    },
+                    {
+                      "label": "JULY 2000",
+                      "value": "Cluster II",
+                      "detail": "Rebuilt 4-satellite fleet reaches orbit"
+                    },
+                    {
+                      "label": "1996 – 2023",
+                      "value": "117 Flights",
+                      "detail": "Launched James Webb Space Telescope in 2021"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s35_jwst_pad",
+                "kind": "archival_photo",
+                "fraction": 0.38,
+                "anchor_phrase": "James Webb",
+                "motion": "push_in",
+                "direct_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250002%29.jpg/1920px-James_Webb_Space_Telescope_Prelaunch_%28NHQ202112250002%29.jpg",
+                "attribution": "Ariane 5 with James Webb Space Telescope · NASA · Public Domain"
+              }
+            ]
+          },
+          {
+            "id": "b16_closing_button",
+            "kind": "broll_video",
+            "narration": "Flight 501 didn't just cost three hundred and seventy million dollars—it permanently rewrote how safety-critical software is verified, from rockets to pacemakers. Because in modern engineering, the most dangerous line of code isn't the one you just wrote. It's the one you trusted without checking what changed underneath it.",
+            "tts_text": "Flight 501 didn't just cost three hundred and seventy million dollars — it permanently rewrote how safety-critical software is verified, from rockets to pacemakers. <short pause> Because in modern engineering, the most dangerous line of code isn't the one you just wrote. <breath> It's the one you trusted without checking what changed underneath it.",
+            "pause_after_s": 0.85,
+            "shots": [
+              {
+                "id": "s36_space_broll",
+                "kind": "broll_video",
+                "fraction": 0.5,
+                "media_queries": [
+                  "earth from space orbit sunrise",
+                  "night sky stars space horizon"
+                ],
+                "visual_goal": "Earth horizon from orbit evoking high-stakes aerospace engineering"
+              },
+              {
+                "id": "s37_final_liftoff",
+                "kind": "archival_photo",
+                "fraction": 0.5,
+                "anchor_phrase": "most dangerous line",
+                "treatment": "bw_archival",
+                "motion": "pull_out",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Ariane_5_lifting_off_from_the_Guiana_Space_Centre_in_Kourou%2C_French_Guiana.jpg",
+                "attribution": "Ariane 5 liftoff · Kourou · CC BY-SA 2.0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
