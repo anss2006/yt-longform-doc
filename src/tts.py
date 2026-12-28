@@ -457,9 +457,10 @@ def _slice_wav(src_wav: Path, dst_wav: Path, start_s: float, end_s: float) -> fl
     i0 = max(0, min(len(data), int(round(start_s * sr))))
     i1 = max(i0 + 1, min(len(data), int(round(end_s * sr))))
     seg = data[i0:i1].copy()
-    fade_n = min(len(seg) // 8, int(round(0.006 * sr)))
+    fade_n = min(len(seg) // 6, int(round(0.018 * sr)))
     if fade_n > 1:
-        ramp = np.linspace(0.0, 1.0, fade_n, dtype=np.float32)[:, None]
+        lin = np.linspace(0.0, 1.0, fade_n, dtype=np.float32)
+        ramp = (0.5 * (1.0 - np.cos(np.pi * lin))).astype(np.float32)[:, None]
         seg[:fade_n] *= ramp
         seg[-fade_n:] *= ramp[::-1]
     sf.write(str(dst_wav), seg, sr, subtype="PCM_16")
