@@ -1065,10 +1065,11 @@ def fetch_shot_media(
         )
         if px is not None:
             return px
-        for q in queries:
-            wv = _search_wikimedia_commons_video(q, out_stem.with_suffix(".webm"), used_urls)
-            if wv is not None:
-                return wv
+        if not shot.direct_image_url:
+            for q in queries:
+                wv = _search_wikimedia_commons_video(q, out_stem.with_suffix(".webm"), used_urls)
+                if wv is not None:
+                    return wv
         if not shot.direct_image_url and not shot.wiki_page:
             return None
 
