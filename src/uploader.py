@@ -40,6 +40,10 @@ def build_video_metadata(
     if episode.sources:
         src_lines = "\n".join(f"- {s.name}: {s.url}" for s in episode.sources)
         sections.append("Sources & References\n" + src_lines)
+    sections.append(
+        'Music\n"Crypto", "Rising Tide", "Black Vortex", "Clean Soul" — Kevin MacLeod (incompetech.com)\n'
+        "Licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    )
     description = "\n\n".join(sections).strip()[:4900]
 
     tags: list[str] = []
