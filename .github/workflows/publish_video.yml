@@ -1,11 +1,7 @@
 name: Publish Long-Form Documentary
 
 on:
-  schedule:
-    # Twice weekly: Tuesday & Friday at 22:17 UTC
-    # (~5:17 PM EST / 6:17 PM EDT, 2:17 PM PST / 3:17 PM PDT, 3:47 AM IST).
-    # Off-minute (:17) avoids GitHub Actions top-of-hour queue congestion.
-    - cron: "17 22 * * 2,5"
+  # Hybrid 2x/week workflow: episodes are directed and QA'd in session before manual dispatch.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -80,7 +76,11 @@ jobs:
           path: |
             ~/.cache/kokoro
             ~/.cache/huggingface
-          key: tts-models-v1-kokoro-fp16-whisper-tiny-en
+            ~/.cache/ms-playwright
+          key: tts-and-motion-v2-kokoro-whisper-chromium
+
+      - name: Ensure Playwright Chromium for HTML motion graphics
+        run: playwright install chromium
 
       - name: Render and publish documentary
         env:
