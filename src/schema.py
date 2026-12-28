@@ -13,6 +13,7 @@ BeatKind = Literal[
     "text_document",
     "terminal_snippet",
     "editorial_stat",
+    "motion_graphic",
 ]
 AudioMode = Literal["narration", "clip_only", "muted_broll"]
 MotionStyle = Literal["auto", "push_in", "pull_out", "pan_left", "pan_right", "reframe_tight", "static"]
@@ -82,6 +83,29 @@ class EditorialStatSpec(BaseModel):
     accent_color: str = Field(default="#D6B26B", max_length=16)
 
 
+class MotionGraphicItem(BaseModel):
+    """Structured data point rendered inside a programmatic HTML/SVG motion graphic."""
+
+    label: str = Field(min_length=1, max_length=60)
+    value: str = Field(min_length=1, max_length=60)
+    detail: str = Field(default="", max_length=140)
+    numeric_value: float = Field(default=50.0, ge=0.0, le=100.0)
+    accent: bool = False
+
+
+class MotionGraphicSpec(BaseModel):
+    """Programmatic 1080p HTML/CSS/SVG motion graphic rendered via Playwright + FFmpeg."""
+
+    template: Literal["custom_html", "timeline", "chart_bar", "callout_collage"] = "timeline"
+    html_path: str = Field(default="", max_length=260)
+    title: str = Field(default="", max_length=120)
+    subtitle: str = Field(default="", max_length=90)
+    items: list[MotionGraphicItem] = Field(default_factory=list, max_length=8)
+    accent_hex: str = Field(default="#C9A24D", max_length=16)
+    theme: Literal["editorial_paper", "slate"] = "slate"
+    fps: Literal[12, 30] = 30
+
+
 class Shot(BaseModel):
     """Single visual cut (~2.5-6s) inside a Beat so visuals change on every new noun, number, or twist."""
 
@@ -105,6 +129,7 @@ class Shot(BaseModel):
     document: TextDocumentSpec | None = None
     terminal: TerminalSnippetSpec | None = None
     stat: EditorialStatSpec | None = None
+    motion_graphic: MotionGraphicSpec | None = None
 
     @field_validator("direct_image_url")
     @classmethod
@@ -135,9 +160,11 @@ class Beat(BaseModel):
     visual_goal: str = Field(default="", max_length=220)
     pause_after_s: float = Field(default=0.16, ge=0.0, le=2.0)
     silence_before_s: float = Field(default=0.0, ge=0.0, le=2.5)
+    j_cut_s: float = Field(default=0.0, ge=0.0, le=1.2)
     document: TextDocumentSpec | None = None
     terminal: TerminalSnippetSpec | None = None
     stat: EditorialStatSpec | None = None
+    motion_graphic: MotionGraphicSpec | None = None
     shots: list[Shot] = Field(default_factory=list, max_length=8)
 
     @field_validator("direct_image_url")
@@ -178,6 +205,7 @@ class Beat(BaseModel):
                 document=self.document,
                 terminal=self.terminal,
                 stat=self.stat,
+                motion_graphic=self.motion_graphic,
             )
         ]
 
@@ -255,6 +283,7 @@ class BeatTiming(BaseModel):
     speech_start: float
     speech_end: float
     silence_before_s: float = 0.0
+    j_cut_s: float = 0.0
     audio_path: str
     audio_source: str  # "tts" or "clip"
     is_quote: bool = False
