@@ -92,20 +92,18 @@ def build_thumbnail(
     draw = ImageDraw.Draw(composed)
     max_text_w = 640
     headline = spec.headline.strip().upper()
-    font_size = 114
+    font_size = 146
     font = _load_font("headline", font_size)
     lines = _wrap_headline(draw, headline, font, max_text_w)
-    while len(lines) > 3 and font_size > 66:
-        font_size -= 8
+    while len(lines) > 2 and font_size > 84:
+        font_size -= 10
         font = _load_font("headline", font_size)
         lines = _wrap_headline(draw, headline, font, max_text_w)
 
     line_step = int(font_size * 1.04)
     block_h = line_step * len(lines)
-    start_y = (THUMB_H - block_h) // 2 - (28 if spec.subline.strip() else 0)
+    start_y = (THUMB_H - block_h) // 2 - 14
     x_pad = 64
-
-    draw.rectangle((x_pad, start_y - 26, x_pad + 86, start_y - 18), fill=(245, 184, 65, 255))
 
     for i, ln in enumerate(lines):
         y = start_y + i * line_step
@@ -113,13 +111,6 @@ def build_thumbnail(
         color = (245, 184, 65, 255) if is_accent_line else (250, 248, 244, 255)
         draw.text((x_pad + 4, y + 6), ln, font=font, fill=(0, 0, 0, 210))
         draw.text((x_pad, y), ln, font=font, fill=color)
-
-    if spec.subline.strip():
-        sub_y = start_y + block_h + 26
-        sub_font = _load_font("subline", 30)
-        sub_txt = spec.subline.strip().upper()
-        draw.text((x_pad + 2, sub_y + 3), sub_txt, font=sub_font, fill=(0, 0, 0, 190))
-        draw.text((x_pad, sub_y), sub_txt, font=sub_font, fill=(225, 222, 215, 240))
 
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     composed.convert("RGB").save(out_jpg, format="JPEG", quality=93, optimize=True)
