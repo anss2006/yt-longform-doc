@@ -102,3 +102,43 @@ def test_ass_subtitles_and_light_diagram_style(tmp_path: Path) -> None:
     assert ",Credit," in content
     assert ",CreditDark," in content
     assert "Linus Torvalds" in content
+
+def test_real_music_stem_loader_and_motion_html(tmp_path: Path) -> None:
+    import soundfile as sf
+
+    from src.motion import build_motion_html
+    from src.schema import MotionGraphicItem, MotionGraphicSpec
+
+    music_dir = tmp_path / "music"
+    music_dir.mkdir()
+    t = np.linspace(0.0, 1.0, SAMPLE_RATE, endpoint=False, dtype=np.float32)
+    tone = np.stack([0.3 * np.sin(2.0 * np.pi * 220.0 * t), 0.3 * np.sin(2.0 * np.pi * 220.0 * t)], axis=1)
+    sf.write(str(music_dir / "tension.wav"), tone, SAMPLE_RATE, subtype="PCM_16")
+
+    timings = [
+        BeatTiming(
+            beat_id="m1",
+            chapter_index=0,
+            chapter_title="Act 1",
+            chapter_mood="tension",
+            start=0.0,
+            end=1.5,
+            speech_start=0.1,
+            speech_end=1.3,
+            audio_path="a.wav",
+            audio_source="tts",
+        )
+    ]
+    bed = generate_documentary_underscore(duration=1.5, beat_timings=timings, music_dir=music_dir)
+    assert bed.shape == (int(SAMPLE_RATE * 1.5), 2)
+    assert float(np.max(np.abs(bed))) > 0.01
+
+    spec = MotionGraphicSpec(
+        template="timeline",
+        title="Ten Days of Git",
+        subtitle="APRIL 2005",
+        items=[MotionGraphicItem(label="APR 3", value="Day 1", detail="Coding begins")],
+    )
+    html_out = build_motion_html(spec)
+    assert "window.__setFrame" in html_out
+    assert "Ten Days of Git" in html_out
