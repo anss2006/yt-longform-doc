@@ -1034,7 +1034,7 @@ def fetch_shot_media(
     url_cache: dict[str, Path] | None = None,
 ) -> BeatMedia | None:
     """Resolve the best authentic 16:9 asset for a single editorial Shot (zero random award-photo leaks)."""
-    if shot.kind in {"text_document", "terminal_snippet", "editorial_stat"}:
+    if shot.kind in {"text_document", "terminal_snippet", "editorial_stat", "motion_graphic"}:
         return BeatMedia(kind="artifact", path=out_stem, source="Editorial Artifact", credit=shot.attribution)
 
     is_diagram = shot.kind == "diagram"
