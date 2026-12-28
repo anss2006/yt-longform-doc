@@ -275,15 +275,39 @@ def allocate_shot_spans(beat_timing: BeatTiming, shots: list[Shot]) -> list[tupl
 
 
 def collect_foley_events(beats: list[Beat], beat_timings: list[BeatTiming]) -> list[tuple[float, str]]:
-    """Compute restrained tactile micro-foley timestamps synced to physical primary-source artifacts."""
+    """Compute cinematic documentary SFX timestamps synced to camera glides, highlights, stamps, and reveals."""
     events: list[tuple[float, str]] = []
     for beat, bt in zip(beats, beat_timings, strict=True):
+        if bt.silence_before_s >= 0.25:
+            events.append((max(0.05, bt.speech_start - 0.04), "sub_boom"))
         shots = beat.resolved_shots()
         spans = allocate_shot_spans(bt, shots)
-        for shot, (st_s, en_s) in zip(shots, spans, strict=True):
+        for s_idx, (shot, (st_s, en_s)) in enumerate(zip(shots, spans, strict=True)):
             dur = max(0.25, en_s - st_s)
-            if shot.kind == "text_document" and shot.document is not None:
+            if shot.kind == "motion_graphic" and shot.motion_graphic is not None:
+                mg = shot.motion_graphic
+                events.append((st_s + 0.02, "whoosh"))
+                if mg.template in {"intel_desk", "evidence_board"} and len(mg.items) > 1:
+                    step = dur / max(1, len(mg.items))
+                    for k, item in enumerate(mg.items):
+                        at = st_s + k * step
+                        if k > 0:
+                            events.append((at, "whoosh"))
+                        if item.highlight_phrase:
+                            events.append((at + min(0.55, step * 0.35), "pen_circle"))
+                        if item.stamp_text:
+                            events.append((at + min(1.05, step * 0.62), "stamp_hit"))
+                elif mg.template == "doc_highlight":
+                    events.append((st_s + 0.08, "paper"))
+                    events.append((st_s + min(0.75, dur * 0.25), "pen_circle"))
+                elif mg.template == "data_cascade":
+                    events.append((st_s + min(dur * 0.68, max(0.6, dur - 1.1)), "sub_boom"))
+            elif shot.kind == "text_document" and shot.document is not None:
                 events.append((st_s + 0.04, "paper"))
+                if shot.document.highlight_substr:
+                    events.append((st_s + min(0.7, dur * 0.25), "pen_circle"))
+            elif shot.kind in {"archival_photo", "portrait"} and s_idx == 0:
+                events.append((st_s + 0.03, "shutter"))
             elif shot.kind == "terminal_snippet" and shot.terminal is not None:
                 non_empty = [ln for ln in shot.terminal.lines if ln.strip()]
                 if non_empty:
