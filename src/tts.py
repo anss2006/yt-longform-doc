@@ -268,8 +268,8 @@ def _synthesize_chunk_gemini(text: str, out_wav: Path, voice: str) -> None:
 
     # Short constant prosody cue — avoids drift and drops the sleepy monotone from V1.
     style = (
-        "Engaging, curious documentary storyteller speaking naturally to a friend. "
-        "Conversational pace, dry wit, rising energy on stakes, natural inflection."
+        "Deeply human, emotional documentary narrator. Warm, intimate voice with natural breaths, "
+        "genuine wonder, quiet gravity on painful moments, and rising conviction on breakthroughs."
     )
     client = genai.Client(
         api_key=api_key,
