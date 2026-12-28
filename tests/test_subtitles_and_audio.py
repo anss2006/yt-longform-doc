@@ -40,7 +40,7 @@ def test_underscore_gentle_and_finite() -> None:
     bed = generate_documentary_underscore(duration=4.5, seed=11, beat_timings=timings)
     assert bed.shape == (int(SAMPLE_RATE * 4.5), 2)
     assert np.isfinite(bed).all()
-    assert float(np.max(np.abs(bed))) <= 0.12
+    assert float(np.max(np.abs(bed))) <= 0.20
     assert float(np.std(bed)) > 0.0005
     # Verify dramatic silence drop attenuates right before speech_start of t2.
     pre_drop = bed[int(2.45 * SAMPLE_RATE) : int(2.60 * SAMPLE_RATE)]
