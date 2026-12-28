@@ -1,5 +1,18 @@
 # Changelog
 
+## [V7] — Cinema Polish, Kinetic 3D Cards, High-CTR Thumbnails & Episode 3 (`psychology-of-obsession`)
+- **Removed dark `#vignette` and bottom red `#timeline-bar`** across all motion graphics (`src/motion.py`).
+- **Upgraded `intel_desk` & `evidence_board`** to kinetic 3D perspective card-drop spring reveals (`rotateX` + `translateY` + `easeOutBack`).
+- **Replaced `data_cascade` glowing dot-network** with an Aperture / Shonen Growth editorial typographic reveal (`src/motion.py`).
+- **Eliminated blank dark frames** by falling back to `last_good_image` Ken Burns when a `broll_video` fails (`src/renderer.py`).
+- **Fixed cut-off endings** by padding the final video stream `+2.5s` (`tpad=stop_mode=clone:stop_duration=2.5`) before `-shortest` (`src/renderer.py`).
+- **Removed harsh `whoosh` / `pen_circle` SFX** from `collect_foley_events` (`src/renderer.py`).
+- **Fixed YouTube auto-chapters** by stripping colons from formatted chapter titles (`src/episodes.py`).
+- **Upgraded `src/thumbnail.py`** to full-bleed high-CTR Aperture/Shonen Growth style (114px bold uppercase + `#F5B841` gold accent line).
+- **Upgraded `src/tts.py`** style prompt for warm, deeply human, emotional documentary delivery.
+- **Added Episode 3 (`psychology-of-obsession`)**: *"The Psychology of Obsession: How History's Greatest Minds Rewired Their Brains"* with proper spoken Coreplane outro.
+
+
 ## 2026-12-28 — V5 Hybrid Documentary Engine Upgrade
 
 - **Hybrid 2×/Week Workflow (`.github/workflows/publish_video.yml`):** Disabled blind cron auto-publishing so episodes only render/upload on intentional `workflow_dispatch` runs after in-session creative direction and QA. Added Playwright Chromium caching for motion graphics.

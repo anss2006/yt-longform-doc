@@ -37,3 +37,15 @@ Every episode MUST match the **Hybrid Cinematic Standard** derived from our two 
 5. **NEVER** mix two TTS engines inside one video (`src/tts.py` enforces atomic single-voice synthesis).
 6. **NEVER** re-enable blind cron triggers in `.github/workflows/publish_video.yml` without explicit user approval.
 7. **ALWAYS** run `ruff check src scripts tests && python3 -m pytest -v` before pushing, and always dispatch new renders with `privacy_status=private` first.
+
+## V7 Engine Rules (Mandatory QA Fixes from Episode 2 Review)
+1. **Zero dark `#vignette` overlays** on any motion graphic (`src/motion.py`).
+2. **Zero bottom red `#timeline-bar`** on `intel_desk` / `evidence_board`. Use kinetic 3D perspective card-drop spring reveals (`rotateX` + `translateY` + `easeOutBack` scale pop) instead of boring opacity fades.
+3. **Zero AI-slop neon dot-networks** in `data_cascade`. Use the V7 Aperture/Shonen-Growth editorial typographic reveal with crisp studio grid, live counter, expanding accent rule, and kinetic right-hand metric ledger.
+4. **Zero blank dark fallback frames** (`src/renderer.py`): when a `broll_video` shot fails to resolve, reuse `last_good_image` (Ken Burns) instead of rendering `fallback_png`.
+5. **Zero harsh swoosh/pen_circle SFX** (`src/renderer.py`): removed from `collect_foley_events`.
+6. **Zero cut-off endings** (`src/renderer.py`): pad the final concatenated video stream by `+2.5s` via `tpad=stop_mode=clone:stop_duration=2.5` before `-shortest`, and always write a warm spoken Coreplane outro beat.
+7. **YouTube Chapters Compatibility** (`src/episodes.py`): strip `:` from chapter titles (`0:00 Title`, never `0:00 Act I: Title`) so YouTube auto-chapters render on the progress bar.
+8. **Zero slogan/logo SVGs** (e.g., `Ada_horizon_green_logo_with_slogan.svg.png`): use only high-res photographic portraits, archival photos, or clean B-roll.
+9. **High-CTR Thumbnails** (`src/thumbnail.py`): full-bleed Aperture/Shonen Growth layout (114px bold uppercase headline with `#F5B841` gold punch line, deep directional obsidian gradient, zero grey left-half boxes).
+10. **Emotional, Humane Voice** (`src/tts.py`): Gemini TTS style directs warm, intimate, deeply human storytelling with natural breaths and emotional dynamics.
