@@ -549,7 +549,8 @@ function easeOutExpo(x) {{
 }}
 
 const displayItems = ITEMS.slice(0, 4);
-const maxNum = Math.max(1, ...displayItems.map(it => Number(it.numeric_value) || parseFloat(String(it.value || "").replace(/[^0-9.]/g, "")) || 0));
+const maxNum = Math.max(1, ...displayItems.map(it => Number(it.numeric_value) || 
+parseFloat(String(it.value || "").replace(/[^0-9.]/g, "")) || 0));
 displayItems.forEach((it, idx) => {{
   const row = document.createElement("div");
   row.className = "row";
