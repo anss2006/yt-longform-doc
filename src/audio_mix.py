@@ -12,6 +12,61 @@ from src.schema import BeatTiming
 
 SAMPLE_RATE = 48_000
 
+MUSIC_DIR = Path("assets/music")
+_MUSIC_EXTS = (".wav", ".mp3", ".m4a", ".flac", ".ogg")
+
+
+def _find_music_stem(mood: str, music_dir: Path = MUSIC_DIR) -> Path | None:
+    """Locate a real CC0/royalty-free music stem for a chapter mood (or default fallback)."""
+    if not music_dir.exists():
+        return None
+    for name in (mood, "default"):
+        for ext in _MUSIC_EXTS:
+            cand = music_dir / f"{name}{ext}"
+            if cand.exists() and cand.is_file():
+                return cand
+    return None
+
+
+def _decode_music_stem_loop(stem_path: Path, n_samples: int) -> np.ndarray | None:
+    """Decode and seamlessly loop a real music stem to n_samples at 48kHz stereo float32."""
+    try:
+        res = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-stream_loop",
+                "-1",
+                "-i",
+                str(stem_path),
+                "-t",
+                f"{(n_samples / float(SAMPLE_RATE)) + 0.1:.3f}",
+                "-f",
+                "f32le",
+                "-ar",
+                str(SAMPLE_RATE),
+                "-ac",
+                "2",
+                "-",
+            ],
+            check=True,
+            capture_output=True,
+        )
+        arr = np.frombuffer(res.stdout, dtype=np.float32)
+        if len(arr) < 2:
+            return None
+        stereo = arr[: (len(arr) // 2) * 2].reshape(-1, 2)
+        if len(stereo) < n_samples:
+            reps = (n_samples // len(stereo)) + 1
+            stereo = np.tile(stereo, (reps, 1))
+        stereo = stereo[:n_samples].copy()
+        peak = float(np.max(np.abs(stereo))) or 1.0
+        return (stereo / peak) * 0.24
+    except Exception:
+        return None
+
+
 
 def _write_stereo_wav(path: Path, samples: np.ndarray) -> None:
     safe = np.nan_to_num(samples, nan=0.0, posinf=1.0, neginf=-1.0)
@@ -159,6 +214,7 @@ def generate_documentary_underscore(
     duration: float,
     seed: int = 17,
     beat_timings: list[BeatTiming] | None = None,
+    music_dir: Path = MUSIC_DIR,
 ) -> np.ndarray:
     """Dynamic act-based documentary score with mood shifts, subtle tension pulses, and silence drops."""
     n_samples = int(np.ceil(duration * SAMPLE_RATE))
@@ -183,7 +239,15 @@ def generate_documentary_underscore(
         ext_en = min(duration, en + half_xf) if s_idx < len(spans) - 1 else en
         sp_l = np.zeros(n_samples, dtype=np.float32)
         sp_r = np.zeros(n_samples, dtype=np.float32)
-        if mood == "tension":
+        i0 = max(0, int(ext_st * SAMPLE_RATE))
+        i1 = min(n_samples, int(ext_en * SAMPLE_RATE))
+        span_n = i1 - i0
+        stem_path = _find_music_stem(mood, music_dir=music_dir)
+        stem_audio = _decode_music_stem_loop(stem_path, span_n) if (stem_path and span_n > 20) else None
+        if stem_audio is not None:
+            sp_l[i0:i1] = stem_audio[:, 0]
+            sp_r[i0:i1] = stem_audio[:, 1]
+        elif mood == "tension":
             _add_sub_pulse_layer(sp_l, sp_r, ext_st, ext_en, root_hz=55.0, bpm=94.0, amp=0.22)
             _add_felt_pluck_layer(sp_l, sp_r, ext_st, ext_en, (110.0, 130.81, 123.47, 110.0), step_s=1.28, amp=0.14)
         elif mood == "build":
@@ -197,9 +261,6 @@ def generate_documentary_underscore(
             notes = (110.0, 164.81, 196.0, 146.83, 130.81, 196.0)
             _add_felt_pluck_layer(sp_l, sp_r, ext_st, ext_en, notes, step_s=1.65, amp=0.16)
 
-        i0 = max(0, int(ext_st * SAMPLE_RATE))
-        i1 = min(n_samples, int(ext_en * SAMPLE_RATE))
-        span_n = i1 - i0
         if span_n > 20:
             env = np.ones(span_n, dtype=np.float32)
             if s_idx > 0:
@@ -298,7 +359,8 @@ def build_master_audio(
 
     for bt in beat_timings:
         clip = _read_wav_stereo(Path(bt.audio_path))
-        start_idx = max(0, int(bt.speech_start * SAMPLE_RATE))
+        j_shift = min(bt.speech_start, max(0.0, getattr(bt, "j_cut_s", 0.0)))
+        start_idx = max(0, int((bt.speech_start - j_shift) * SAMPLE_RATE))
         end_idx = min(n_total, start_idx + len(clip))
         if end_idx <= start_idx:
             continue
