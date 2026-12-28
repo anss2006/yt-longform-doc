@@ -62,7 +62,7 @@
                 "kind": "broll_video",
                 "fraction": 0.28,
                 "era_stamp": "APRIL 2005",
-                "search_queries": [
+                "media_queries": [
                   "server room data center racks dark",
                   "computer server corridor lights"
                 ],
@@ -84,7 +84,7 @@
                 "kind": "broll_video",
                 "fraction": 0.24,
                 "anchor_phrase": "No corporate",
-                "search_queries": [
+                "media_queries": [
                   "network cables blinking server lights",
                   "data center hardware closeup"
                 ],
@@ -97,7 +97,7 @@
                 "fraction": 0.24,
                 "anchor_phrase": "thousands of engineers",
                 "treatment": "muted_warm",
-                "search_queries": [
+                "media_queries": [
                   "software engineers office monitors night",
                   "developers working computer screens"
                 ],
@@ -116,7 +116,7 @@
                 "kind": "broll_video",
                 "fraction": 0.3,
                 "era_stamp": "APRIL 2005 · PORTLAND, OREGON",
-                "search_queries": [
+                "media_queries": [
                   "programmer typing mechanical keyboard dark",
                   "developer hands keyboard closeup"
                 ],
@@ -309,7 +309,7 @@
                 "id": "s15_stat_10239",
                 "kind": "broll_video",
                 "fraction": 0.46,
-                "search_queries": [
+                "media_queries": [
                   "vintage computer keyboard typing retro",
                   "old computer monitor closeup"
                 ],
@@ -321,7 +321,7 @@
                 "kind": "broll_video",
                 "fraction": 0.54,
                 "anchor_phrase": "Weeks later",
-                "search_queries": [
+                "media_queries": [
                   "computer code screen scrolling dark",
                   "source code monitor closeup"
                 ],
@@ -340,7 +340,7 @@
                 "id": "s16b_freax_stat",
                 "kind": "broll_video",
                 "fraction": 0.44,
-                "search_queries": [
+                "media_queries": [
                   "helsinki finland architecture city street",
                   "nordic university building winter"
                 ],
@@ -352,7 +352,7 @@
                 "kind": "broll_video",
                 "fraction": 0.56,
                 "anchor_phrase": "volunteer running",
-                "search_queries": [
+                "media_queries": [
                   "server rack hard drive lights blinking",
                   "university computer lab vintage"
                 ],
@@ -461,7 +461,7 @@
                 "id": "s21_stat_500",
                 "kind": "broll_video",
                 "fraction": 0.38,
-                "search_queries": [
+                "media_queries": [
                   "supercomputer server hall wide aisle",
                   "large data center racks lights"
                 ],
@@ -482,7 +482,7 @@
                 "kind": "broll_video",
                 "fraction": 0.3,
                 "anchor_phrase": "twenty-three million",
-                "search_queries": [
+                "media_queries": [
                   "fiber optic cables data center glow",
                   "server infrastructure corridor"
                 ],
@@ -571,7 +571,7 @@
                 "kind": "broll_video",
                 "fraction": 0.56,
                 "anchor_phrase": "thirty seconds",
-                "search_queries": [
+                "media_queries": [
                   "fast typing keyboard coding closeup",
                   "stopwatch timer mechanical closeup"
                 ],
@@ -599,7 +599,7 @@
                 "kind": "broll_video",
                 "fraction": 0.72,
                 "era_stamp": "APRIL 3–7, 2005",
-                "search_queries": [
+                "media_queries": [
                   "late night coding laptop desk lamp",
                   "programmer coding dark room"
                 ],
@@ -653,7 +653,7 @@
                 "id": "s33b_sha_term",
                 "kind": "broll_video",
                 "fraction": 0.48,
-                "search_queries": [
+                "media_queries": [
                   "laptop coding coffee shop desk",
                   "software developer laptop screen"
                 ],
@@ -665,7 +665,7 @@
                 "kind": "broll_video",
                 "fraction": 0.26,
                 "anchor_phrase": "experiment offline",
-                "search_queries": [
+                "media_queries": [
                   "airplane window clouds laptop travel",
                   "passenger working laptop flight"
                 ],
@@ -692,7 +692,7 @@
                 "id": "s34_stat_67",
                 "kind": "broll_video",
                 "fraction": 0.38,
-                "search_queries": [
+                "media_queries": [
                   "high speed data center server aisle",
                   "network switch lights blinking fast"
                 ],
@@ -713,7 +713,7 @@
                 "kind": "broll_video",
                 "fraction": 0.3,
                 "anchor_phrase": "six weeks later",
-                "search_queries": [
+                "media_queries": [
                   "tech conference auditorium audience",
                   "developers collaborating desk monitors"
                 ],
@@ -766,7 +766,7 @@
                 "fraction": 0.32,
                 "anchor_phrase": "good mood",
                 "treatment": "muted_warm",
-                "search_queries": [
+                "media_queries": [
                   "developer smiling laptop office",
                   "software engineer coding desk"
                 ],
@@ -815,7 +815,7 @@
                 "id": "s39_summit_end",
                 "kind": "broll_video",
                 "fraction": 0.36,
-                "search_queries": [
+                "media_queries": [
                   "modern server farm wide corridor",
                   "cloud computing data center lights"
                 ],
@@ -827,7 +827,7 @@
                 "kind": "broll_video",
                 "fraction": 0.28,
                 "anchor_phrase": "almost every piece",
-                "search_queries": [
+                "media_queries": [
                   "city skyline night lights aerial",
                   "earth night lights technology"
                 ],
