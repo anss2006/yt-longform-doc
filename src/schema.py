@@ -87,8 +87,8 @@ class MotionGraphicItem(BaseModel):
     """Structured data point rendered inside a programmatic HTML/SVG motion graphic."""
 
     label: str = Field(min_length=1, max_length=60)
-    value: str = Field(min_length=1, max_length=60)
-    detail: str = Field(default="", max_length=140)
+    value: str = Field(min_length=1, max_length=80)
+    detail: str = Field(default="", max_length=240)
     numeric_value: float = Field(default=50.0, ge=0.0, le=100.0)
     accent: bool = False
     image_url: str = Field(default="", max_length=500)
