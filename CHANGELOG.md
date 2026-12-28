@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — V5 Hybrid Documentary Engine Upgrade
+
+- **Hybrid 2×/Week Workflow (`.github/workflows/publish_video.yml`):** Disabled blind cron auto-publishing so episodes only render/upload on intentional `workflow_dispatch` runs after in-session creative direction and QA. Added Playwright Chromium caching for motion graphics.
+- **Programmatic HTML/CSS/SVG Motion Graphics (`src/motion.py`, `src/schema.py`, `src/renderer.py`, `src/media.py`, `requirements.txt`):** Added `motion_graphic` shot kind and `MotionGraphicSpec` supporting deterministic frame-stepped (`window.__setFrame`) 1080p30/12fps HTML/CSS/SVG templates (`timeline`, `chart_bar`, `callout_collage`, and `custom_html`) rendered via Playwright + FFmpeg (with a clean Pillow fallback).
+- **Real Documentary Music Stems & J-Cuts (`src/audio_mix.py`, `src/tts.py`, `assets/music/README.md`):** Upgraded `generate_documentary_underscore()` to load real CC0/royalty-free mood stems from `assets/music/` with seamless looping and `1.8s` cosine crossfades across chapter moods (falling back to procedural underscore if no stem exists). Added `j_cut_s` support on `Beat` / `BeatTiming` for smooth audio-lead J-cuts.
+- **B-Roll Query Bug Fix (`episodes/library.json`, `tests/test_schema_and_episodes.py`):** Fixed `search_queries` → `media_queries` on all 19 `broll_video` shots and added a regression test ensuring every `broll_video` shot defines `media_queries`.
+
 ## 2026-12-27 — V4 Fixes (Resolving All 4 `ksCYg7ceSBs` Review Issues)
 
 - **Clip Tail Cut-Offs (`episodes/library.json`, `src/audio_mix.py`, `src/renderer.py`):**
