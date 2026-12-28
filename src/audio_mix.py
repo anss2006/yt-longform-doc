@@ -14,17 +14,50 @@ SAMPLE_RATE = 48_000
 
 MUSIC_DIR = Path("assets/music")
 _MUSIC_EXTS = (".wav", ".mp3", ".m4a", ".flac", ".ogg")
+_CCBY_STEM_URLS: dict[str, str] = {
+    "curious": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crypto.mp3",
+    "build": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rising%20Tide.mp3",
+    "tension": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Black%20Vortex.mp3",
+    "resolve": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3",
+}
+
+
+def _ensure_ccby_stem(mood: str, music_dir: Path) -> Path | None:
+    """Auto-fetch verified CC BY 4.0 Kevin MacLeod mood stem on first run when assets/music/ is empty."""
+    url = _CCBY_STEM_URLS.get(mood) or _CCBY_STEM_URLS.get("curious")
+    if not url:
+        return None
+    target = music_dir / f"{mood}.mp3"
+    if target.exists() and target.stat().st_size > 10_000:
+        return target
+    try:
+        import urllib.request
+
+        music_dir.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; CoreplaneBot/2.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = resp.read()
+        if len(data) > 10_000:
+            target.write_bytes(data)
+            return target
+    except Exception:
+        return None
+    return None
 
 
 def _find_music_stem(mood: str, music_dir: Path = MUSIC_DIR) -> Path | None:
-    """Locate a real CC0/royalty-free music stem for a chapter mood (or default fallback)."""
-    if not music_dir.exists():
-        return None
-    for name in (mood, "default"):
-        for ext in _MUSIC_EXTS:
-            cand = music_dir / f"{name}{ext}"
-            if cand.exists() and cand.is_file():
-                return cand
+    """Locate (or auto-fetch if using default assets/music/) a real CC BY 4.0 music stem for a mood."""
+    if music_dir.exists():
+        for name in (mood, "default"):
+            for ext in _MUSIC_EXTS:
+                cand = music_dir / f"{name}{ext}"
+                if cand.exists() and cand.is_file():
+                    return cand
+    if music_dir == MUSIC_DIR:
+        return _ensure_ccby_stem(mood, music_dir)
     return None
 
 
@@ -208,6 +241,65 @@ def _add_micro_foley(buf: np.ndarray, events: list[tuple[float, str]], seed: int
             sig = np.sin(2.0 * np.pi * (82.0 - 30.0 * (t / 0.28)) * t) * env * 0.036
             buf[i0 : i0 + n, 0] += sig
             buf[i0 : i0 + n, 1] += sig
+        elif kind == "whoosh":
+            dur_s = 0.42
+            n = min(n_total - i0, int(dur_s * SAMPLE_RATE))
+            t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
+            raw = rng.normal(0.0, 1.0, size=n).astype(np.float32)
+            k_len = 28
+            smooth = np.convolve(raw, np.ones(k_len, dtype=np.float32) / k_len, mode="same")
+            env = np.sin(np.pi * np.clip(t / dur_s, 0.0, 1.0)) ** 1.7
+            sub_air = np.sin(2.0 * np.pi * (95.0 + 75.0 * np.sin(np.pi * t / dur_s)) * t) * 0.25
+            sig = (smooth * 1.8 + sub_air) * env * 0.085
+            pan_l = np.linspace(1.10, 0.72, n, dtype=np.float32)
+            pan_r = np.linspace(0.72, 1.10, n, dtype=np.float32)
+            buf[i0 : i0 + n, 0] += sig * pan_l
+            buf[i0 : i0 + n, 1] += sig * pan_r
+        elif kind == "sub_boom":
+            dur_s = 0.85
+            n = min(n_total - i0, int(dur_s * SAMPLE_RATE))
+            t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
+            freq = 64.0 * np.exp(-t * 2.1) + 24.0
+            phase = 2.0 * np.pi * np.cumsum(freq) / SAMPLE_RATE
+            env = (1.0 - np.exp(-t / 0.012)) * np.exp(-t / 0.34)
+            punch = np.sin(2.0 * np.pi * 115.0 * t) * np.exp(-t / 0.045) * 0.35
+            sig = (np.sin(phase) + punch) * env * 0.14
+            buf[i0 : i0 + n, 0] += sig
+            buf[i0 : i0 + n, 1] += sig
+        elif kind == "pen_circle":
+            dur_s = 0.34
+            n = min(n_total - i0, int(dur_s * SAMPLE_RATE))
+            t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
+            raw = rng.normal(0.0, 1.0, size=n).astype(np.float32)
+            s1 = np.convolve(raw, np.ones(10, dtype=np.float32) / 10.0, mode="same")
+            s2 = np.convolve(raw, np.ones(32, dtype=np.float32) / 32.0, mode="same")
+            band = (s1 - s2) * 2.6
+            env = (np.sin(np.pi * np.clip(t / dur_s, 0.0, 1.0)) ** 1.1) * (
+                0.75 + 0.25 * np.sin(2.0 * np.pi * 14.0 * t)
+            )
+            sig = band * env * 0.055
+            buf[i0 : i0 + n, 0] += sig * 0.92
+            buf[i0 : i0 + n, 1] += sig
+        elif kind == "stamp_hit":
+            dur_s = 0.22
+            n = min(n_total - i0, int(dur_s * SAMPLE_RATE))
+            t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
+            thump = np.sin(2.0 * np.pi * (128.0 - 65.0 * np.clip(t / 0.12, 0.0, 1.0)) * t) * np.exp(-t / 0.048)
+            slap = rng.normal(0.0, 0.45, size=n).astype(np.float32) * np.exp(-t / 0.016)
+            sig = (thump + slap) * 0.12
+            buf[i0 : i0 + n, 0] += sig
+            buf[i0 : i0 + n, 1] += sig
+        elif kind == "shutter":
+            dur_s = 0.11
+            n = min(n_total - i0, int(dur_s * SAMPLE_RATE))
+            t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
+            c1 = np.exp(-t / 0.008)
+            c2 = np.where(t > 0.042, np.exp(-(t - 0.042) / 0.010), 0.0)
+            noise = rng.normal(0.0, 1.0, size=n).astype(np.float32)
+            body = np.sin(2.0 * np.pi * 840.0 * t) * 0.35 + noise * 0.65
+            sig = body * (c1 + 0.72 * c2) * 0.042
+            buf[i0 : i0 + n, 0] += sig
+            buf[i0 : i0 + n, 1] += sig * 0.95
 
 
 def generate_documentary_underscore(
@@ -232,6 +324,7 @@ def generate_documentary_underscore(
     else:
         spans = [(0.0, duration, "curious")]
 
+    has_real_stem = False
     xfade_s = 1.8
     half_xf = xfade_s * 0.5
     for s_idx, (st, en, mood) in enumerate(spans):
@@ -245,6 +338,7 @@ def generate_documentary_underscore(
         stem_path = _find_music_stem(mood, music_dir=music_dir)
         stem_audio = _decode_music_stem_loop(stem_path, span_n) if (stem_path and span_n > 20) else None
         if stem_audio is not None:
+            has_real_stem = True
             sp_l[i0:i1] = stem_audio[:, 0]
             sp_r[i0:i1] = stem_audio[:, 1]
         elif mood == "tension":
@@ -274,14 +368,16 @@ def generate_documentary_underscore(
             left[i0:i1] += sp_l[i0:i1] * env
             right[i0:i1] += sp_r[i0:i1] * env
 
-    t = np.arange(n_samples, dtype=np.float32) / SAMPLE_RATE
-    warm = 0.045 * np.sin(2.0 * np.pi * 55.0 * t + rng.uniform(0.0, 0.2))
-    left += warm
-    right += warm * 0.96
+    if not has_real_stem:
+        t = np.arange(n_samples, dtype=np.float32) / SAMPLE_RATE
+        warm = 0.045 * np.sin(2.0 * np.pi * 55.0 * t + rng.uniform(0.0, 0.2))
+        left += warm
+        right += warm * 0.96
 
     stereo = np.stack([left, right], axis=1)
     peak = float(np.max(np.abs(stereo))) or 1.0
-    stereo = (stereo / peak) * 0.068
+    target_peak = 0.165 if has_real_stem else 0.068
+    stereo = (stereo / peak) * target_peak
 
     if beat_timings:
         prev_ch = beat_timings[0].chapter_index
@@ -400,7 +496,7 @@ def build_master_audio(
         win_len = int(0.28 * SAMPLE_RATE)
         win = np.ones(win_len, dtype=np.float32) / float(win_len)
         activity = np.clip(np.convolve(mag, win, mode="same") * 7.0, 0.0, 1.0)
-        duck_gain = 1.0 - 0.45 * activity
+        duck_gain = 1.0 - 0.52 * activity
         mixed = speech_mix + bed * duck_gain[:, None]
     else:
         mixed = speech_mix
