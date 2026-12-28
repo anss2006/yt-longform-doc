@@ -1929,5 +1929,384 @@
         ]
       }
     ]
+  },
+  {
+    "episode_id": "agent-garbo-dday-deception",
+    "title": "The Chicken Farmer Who Fooled Hitler (And Changed D-Day)",
+    "description": "In 1941, a failed Spanish chicken farmer with zero intelligence training walked into the Nazi embassy in Madrid and offered to spy on Britain. He didn't even go to London—he sat in a library in Lisbon, invented a network of 27 imaginary spies, and convinced Adolf Hitler to fund them. By June 1944, Juan Pujol García—codename Agent Garbo—pulled off the greatest military deception in human history, won medals from both Nazi Germany and Britain, and saved thousands of lives on D-Day.",
+    "tags": [
+      "Agent Garbo",
+      "Juan Pujol Garcia",
+      "D-Day deception",
+      "Operation Fortitude",
+      "World War II history",
+      "MI5 spy story",
+      "double agent",
+      "documentary",
+      "Coreplane"
+    ],
+    "category_id": "27",
+    "sources": [
+      {
+        "name": "Juan Pujol García — MI5 Declassified Archive",
+        "url": "https://en.wikipedia.org/wiki/Juan_Pujol_Garc%C3%ADa"
+      },
+      {
+        "name": "Operation Fortitude (WWII Deception)",
+        "url": "https://en.wikipedia.org/wiki/Operation_Fortitude"
+      },
+      {
+        "name": "UK National Archives — Agent GARBO Files (KV 2/70)",
+        "url": "https://www.nationalarchives.gov.uk/"
+      },
+      {
+        "name": "Normandy Landings — D-Day June 6, 1944",
+        "url": "https://en.wikipedia.org/wiki/Normandy_landings"
+      }
+    ],
+    "thumbnail": {
+      "headline": "27 FAKE SPIES",
+      "subline": "",
+      "wiki_page": "Normandy landings",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+      "focus_x_pct": 0.66
+    },
+    "chapters": [
+      {
+        "id": "ch1_hook",
+        "title": "The Impossible Double Agent",
+        "music_mood": "curious",
+        "beats": [
+          {
+            "id": "b1_hook_open",
+            "kind": "archival_photo",
+            "narration": "In the entire history of World War Two, only one human being was awarded the Iron Cross by Adolf Hitler and the Member of the British Empire by King George the Sixth. <short pause> He was not a trained soldier. He was not a master assassin. <breath> He was a failed Spanish chicken farmer who couldn't even keep his own farm alive—and yet he fooled the entire Nazi war machine.",
+            "shots": [
+              {
+                "id": "s1_garbo_open",
+                "kind": "archival_photo",
+                "duration_weight": 1.1,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Joan_pujol_garcia.jpg",
+                "caption": "Juan Pujol García — Codename GARBO",
+                "motion": "push_in"
+              },
+              {
+                "id": "s1_dday_hook",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "world war 2 soldiers beach waves"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b2_rejected_by_britain",
+            "kind": "broll_video",
+            "narration": "His name was Juan Pujol García. After watching fascism tear Spain apart in the civil war, he hated both Hitler and Stalin with everything he had. <breath> In January 1941, he walked into the British Embassy in Madrid and offered to spy for the Allies. <short pause> They laughed him out of the room. Three times. So Pujol made a decision so reckless it almost sounded insane: he would become a Nazi spy first—and make the British beg for him.",
+            "shots": [
+              {
+                "id": "s2_london_blitz",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "london night searchlights wartime sky"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/An_anti-aircraft_searchlight_and_crew_at_the_Royal_Hospital_at_Chelsea_in_London%2C_17_April_1940._H1291.jpg",
+                "motion": "pan_right"
+              },
+              {
+                "id": "s2_hitler_goring",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Bundesarchiv_Bild_183-2004-1202-504%2C_Berlin%2C_Adolf_Hitler_und_Hermann_G%C3%B6ring.jpg",
+                "caption": "German High Command, Berlin",
+                "motion": "push_in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2_lisbon_lie",
+        "title": "The Spy Who Never Went to London",
+        "music_mood": "build",
+        "beats": [
+          {
+            "id": "b3_lisbon_library",
+            "kind": "motion_graphic",
+            "narration": "Posing as a fanatical pro-Nazi Spanish official, Pujol convinced German intelligence to hand him invisible ink, a secret codebook, and six hundred pounds in cash to travel to London. <short pause> Instead, he took a train to Lisbon, rented a cheap room, and never set foot in Britain at all. <breath> Armed with a tourist guidebook, a cinema newsreel, and a map of England from a public library, he began writing completely fabricated intelligence reports.",
+            "shots": [
+              {
+                "id": "s3_cinema_seq",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "THE LISBON ILLUSION",
+                  "subtitle": "LISBON · 1941",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "OPERATION ARABEL",
+                      "value": "Never Set Foot in England",
+                      "year_or_time": "1941",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Joan_pujol_garcia.jpg",
+                      "detail": "Sitting in a Lisbon library with a tourist guide, Pujol wrote detailed reports about British troop movements he had never seen.",
+                      "highlight_phrase": "a Lisbon library"
+                    },
+                    {
+                      "label": "THE BLUNDER THAT WORKED",
+                      "value": "Wine-Drinking Scotsmen",
+                      "year_or_time": "REPORT 04",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Blitzaftermath.jpg",
+                      "detail": "He claimed men in Glasgow would do anything for a liter of wine—and German intelligence believed every single word.",
+                      "highlight_phrase": "believed every single word"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s3_heinkel",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "vintage bomber airplane clouds"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Heinkel_He_111_over_Wapping%2C_East_London.jpg",
+                "motion": "pan_left"
+              }
+            ]
+          },
+          {
+            "id": "b4_british_panic",
+            "kind": "broll_video",
+            "narration": "His lies were so vivid that when he invented a fake British convoy sailing to Malta, the German Navy actually scrambled submarines and bombers to hunt ships that did not exist. <breath> Over in Britain, codebreakers at Bletchley Park intercepted the German messages and panicked—they thought a master Nazi spy was loose inside England. <short pause> When MI5 finally discovered the spy was a lone Spaniard making it all up in Lisbon, they smuggled him straight to London.",
+            "shots": [
+              {
+                "id": "s4_bletchley",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Bletchley_Park_Mansion.jpg",
+                "caption": "Bletchley Park, British Codebreaking HQ",
+                "motion": "push_in"
+              },
+              {
+                "id": "s4_enigma",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "vintage mechanical cipher machine keys"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg",
+                "motion": "push_in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3_ghost_network",
+        "title": "Twenty-Seven Imaginary Spies",
+        "music_mood": "build",
+        "beats": [
+          {
+            "id": "b5_27_spies_counter",
+            "kind": "motion_graphic",
+            "narration": "Working from a quiet house in North London with his MI5 handler Tomás Harris, Pujol built the most elaborate fictional universe in espionage history. <short pause> Over three years, he invented twenty-seven fake sub-agents across Britain—each with their own personality, handwriting, salary, and family drama. <breath> There was a Venezuelan student in Glasgow, a disgruntled Welsh fascist, even a fictitious sub-agent who died of illness—whose grieving widow Berlin faithfully sent a pension to.",
+            "shots": [
+              {
+                "id": "s5_counter_27",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "Completely Imaginary Sub-Agents Funded by Berlin",
+                  "subtitle": "AGENT GARBO · MI5 DOUBLE-CROSS SYSTEM",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "FAKE AGENTS",
+                      "value": "27",
+                      "detail": "Over 500 coded radio messages sent to Madrid—paid for with $340,000 in Nazi intelligence funds.",
+                      "stamp_text": "$340,000"
+                    },
+                    {
+                      "label": "NAZI FUNDING",
+                      "value": "$340,000",
+                      "detail": "Hitler's intelligence service paid salaries and pensions to 27 people who never existed."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s5_hendon_house",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "quiet brick house london street"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Juan_Pujol_Garcia_-_35_Crespigny_Road%2C_Hendon%2C_London_NW4_3DU.jpg",
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b6_fortitude_decoys",
+            "kind": "broll_video",
+            "narration": "All of it was leading up to one single day: June 6, 1944. <short pause> The Allies were preparing to invade Normandy, but if Hitler moved his elite Panzer divisions from Pas-de-Calais to the Normandy beaches, the invasion would be slaughtered in hours. <breath> So the Allies built a phantom army out of inflatable rubber tanks, wooden landing craft, and fake radio chatter—and handed Agent Garbo the job of selling the greatest lie of the war.",
+            "shots": [
+              {
+                "id": "s6_dummy_tank",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/DummyShermanTank.jpg",
+                "caption": "Inflatable Rubber Sherman Tank, Operation Fortitude",
+                "motion": "push_in"
+              },
+              {
+                "id": "s6_decoy_lct",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "wooden military boat harbor fog"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/DecoyLCT.jpg",
+                "motion": "pan_right"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch4_dday_gamble",
+        "title": "The Midnight Message That Saved D-Day",
+        "music_mood": "tension",
+        "beats": [
+          {
+            "id": "b7_dday_landings",
+            "kind": "broll_video",
+            "narration": "In the freezing pre-dawn hours of June 6, 1944, more than one hundred and fifty thousand Allied troops stormed the beaches of Normandy. <breath> To protect Garbo's credibility, MI5 actually let him warn the Germans—just a few hours too late to stop the landing. <short pause> When Berlin woke up to the invasion, Garbo was furious on the radio, scolding his German handlers for sleeping through his warning. His credibility skyrocketed.",
+            "shots": [
+              {
+                "id": "s7_eisenhower",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Eisenhower_d-day.jpg",
+                "caption": "General Eisenhower briefing troops, June 1944",
+                "motion": "push_in"
+              },
+              {
+                "id": "s7_armada",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "warships ocean horizon overcast"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Allied_Invasion_Force.jpg",
+                "motion": "pan_left"
+              }
+            ]
+          },
+          {
+            "id": "b8_june9_cable",
+            "kind": "motion_graphic",
+            "narration": "Three nights later, on June 9, Garbo delivered the masterstroke. <short pause> In an urgent two-hour radio transmission, he told Berlin that Normandy was merely a diversionary trap—and that General Patton's massive phantom army was still poised to strike Pas-de-Calais. <breath> Hitler swallowed the bait completely. He halted two Panzer divisions already rolling toward Normandy and kept fifteen full German divisions pinned uselessly at Calais for seven critical weeks.",
+            "shots": [
+              {
+                "id": "s8_cable_quote",
+                "kind": "motion_graphic",
+                "duration_weight": 1.4,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "AGENT GARBO RADIO TRANSMISSION · JUNE 9, 1944",
+                  "subtitle": "DECLASSIFIED MI5 ARCHIVE · OPERATION FORTITUDE",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "CABLE",
+                      "value": "Normandy is a diversion",
+                      "detail": "The present assault in Normandy is merely a diversionary maneuver designed to draw off your reserves before the true blow falls at Pas-de-Calais.",
+                      "highlight_phrase": "merely a diversionary maneuver"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s8_normandy_lst",
+                "kind": "broll_video",
+                "duration_weight": 0.9,
+                "media_queries": [
+                  "soldiers landing beach ocean waves"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/1944_NormandyLST_clean.jpg",
+                "motion": "push_in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch5_ghost_outro",
+        "title": "The Man Who Vanished Into History",
+        "music_mood": "resolve",
+        "beats": [
+          {
+            "id": "b9_two_medals",
+            "kind": "broll_video",
+            "narration": "By the time German generals realized the Pas-de-Calais army was made of rubber and thin air, the Allies had already broken out across France. <breath> Weeks later, Adolf Hitler personally awarded Garbo the Iron Cross for his supposed loyalty—while King George the Sixth secretly pinned the MBE on his chest in London. <short pause> Fearing surviving Nazi agents would hunt him down after the war, MI5 helped Pujol fake his own death from malaria in Angola.",
+            "shots": [
+              {
+                "id": "s9_dday_uk",
+                "kind": "archival_photo",
+                "duration_weight": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/D-day_-_British_Forces_during_the_Invasion_of_Normandy_7_June_1944_B5246.jpg",
+                "caption": "Allied breakthrough in Normandy, June 1944",
+                "motion": "pull_out"
+              },
+              {
+                "id": "s9_passport",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "old vintage passport desk light"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pasaporte_Juan_Pujol_Garc%C3%ADa.jpg",
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b10_coreplane_outro",
+            "kind": "broll_video",
+            "narration": "For thirty-five years, the man who helped save D-Day lived quietly in Venezuela running a small bookstore and gift shop—not even his own children knew who he really was. <short pause> History is full of generals and empires, yet sometimes the fate of an entire continent turns on one ordinary person with nothing but imagination and nerve. <breath> If this story hooked you, subscribe to Coreplane—and tell us in the comments which forgotten figure from history we should uncover next. I'll see you in the next episode.",
+            "shots": [
+              {
+                "id": "s10_garbo_final",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "quiet vintage bookshop warm light"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Joan_pujol_garcia.jpg",
+                "motion": "pull_out"
+              },
+              {
+                "id": "s10_normandy_final",
+                "kind": "broll_video",
+                "duration_weight": 1.0,
+                "media_queries": [
+                  "calm ocean coastline sunset fog"
+                ],
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+                "motion": "pull_out"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
