@@ -14,6 +14,7 @@ from src.artifacts import (
     render_text_document_layers,
 )
 from src.media import BeatMedia
+from src.motion import render_motion_graphic_mp4
 from src.schema import Beat, BeatTiming, EditorialStatSpec, Shot, TreatmentStyle
 from src.subtitles import hex_luminance, write_ass_subtitles
 
@@ -677,6 +678,26 @@ def render_documentary_video(
             elif shot.kind == "editorial_stat" and shot.stat is not None:
                 _render_animated_stat_segment(
                     shot, prep_dir, tag, fade_png, seg_mp4, seg_dur, dip_in, dip_out
+                )
+            elif shot.kind == "motion_graphic" and shot.motion_graphic is not None:
+                mg_raw, is_light = render_motion_graphic_mp4(
+                    shot.motion_graphic, prep_dir / f"{tag}_mg.mp4", seg_dur, prep_dir, tag=tag
+                )
+                if shot.era_stamp.strip():
+                    era_png = render_era_stamp_overlay_png(
+                        shot.era_stamp, prep_dir / f"era_{tag}.png", light_bg=is_light
+                    )
+                _render_video_segment(
+                    src_video=mg_raw,
+                    fade_png=fade_png,
+                    out_mp4=seg_mp4,
+                    duration=seg_dur,
+                    start_s=0.0,
+                    loop_if_short=False,
+                    treatment="natural",
+                    era_overlay_png=era_png,
+                    dip_in=dip_in,
+                    dip_out=dip_out,
                 )
             elif sm is not None and sm.kind == "video" and sm.path.exists():
                 is_clip = bt.audio_source == "clip" and s_idx == 0
