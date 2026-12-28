@@ -165,4 +165,4 @@ def format_chapters(timings: list[BeatTiming]) -> str:
 
     if len(chapters) < 3:
         return ""
-    return "\n".join(f"{_fmt_ts(st, include_hours)} {title}" for st, title in chapters)
+    return "\n".join(f"{_fmt_ts(st, include_hours)} {title.replace(':', ' -')}" for st, title in chapters)
