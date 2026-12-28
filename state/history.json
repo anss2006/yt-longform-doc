@@ -36,5 +36,18 @@
     "thumbnail_uploaded": true,
     "sources_count": 4,
     "uploaded_at_utc": "2026-12-28T09:33:10.757111+00:00"
+  },
+  {
+    "video_id": "vVEi9ArIHO8",
+    "url": "https://www.youtube.com/watch?v=vVEi9ArIHO8",
+    "episode_id": "ariane-5-flight-501",
+    "title": "37 Seconds: The 16-Bit Bug That Vaporized $370 Million",
+    "voice": "gemini-3.8-flash-tts:Orus",
+    "duration_sec": 304.02,
+    "avg_shot_sec": 9.5,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 3,
+    "uploaded_at_utc": "2026-12-28T16:03:08.295221+00:00"
   }
 ]
