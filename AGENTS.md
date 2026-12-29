@@ -60,6 +60,26 @@ Every episode MUST match the **Hybrid Cinematic Standard** derived from our two 
 
 
 ## V9 Cloudflare FLUX + Sleek 2.5D Card-to-Card Glide (Dec 2026)
-- **Zero-Watermark Cloudflare FLUX (`src/media.py`)**: `Shot.ai_image_prompt` and `ThumbnailSpec.ai_image_prompt` call Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell` (`1344x768`, 6 steps) via `CF_ACCOUNT_ID` and `CF_API_TOKEN` at Priority 0, ensuring 100% theme-matched, watermark-free 16:9 visuals.
-- **Restored Sleek 2.5D Card-to-Card Glide (`src/motion.py`)**: `intel_desk` uses matte-obsidian editorial cards (`#11161f`) with amber `#F5B841` threads/pins, kinetic 3D spring-drop settle, zero vignette, and zero bottom red bar.
-- **Glowing 2-Element Thumbnail (`src/thumbnail.py`)**: Playwright-first glowing amber-on-obsidian split-screen thumbnail backed by Cloudflare FLUX hero imagery with identical Pillow GaussianBlur fallback.
+- **Zero-Watermark Cloudflare FLUX (`src/media.py`):** `Shot.ai_image_prompt` and `ThumbnailSpec.ai_image_prompt` call Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell` via `CF_ACCOUNT_ID` and `CF_API_TOKEN` at Priority 0.
+  - **CRITICAL API FACT (fixed in `d03d1e7`):** `flux-1-schnell` strictly accepts ONLY `{prompt, steps}` (`steps` 1–8, default **4**). Passing `width`/`height` returns **HTTP 400** (`Additional or unevaluated properties '/width, /height' at '/' not allowed`). It always returns `1024×1024`, which `prepare_photo_canvas()` cleanly center-crops to `16:9` full-bleed.
+- **Glowing 2-Element Thumbnail (`src/thumbnail.py`):** Playwright-first glowing amber-on-obsidian split-screen thumbnail backed by Cloudflare FLUX hero imagery with identical Pillow GaussianBlur fallback.
+
+## V10 Locked Aesthetic: *Kind of Burgundy* + *hux* Hybrid (Dec 2026 — LOVED BY USER)
+- **Story scenes:** Cloudflare FLUX bold hand-drawn comic-ink visual metaphors (*Kind of Burgundy* style: thick black outlines, alternating dark spotlight & warm parchment frames, crimson `#C91D2B` accent).
+- **Motion cards (`src/motion.py`):** *hux*-grade architectural graph-paper canvas (`#EFEFEB`), sweeping crimson SVG curves, tactile white/obsidian cards, cream paper quotes with crimson highlight wipe, and matte-black radial dials. **Do NOT scrap this style.**
+
+## Vendored HyperFrames Skills (`.agents/skills/`, commit `8eb97b5`)
+- All 13 skills from `heygen-com/hyperframes` (`Apache-2.0`, telemetry lines stripped) are vendored under [`.agents/skills/`](.agents/skills/README.md) so Antigravity/Neon auto-discovers them (`motion-doctrine`, `cut-the-curve`, `seam-craft`, `captions-overlay`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `figma`, `remotion-to-hyperframes`, `slideshow`).
+- **Rule precedence:** `AGENTS.md` overrides generic upstream skill defaults (no `npx skills add` in remote VM, no `yt-dlp`, keep Cloudflare FLUX & Coreplane palette).
+
+## V11 HyperFrames Living Animation + FLUX Cache & Quota Guards (Dec 2026)
+- **Fast 52-shot pacing (`a915b0b`):** Episode 5 (`milgram-obedience-1961`) doubled from `26` → **`52` shots** (`4.97s` avg/shot in Run #16).
+- **Living scene framing (`src/hyperframes_motion.py`, `src/schema.py`, `src/renderer.py`):** Added `annotated_scene` template + automatic wrapping of up to **12** key non-diagram image/FLUX shots per episode (cold open, `era_stamp`, chapter openers, every 4th non-diagram image, `seg_dur >= 2.2s`) with deterministic offline HTML/JS 2.5D parallax, crimson `#C91D2B` SVG draw-on callouts (`corner_brackets`, `accent_rule`, `ink_ring`, `arrow_arc`), and waterfall kinetic corner labels — exposing `window.__setFrame(p)` and `window.__timelines["main"]` (zero CDN, zero vignette, zero bottom red bar, zero idle wobble).
+- **Spring-physics *hux* cards + fast JPEG pipe (`src/motion.py`):** Upgraded all 3 *hux* templates with GSAP-equivalent `backOut` / `expoOut` / `power4Out` / `power3InOut` curves (curve traveler bead + staggered reveals on `intel_desk`; waterfall entry + stillness-before-climax + descender padding + crimson wipe on `doc_highlight`; dial spring settle + needle tip + 45° tick illumination on `data_cascade`). Switched Playwright `image2pipe` from PNG → **JPEG (`quality=92`, `-vcodec mjpeg`, `-preset veryfast`)** — rendered `52` shots in **`4m 52s`**.
+- **Un-vignetted crisp graphics (`src/renderer.py`):** `_render_video_segment()` now accepts `apply_fade`, `apply_vignette`, and `preserve_colors` so `#EFEFEB` *hux* paper & `#C91D2B` crimson stay exact edge-to-edge without black bottom fades or corner vignetting.
+- **FLUX disk/Actions cache + `steps=4` + `429` breaker (`6c63b45`):**
+  - Prompt-hash cache at `~/.cache/coreplane-flux/<sha256>.jpg` (`CF_FLUX_CACHE_DIR` override) persisted across GitHub Actions runs via `actions/cache@v4` (`coreplane-flux-${{ github.run_id }}` + `restore-keys: coreplane-flux-`). Re-renders of unchanged prompts cost **0 Neurons** and work even when the daily quota breaker is tripped!
+  - Default `steps=4` (`CF_FLUX_STEPS` env/var override, official `flux-1-schnell` default).
+  - First daily-quota `HTTP 429` (`10,000 neurons` exhausted) trips `_CF_QUOTA_EXHAUSTED` immediately (zero wasted retries/sleeps).
+  - **NEVER** pool multiple/friends' Cloudflare or Gemini accounts to bypass free-tier limits; Cloudflare resets daily at **`00:00 UTC` (`5:30 AM IST`)**.
+- **Current gotcha before next run (`YCCKpb4hqa8` / Run #16):** Run #16 hit `HTTP 429` because earlier runs that day had already exhausted `10,000 neurons`. Wait until **`00:00 UTC` Dec 30, 2026** (or later), then dispatch **Run #17** (`milgram-obedience-1961`, `dry_run=false`, `privacy_status=private`, `tts_engine=auto`) to get the real FLUX + `annotated_scene` render cached cleanly. Also note `annotated_scene` only triggers on `sm.kind == "image"` — if a `broll_video` shot falls back to Pixabay `video`, it skips `annotated_scene`.

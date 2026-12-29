@@ -155,3 +155,35 @@ Human- and AI-readable log of architectural choices, design constraints, and not
 - Restored sleek matte-obsidian 2.5D card-to-card camera glide in `src/motion.py` (amber `#F5B841` threads, kinetic 3D perspective spring-drop, zero vignette, zero red bottom bar).
 - Upgraded `src/thumbnail.py` to glowing amber-on-obsidian 2-element Playwright/Pillow renderer backed by FLUX.
 - Added Episode 5 (`milgram-obedience-1961`): *The Silent Experiment That Broke Human Obedience (Yale, 1961)*.
+
+### Run #12 (`52469858292`, commit `a0d5631`, upload `Ryd5FR8v8Gk`, private — SUPERSEDED)
+- Wired V9 code (`22/22` pytest green) and verified `CF_ACCOUNT_ID` / `CF_API_TOKEN` secrets were added.
+- **Bug caught:** Every FLUX call (18 shots + thumbnail) returned **HTTP 400** (`Additional or unevaluated properties '/width, /height' at '/' not allowed`). Per official Cloudflare docs, `flux-1-schnell` accepts only `{prompt, steps}` and returns `1024×1024`. Run fell back to Pixabay/Wikimedia (`4.54 min`, `94.79 MB`, `10.5s/shot`, `Orus`, `97 KB` thumb; `s1_hook_ad` logged `fallback frame`).
+
+### FLUX Schema Fix & Run #13 (`52473606917`, commit `d03d1e7`, upload `7EpXyMjwnNU`, private)
+- Removed `width`/`height` from `generate_cloudflare_flux_image()` signature and JSON payload; added regression test `test_cloudflare_flux_payload_omits_width_height` (`23/23` pytest green).
+- **Verified in CI:** **19/19 Cloudflare FLUX images generated** (`18` shots + thumbnail hero, `1024×1024`, zero HTTP errors). Output: `4.85 min` (`290.79s`), `59.17 MB`, `26` shots (`11.2s/shot`), single voice `gemini-3.8-flash-tts:Orus`, `80 KB` thumb. (`s1_hook_ad` still lacked `ai_image_prompt`, fixed in V10.)
+
+## V10 — *Kind of Burgundy* + *hux* Hybrid Style & Run #15 (2026-12-29)
+- Commits `5822ece`, `f1a8fda`, `f4f48ea` (`52512515867`, upload `-mrXfJJpI1U`, private, `4.51 min` / `270.56s`, `26` shots, `10.41s/shot`, `Orus`).
+- Upgraded Episode 5 FLUX prompts to *Kind of Burgundy* bold hand-drawn comic-ink metaphors (crimson `#C91D2B` accent, alternating dark spotlight & warm parchment frames) and upgraded `src/motion.py` to *hux*-grade `#EFEFEB` architectural graph paper, sweeping crimson curve cards, crimson-wipe quotes, and matte-black radial dials. **Locked by user as the Coreplane aesthetic.**
+
+## Vendored HyperFrames Skills (2026-12-29, commit `8eb97b5`)
+- Imported all 13 skills from `heygen-com/hyperframes` (`Apache-2.0`) via `save_skill` locally (never ran `npx skills add`), stripped 10 `npx hyperframes events` usage-telemetry lines across 9 `SKILL.md` files, and committed them under `.agents/skills/` (`330` files, `2.69 MB`; 19 `.mp3` SFX files remain gitignored) with `.agents/skills/README.md` so Neon auto-discovers them.
+
+## V11 — Living HyperFrames Motion, 52-Shot Pacing & FLUX Quota Safeguards (2026-12-29)
+- **52-shot pacing (`a915b0b`):** Episode 5 (`milgram-obedience-1961`) doubled to `52` shots (`45` FLUX `broll_video`, `4` `motion_graphic`, `2` `portrait`, `1` `archival_photo`).
+- **HyperFrames living overlays & spring physics (`4c979e2`, `24/24` pytest + `5/5` `node --check`):**
+  - Added `src/hyperframes_motion.py` and `annotated_scene` in `src/schema.py` (deterministic offline HTML/JS 2.5D parallax, crimson `#C91D2B` SVG draw-on callouts, waterfall kinetic corner labels; exposes `window.__setFrame(p)` + `window.__timelines["main"]`; zero CDN/vignette/bottom-red-bar/idle-wobble).
+  - Upgraded all 3 *hux* templates in `src/motion.py` to GSAP-equivalent `backOut`/`expoOut`/`power4Out`/`power3InOut` curves (curve traveler bead, stillness-before-climax + descender guard, dial spring settle + needle tip + 45° tick illumination) and switched Playwright `image2pipe` from PNG → **JPEG (`quality=92`, `-vcodec mjpeg`, `-preset veryfast`)**.
+  - Updated `src/renderer.py` with `apply_fade`/`apply_vignette`/`preserve_colors` (keeping `#EFEFEB` *hux* paper crisp edge-to-edge) and automatic `annotated_scene` wrapping on up to 12 key non-diagram image shots/episode.
+  - Also fixed 42 pre-existing `E501` line-length lint errors inside `src/motion.py`.
+- **Run #16 (`52530966419`, commit `4c979e2`, upload `YCCKpb4hqa8`, private — FLUX quota hit):**
+  - `completed:success` in `19m 49s` (`4.31 min` / `258.58s`, `116.45 MB`, **`4.97s` avg/shot**, `Orus`, `97 KB` thumb).
+  - **Key win:** JPEG-pipe Playwright rendered all `52` shots in just **`4m 52s`** with zero `[motion]`/`[hyperframes]` fallbacks.
+  - **Issue caught:** **0/46 FLUX images generated** — every call returned `HTTP 429: you have used up your daily free allocation of 10,000 neurons` (earlier same-day runs exhausted the daily quota), falling back to Pixabay `video` clips (which also bypassed `annotated_scene`, since `annotated_scene` only runs on `sm.kind == "image"`).
+- **FLUX Cache, `steps=4` & `429` Circuit Breaker (`6c63b45`, `25/25` pytest + `ruff` clean):**
+  - Added prompt-hash disk cache (`~/.cache/coreplane-flux/<sha256>.jpg`, `CF_FLUX_CACHE_DIR` override) persisted via `actions/cache@v4` in `.github/workflows/publish_video.yml` so reruns reuse approved art at **0 neurons**.
+  - Switched default `steps` from `6` → **`4`** (`CF_FLUX_STEPS` override, official `flux-1-schnell` default).
+  - Added `_CF_QUOTA_EXHAUSTED` circuit breaker (`reset_cf_quota_breaker()`) that stops uncached calls immediately on first daily-quota `429` (while still serving cached frames).
+- **Next step:** Wait for Cloudflare daily quota reset at **`00:00 UTC` Dec 30, 2026 (`5:30 AM IST`)**, then dispatch **Run #17** (`milgram-obedience-1961`, `dry_run=false`, `privacy_status=private`, `tts_engine=auto`) to render and cache the full FLUX + `annotated_scene` cut. Delete superseded private test uploads (`Ryd5FR8v8Gk`, `YCCKpb4hqa8`) in Studio once approved.
