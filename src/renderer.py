@@ -659,7 +659,7 @@ def render_documentary_video(
     shot_counter = 0
     mg_count = 0
     annotated_count = 0
-    annotated_variants = ("corner_brackets", "accent_rule", "ink_ring", "arrow_arc")
+    annotated_variants = ("clean",)
     reset_hyperframes_stats()
     last_good_image: Path | None = None
     for _bm_list in shot_media_by_beat or []:
@@ -787,9 +787,7 @@ def render_documentary_video(
                 if use_hyperframes:
                     if shot.era_stamp.strip():
                         ann_lbl = shot.era_stamp.strip()
-                        ann_sub = "VOLTAGE ESCALATION" if "VOLT" in ann_lbl.upper() else (
-                            f"CHAPTER {bt.chapter_index + 1:02d}" if (is_ch_start and s_idx == 0) else ""
-                        )
+                        ann_sub = f"CHAPTER {bt.chapter_index + 1:02d}" if (is_ch_start and s_idx == 0) else ""
                     elif is_ch_start and s_idx == 0:
                         ann_sub, ann_lbl = f"CHAPTER {bt.chapter_index + 1:02d}", bt.chapter_title
                     else:

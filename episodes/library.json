@@ -3265,8 +3265,7 @@
                 "media_queries": [
                   "man wiping forehead tired"
                 ],
-                "motion": "push_in",
-                "era_stamp": "450 VOLTS · XXX"
+                "motion": "push_in"
               },
               {
                 "id": "s12_chain_break",
@@ -3357,6 +3356,1009 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "episode_id": "petrov-1983-nuclear-false-alarm",
+    "title": "The 5-Minute Mistake That Almost Ended Humanity (1983)",
+    "description": "At 12:14 AM on September 26, 1983, inside a secret concrete bunker south of Moscow, Soviet early-warning satellites reported five incoming American nuclear missiles. With 25 minutes before impact and 29 automated verification layers flashing highest reliability, one civilian-trained software engineer made a split-second call that violated every protocol in the room.",
+    "tags": [
+      "Stanislav Petrov",
+      "Cold War history",
+      "1983 nuclear false alarm",
+      "Serpukhov-15",
+      "Oko satellite",
+      "mini documentary",
+      "Coreplane",
+      "history of technology"
+    ],
+    "category_id": "27",
+    "contains_synthetic_media": true,
+    "sources": [
+      {
+        "name": "National Security Archive — The 1983 War Scare Declassified Records",
+        "url": "https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2018-10-24/1983-war-scare"
+      },
+      {
+        "name": "Pavel Podvig, Russian Strategic Nuclear Forces (MIT Press, 2001)",
+        "url": "https://russianforces.org/sprn/"
+      },
+      {
+        "name": "David E. Hoffman, The Dead Hand — Stanislav Petrov Account (2009)",
+        "url": "https://www.bbc.com/news/world-europe-24280831"
+      }
+    ],
+    "thumbnail": {
+      "headline": "5 MINUTES LEFT",
+      "subline": "MOSCOW 1983",
+      "ai_image_prompt": "Bold hand-drawn dark comic-ink illustration in Kind of Burgundy style, pure pitch-black negative space on the left half, on the right half a tense Soviet officer's hand hovering over a glowing crimson-red desk telephone under a sharp overhead bunker spotlight, thick black ink lines, dramatic high contrast, strictly no text, no letters, no words",
+      "media_queries": [
+        "Cold War bunker telephone 1983"
+      ],
+      "focus_x_pct": 0.72
+    },
+    "chapters": [
+      {
+        "title": "Midnight Alarm",
+        "mood": "tension",
+        "beats": [
+          {
+            "id": "p_b1",
+            "kind": "broll_video",
+            "narration": "Twelve fourteen in the morning. September twenty-sixth, 1983. Inside a secret concrete bunker south of Moscow, a siren tears through the room. <short pause> On the wall, a backlit screen flashes one word in blood-red Cyrillic: LAUNCH. One American nuclear missile is airborne, headed straight for the Soviet Union. And the man holding the red phone has less than twenty-five minutes before impact.",
+            "shots": [
+              {
+                "id": "p1_bunker_night",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Heavy Soviet concrete bunker entrance buried in midnight pine fog with a single glowing crimson beacon light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "Soviet concrete bunker night"
+                ],
+                "motion": "push_in",
+                "era_stamp": "SERPUKHOV-15 · SEP 26, 1983"
+              },
+              {
+                "id": "p1_alarm_card",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Early-Warning Alert",
+                  "subtitle": "00:14 MSK • SERPUKHOV-15 COMMAND BUNKER",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "WALL DISPLAY",
+                      "value": "LAUNCH",
+                      "detail": "Backlit crimson warning screen triggered across the Soviet missile command center.",
+                      "highlight_phrase": "LAUNCH",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "flashes one word"
+              },
+              {
+                "id": "p1_red_phone",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Sweating human hand hovering inches above a heavy vintage crimson desk telephone under a harsh overhead lamp, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "vintage red telephone dark room"
+                ],
+                "motion": "reframe_tight",
+                "anchor_phrase": "holding the red phone"
+              },
+              {
+                "id": "p1_countdown_dial",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "Time to Nuclear Impact",
+                  "subtitle": "ICBM FLIGHT WINDOW • NORTH DAKOTA TO MOSCOW",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "FLIGHT WINDOW",
+                      "value": "25 MIN",
+                      "numeric_value": 25.0,
+                      "detail": "Estimated minutes before an American Minuteman ICBM reaches Soviet targets.",
+                      "accent": true
+                    },
+                    {
+                      "label": "DECISION WINDOW",
+                      "value": "10 MIN",
+                      "numeric_value": 10.0,
+                      "detail": "Maximum time left for Kremlin leaders to order a retaliatory launch."
+                    }
+                  ]
+                },
+                "anchor_phrase": "twenty-five minutes"
+              }
+            ]
+          },
+          {
+            "id": "p_b2",
+            "kind": "broll_video",
+            "narration": "Three weeks earlier, Soviet fighter jets had shot down a Korean passenger plane, killing two hundred and sixty-nine people. Moscow was convinced Washington was planning a surprise first strike. <breath> Every radar operator in the country had one job: if the satellite says missiles are coming, report it up the chain immediately. No hesitation. No second-guessing.",
+            "shots": [
+              {
+                "id": "p2_timeline_1983",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "timeline",
+                  "title": "The 1983 War Scare",
+                  "subtitle": "COLD WAR FLASHPOINT • SEPTEMBER 1983",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SEP 1, 1983",
+                      "value": "269 KILLED",
+                      "detail": "Korean Air Lines Flight 007 shot down; US-Soviet tensions hit a thirty-year peak.",
+                      "year_or_time": "SEP 1"
+                    },
+                    {
+                      "label": "SEP 26, 1983",
+                      "value": "00:14 MSK",
+                      "detail": "Soviet satellite bunker triggers a live nuclear launch alarm.",
+                      "year_or_time": "SEP 26",
+                      "accent": true
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "p2_cold_war_sky",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Massive steel Cold War radar dish silhouette rotating against a dark storm sky with a glowing crimson sweep beam, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "Cold War radar dish night"
+                ],
+                "motion": "pan_right",
+                "anchor_phrase": "convinced Washington"
+              },
+              {
+                "id": "p2_protocol_card",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "Strict Bunker Protocol",
+                  "subtitle": "SOVIET EARLY-WARNING CHAIN OF COMMAND",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "STEP 01",
+                      "value": "SATELLITE LOCK",
+                      "detail": "Oko infrared sensor detects launch plume.",
+                      "year_or_time": "01"
+                    },
+                    {
+                      "label": "STEP 02",
+                      "value": "DUTY OFFICER",
+                      "detail": "Report immediately up the chain—no personal discretion.",
+                      "year_or_time": "02",
+                      "accent": true
+                    },
+                    {
+                      "label": "STEP 03",
+                      "value": "KREMLIN STRIKE",
+                      "detail": "Launch full retaliatory nuclear barrage.",
+                      "year_or_time": "03"
+                    }
+                  ]
+                },
+                "anchor_phrase": "had one job"
+              },
+              {
+                "id": "p2_chain_order",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Row of silhouetted Soviet bunker operators in crisp uniforms staring silently at glowing consoles in a concrete hall, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "military command room operators"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "No hesitation"
+              }
+            ]
+          },
+          {
+            "id": "p_b3",
+            "kind": "broll_video",
+            "narration": "The duty officer that night wasn't supposed to be there. Forty-four-year-old Lieutenant Colonel Stanislav Petrov had filled in for a sick colleague. <short pause> Unlike most career generals in the bunker, Petrov was a civilian-trained software engineer who had helped build the early-warning system himself. And right now, his own machine was screaming at him to start World War Three.",
+            "shots": [
+              {
+                "id": "p3_empty_chair",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Empty steel swivel chair positioned in front of a vintage Soviet control desk beneath a single warm lamp, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "empty office chair control desk"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "p3_petrov_portrait",
+                "kind": "portrait",
+                "fraction": 1.0,
+                "ai_image_prompt": "Editorial comic-ink portrait of a weary forty-four-year-old Soviet officer in dark uniform with calm analytical eyes, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "Soviet officer portrait 1980s"
+                ],
+                "motion": "reframe_tight",
+                "anchor_phrase": "Stanislav Petrov"
+              },
+              {
+                "id": "p3_engineer_desk",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Overhead editorial ink view of engineer hands drafting circuit blueprints beside magnetic computer tape reels on a wooden desk, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "vintage computer engineer blueprints"
+                ],
+                "motion": "pan_left",
+                "anchor_phrase": "software engineer"
+              },
+              {
+                "id": "p3_console_glow",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Tight dramatic ink close-up of a tense man's face illuminated only by a pulsing crimson warning light from a console, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "man face red monitor glow"
+                ],
+                "motion": "push_in",
+                "anchor_phrase": "own machine"
+              }
+            ]
+          }
+        ],
+        "id": "p_ch1"
+      },
+      {
+        "title": "Five Missiles",
+        "mood": "build",
+        "beats": [
+          {
+            "id": "p_b4",
+            "kind": "broll_video",
+            "narration": "Above the Earth, the Soviet Oko satellite system scanned American missile silos in North Dakota. Its computer checked twenty-nine separate verification layers before triggering an alarm. <breath> Petrov checked the terminal. Reliability level: highest. The machine wasn't guessing. It was reporting total certainty.",
+            "shots": [
+              {
+                "id": "p4_oko_orbit",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Vintage cylindrical Soviet early-warning satellite orbiting high above a dark curved Earth with a thin crimson sensor cone, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "satellite orbiting earth space"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "p4_29_layers",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "Automated Verification",
+                  "subtitle": "OKO EARLY-WARNING COMPUTER DIAGNOSTICS",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "VERIFICATION LAYERS",
+                      "value": "29 / 29",
+                      "detail": "Every automated cross-check in the satellite software confirmed the target.",
+                      "year_or_time": "PASSED",
+                      "accent": true
+                    },
+                    {
+                      "label": "TARGET ORIGIN",
+                      "value": "NORTH DAKOTA",
+                      "detail": "Signal locked directly onto a known US Minuteman ICBM field.",
+                      "year_or_time": "LOCKED"
+                    }
+                  ]
+                },
+                "anchor_phrase": "twenty-nine separate"
+              },
+              {
+                "id": "p4_certainty_card",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Terminal Readout",
+                  "subtitle": "COMPUTER CONFIDENCE RATING",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SYSTEM STATUS",
+                      "value": "HIGHEST RELIABILITY",
+                      "detail": "The software left zero margin for sensor error—reporting total certainty.",
+                      "highlight_phrase": "HIGHEST RELIABILITY",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "Reliability level"
+              },
+              {
+                "id": "p4_terminal_stare",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Extreme bold-ink close-up of dark eyes reflecting a tiny glowing crimson warning light in a pitch-black room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "eyes reflecting computer screen"
+                ],
+                "motion": "reframe_tight",
+                "anchor_phrase": "total certainty"
+              }
+            ]
+          },
+          {
+            "id": "p_b5",
+            "kind": "broll_video",
+            "narration": "Seconds later, the siren screamed again. A second missile. Then a third. A fourth. A fifth. <short pause> The backlit sign switched from LAUNCH to MISSILE STRIKE. Behind Petrov, a hundred soldiers froze at their consoles, waiting for his command. If he picked up the direct line to the Kremlin, Soviet leaders would have minutes to launch a full retaliatory barrage before their own silos were vaporized.",
+            "shots": [
+              {
+                "id": "p5_missile_counter",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "Incoming Targets Escalate",
+                  "subtitle": "OKO SATELLITE TRACKING • 00:16 MSK",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "DETECTED LAUNCHES",
+                      "value": "5 MISSILES",
+                      "numeric_value": 100.0,
+                      "detail": "Four additional launches registered within sixty seconds from the same sector.",
+                      "accent": true
+                    },
+                    {
+                      "label": "ALERT LEVEL",
+                      "value": "MAXIMUM",
+                      "numeric_value": 100.0,
+                      "detail": "Command display escalated from single launch to full missile strike."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "p5_strike_wipe",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Command Escalation",
+                  "subtitle": "SERPUKHOV-15 MAIN DISPLAY",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "ALERT UPGRADED",
+                      "value": "MISSILE STRIKE",
+                      "detail": "From single rocket warning to active nuclear attack classification.",
+                      "highlight_phrase": "MISSILE STRIKE",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "MISSILE STRIKE"
+              },
+              {
+                "id": "p5_frozen_crew",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Wide editorial ink perspective of rows of tense bunker operators turning upward toward one solitary officer in a glass booth, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "control room soldiers looking up"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "hundred soldiers"
+              },
+              {
+                "id": "p5_silo_doors",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Massive underground concrete nuclear missile silo blast doors sliding open beneath stark crimson floodlights, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "underground missile silo doors"
+                ],
+                "motion": "push_in",
+                "anchor_phrase": "retaliatory barrage"
+              }
+            ]
+          },
+          {
+            "id": "p_b6",
+            "kind": "broll_video",
+            "narration": "In one hand, Petrov held the intercom to his crew. In the other, the hot phone to headquarters. <breath> He stared at the glowing map and asked himself one simple question that the computer couldn't: if the United States really wanted to wipe out the Soviet Union, why on earth would they only fire five missiles from a single base?",
+            "shots": [
+              {
+                "id": "p6_two_phones",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Symmetrical overhead bold-ink shot of two tense hands gripping a black intercom handset and a crimson hotline telephone, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "hands holding two telephones"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "p6_world_map",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Silhouetted officer standing alone before a massive curved bunker wall map showing five thin glowing crimson arcs, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "silhouetted officer looking at map"
+                ],
+                "motion": "pan_left",
+                "anchor_phrase": "glowing map"
+              },
+              {
+                "id": "p6_question_card",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "The Human Question",
+                  "subtitle": "WHAT THE ALGORITHM COULD NOT ASK",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "PETROV'S DOUBT",
+                      "value": "Why only five?",
+                      "detail": "When people start a war, they don't start it with only five missiles.",
+                      "highlight_phrase": "only five missiles",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "one simple question"
+              },
+              {
+                "id": "p6_five_vs_hundreds",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "chart_bar",
+                  "title": "The Logic Gap",
+                  "subtitle": "DETECTED SIGNAL VS. COLD WAR DOCTRINE",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SATELLITE REPORT",
+                      "value": "5 MISSILES",
+                      "numeric_value": 5.0,
+                      "detail": "All five tracked from a single American base—leaving Soviet retaliation intact.",
+                      "accent": true
+                    },
+                    {
+                      "label": "REAL FIRST STRIKE",
+                      "value": "500+ MISSILES",
+                      "numeric_value": 95.0,
+                      "detail": "A genuine surprise attack would launch hundreds across land, sea, and air."
+                    }
+                  ]
+                },
+                "anchor_phrase": "only fire five"
+              }
+            ]
+          }
+        ],
+        "id": "p_ch2"
+      },
+      {
+        "title": "The Impossible Call",
+        "mood": "tension",
+        "beats": [
+          {
+            "id": "p_b7",
+            "kind": "broll_video",
+            "narration": "Petrov knew the military playbook by heart. A real first strike wouldn't be five rockets; it would be hundreds, launched simultaneously from land, sea, and air. <short pause> He called the ground-based over-the-horizon radar stations. Their screens were completely blank. Nothing was crossing the horizon. Still, ground radar took minutes longer to detect a launch than satellites did. He was running out of time.",
+            "shots": [
+              {
+                "id": "p7_triad_ink",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Editorial comic-ink illustration of a dark submarine conning tower, high-altitude jet silhouette, and concrete silo under crimson sky, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "nuclear triad military silhouettes"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "p7_radar_blank",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "tape_waveform",
+                  "title": "Ground Radar Check",
+                  "subtitle": "OVER-THE-HORIZON STATIONS • 00:18 MSK",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "GROUND RADAR",
+                      "value": "0 CONTACTS",
+                      "detail": "Flatline across every ground-based horizon radar—no incoming warheads confirmed.",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "completely blank"
+              },
+              {
+                "id": "p7_clock_hands",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Extreme bold-ink macro close-up of a heavy bunker wall clock with a sharp crimson second hand ticking forward, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "vintage wall clock close up"
+                ],
+                "motion": "push_in",
+                "anchor_phrase": "minutes longer"
+              },
+              {
+                "id": "p7_sweat_brow",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Tight bold-ink portrait of a strained man clenching his jaw with beads of sweat on his brow under stark light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "tense man sweating close up"
+                ],
+                "motion": "reframe_tight",
+                "anchor_phrase": "running out of time"
+              }
+            ]
+          },
+          {
+            "id": "p_b8",
+            "kind": "broll_video",
+            "narration": "Petrov later admitted his legs felt like they had turned to rubber. He had no proof the alarm was wrong—only a fifty-fifty gut feeling and a programmer's distrust of brand-new software. <short pause> Five minutes after the first siren, he lifted the phone to Soviet high command and said two words that violated every protocol in the bunker: false alarm.",
+            "shots": [
+              {
+                "id": "p8_fifty_fifty",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "Zero Proof. Pure Judgment.",
+                  "subtitle": "PETROV'S OWN ODDS • 00:19 MSK",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "GUT CERTAINTY",
+                      "value": "50%",
+                      "numeric_value": 50.0,
+                      "detail": "Petrov later admitted his odds felt strictly fifty-fifty with no hard proof.",
+                      "accent": true
+                    },
+                    {
+                      "label": "ELAPSED TIME",
+                      "value": "5 MIN",
+                      "numeric_value": 20.0,
+                      "detail": "Five minutes since the first siren before calling Soviet headquarters."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "p8_lifting_phone",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Dramatic bold-ink close-up of a steady hand lifting a heavy crimson telephone receiver off its cradle in shadow, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "hand lifting red phone"
+                ],
+                "motion": "push_in",
+                "anchor_phrase": "lifted the phone"
+              },
+              {
+                "id": "p8_commander_back",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Back view editorial ink frame of a lone officer standing behind bunker glass while soldiers exhale below, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "officer standing glass command booth"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "violated every"
+              },
+              {
+                "id": "p8_false_alarm_wipe",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "The Call to Headquarters",
+                  "subtitle": "00:19 MSK • DIRECT LINE TO HIGH COMMAND",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "OFFICIAL REPORT",
+                      "value": "False alarm.",
+                      "detail": "Two words that broke every written procedure inside the bunker.",
+                      "highlight_phrase": "False alarm.",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "false alarm"
+              }
+            ]
+          },
+          {
+            "id": "p_b9",
+            "kind": "broll_video",
+            "narration": "Then came the worst part. He couldn't undo the call. <breath> For the next eighteen minutes, Petrov sat in dead silence under the fluorescent lights, waiting to see if his screen would stay blank—or if bright white flashes would end Moscow, Washington, and the world he knew.",
+            "shots": [
+              {
+                "id": "p9_hanging_up",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Vintage crimson telephone receiver resting motionless on its cradle casting a long dark shadow across a steel desk, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "red telephone resting on desk"
+                ],
+                "motion": "static"
+              },
+              {
+                "id": "p9_18_minutes",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "timeline",
+                  "title": "The Longest 18 Minutes",
+                  "subtitle": "WAITING FOR IMPACT • 00:19 TO 00:37 MSK",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "00:19 MSK",
+                      "value": "CALL MADE",
+                      "detail": "False alarm reported to headquarters; irreversible if Petrov was wrong.",
+                      "year_or_time": "00:19"
+                    },
+                    {
+                      "label": "00:37 MSK",
+                      "value": "SILENCE",
+                      "detail": "Full ICBM flight window expires with zero detonations.",
+                      "year_or_time": "00:37",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "eighteen minutes"
+              },
+              {
+                "id": "p9_fluorescent_wait",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Wide lonely editorial ink shot of a solitary man sitting motionless beneath one stark overhead fluorescent tube, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "lone man under fluorescent light"
+                ],
+                "motion": "push_in",
+                "anchor_phrase": "fluorescent lights"
+              },
+              {
+                "id": "p9_quiet_city",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Peaceful sleeping 1980s city skyline at night beneath calm stars and soft pale moonlight, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "quiet city skyline at night"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "world he knew"
+              }
+            ]
+          }
+        ],
+        "id": "p_ch3"
+      },
+      {
+        "title": "Sunlight on the Clouds",
+        "mood": "resolve",
+        "beats": [
+          {
+            "id": "p_b10",
+            "kind": "broll_video",
+            "narration": "No missiles ever arrived. Days later, Soviet investigators traced the phantom attack to a bizarre cosmic alignment. <short pause> The Oko satellite had caught a rare reflection of high-altitude sunlight bouncing off tops of clouds over North Dakota—at the exact angle where its infrared sensors mistook reflected sunbeams for five rocket plumes.",
+            "shots": [
+              {
+                "id": "p10_dawn_break",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Warm calm sunrise breaking softly over a peaceful pine forest and distant city silhouette, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "calm sunrise over forest horizon"
+                ],
+                "motion": "pull_out"
+              },
+              {
+                "id": "p10_sun_cloud_diagram",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "lab_schematic",
+                  "title": "The Cosmic Alignment",
+                  "subtitle": "SOVIET INVESTIGATION FINDINGS • OCTOBER 1983",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SUNLIGHT ANGLE",
+                      "value": "AUTUMN EQUINOX",
+                      "detail": "Rare alignment bounced bright high-altitude sunbeams off cloud tops over North Dakota."
+                    },
+                    {
+                      "label": "SENSOR ERROR",
+                      "value": "5 FALSE PLUMES",
+                      "detail": "Oko's infrared optics mistook reflected sunlight for five ICBM exhaust trails.",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "bizarre cosmic"
+              },
+              {
+                "id": "p10_clouds_sunbeam",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Editorial comic-ink orbital view of radiant sunlight glinting off towering white cloud tops with a sharp crimson sensor glint, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "sunlight reflecting off clouds from space"
+                ],
+                "motion": "pan_right",
+                "anchor_phrase": "tops of clouds"
+              },
+              {
+                "id": "p10_false_plume",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "What the Machine Saw",
+                  "subtitle": "REALITY VS. SOFTWARE INTERPRETATION",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "PHYSICAL REALITY",
+                      "value": "SUNLIT CLOUDS",
+                      "detail": "Harmless reflected sunlight off high-altitude cloud cover.",
+                      "year_or_time": "REAL"
+                    },
+                    {
+                      "label": "SOFTWARE OUTPUT",
+                      "value": "5 NUCLEAR ICBMS",
+                      "detail": "Triggered 29/29 automated verification layers.",
+                      "year_or_time": "GLITCH",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "five rocket plumes"
+              }
+            ]
+          },
+          {
+            "id": "p_b11",
+            "kind": "broll_video",
+            "narration": "You might expect a medal for saving hundreds of millions of lives. Instead, Petrov was reprimanded—for failing to fill out his paper logbook properly during the crisis. <breath> Embarrassed by the software flaw, the Soviet military buried the incident as a state secret for fifteen years. Petrov retired quietly to a tiny apartment outside Moscow on a modest pension.",
+            "shots": [
+              {
+                "id": "p11_logbook_ink",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Open vintage paper logbook with half-empty ruled pages and a dropped fountain pen on a plain wooden desk, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "open paper logbook fountain pen"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "p11_reprimand_card",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "newspaper_clip",
+                  "title": "Official Military Review",
+                  "subtitle": "INTERNAL BUNKER RECORD • 1983",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "DISCIPLINARY NOTE",
+                      "value": "REPRIMANDED FOR PAPERWORK",
+                      "detail": "No medal awarded. Reprimanded for leaving his crisis logbook incomplete while holding both phones.",
+                      "highlight_phrase": "REPRIMANDED FOR PAPERWORK",
+                      "year_or_time": "1983",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "reprimanded"
+              },
+              {
+                "id": "p11_15_years_secret",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "timeline",
+                  "title": "Buried for Fifteen Years",
+                  "subtitle": "FROM STATE SECRET TO WORLD HISTORY",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "1983",
+                      "value": "CLASSIFIED",
+                      "detail": "Soviet command sealed the software failure to avoid embarrassment.",
+                      "year_or_time": "1983"
+                    },
+                    {
+                      "label": "1998",
+                      "value": "REVEALED",
+                      "detail": "Story finally surfaced in a former commander's memoirs fifteen years later.",
+                      "year_or_time": "1998",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "fifteen years"
+              },
+              {
+                "id": "p11_modest_apartment",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Quiet Soviet-era concrete apartment block at twilight with one small warm lit window overlooking pine trees, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "quiet Moscow apartment dusk"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "tiny apartment"
+              }
+            ]
+          }
+        ],
+        "id": "p_ch4"
+      },
+      {
+        "title": "The Human in the Loop",
+        "mood": "calm",
+        "beats": [
+          {
+            "id": "p_b12",
+            "kind": "broll_video",
+            "narration": "We like to believe civilization is protected by bulletproof technology and ironclad protocols. In September 1983, twenty-nine layers of automated verification were completely wrong—and the only thing standing between us and nuclear winter was one tired engineer willing to doubt his own screen.",
+            "shots": [
+              {
+                "id": "p12_glass_screen",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Dark vintage CRT monitor screen with a faint reflection of a calm human silhouette in soft light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "vintage computer monitor reflection"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "p12_human_loop",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "The Human in the Loop",
+                  "subtitle": "SEPTEMBER 26, 1983 • FINAL VERDICT",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "AUTOMATED CHECKS",
+                      "value": "29 / 29 WRONG",
+                      "detail": "Every algorithmic safeguard failed on reflected cloudlight.",
+                      "year_or_time": "MACHINE"
+                    },
+                    {
+                      "label": "HUMAN JUDGMENT",
+                      "value": "1 CALL SAVED US",
+                      "detail": "One engineer questioned the screen instead of obeying blindly.",
+                      "year_or_time": "HUMAN",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "twenty-nine layers"
+              },
+              {
+                "id": "p12_hand_switch_off",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Calm human hand gently switching off a glowing crimson console toggle switch, room settling into soft light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "hand turning off switch"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "doubt his own"
+              }
+            ]
+          },
+          {
+            "id": "p_b13",
+            "kind": "broll_video",
+            "narration": "Decades later, when asked why he didn't pass the warning up the chain, Petrov simply shrugged and said, I was just the right person at the right time. <breath> Thank you for watching Coreplane. If stories like this stay with you, subscribe, and I'll see you in the next one.",
+            "shots": [
+              {
+                "id": "p13_quote_wipe",
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Stanislav Petrov (1939–2017)",
+                  "subtitle": "THE MAN WHO SAVED THE WORLD",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "STANISLAV PETROV",
+                      "value": "“I was just the right person at the right time.”",
+                      "detail": "Retired Lieutenant Colonel, Soviet Air Defence Forces.",
+                      "highlight_phrase": "right person at the right time",
+                      "accent": true
+                    }
+                  ]
+                },
+                "anchor_phrase": "right person"
+              },
+              {
+                "id": "p13_outro_horizon",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Peaceful golden morning horizon over quiet Russian pine trees under a clear warm parchment sky, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, warm muted parchment-ivory background with slate-gray shadows and single crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "peaceful morning pine forest horizon"
+                ],
+                "motion": "pull_out",
+                "anchor_phrase": "Thank you"
+              },
+              {
+                "id": "p13_outro_fade",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "ai_image_prompt": "Minimal warm brass desk lamp glowing softly in a quiet wood-paneled study, gentle calm atmosphere, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, strictly no text, no letters, no words, no numbers, no labels, no watermarks",
+                "media_queries": [
+                  "warm desk lamp quiet study"
+                ],
+                "motion": "static",
+                "anchor_phrase": "next one"
+              }
+            ]
+          }
+        ],
+        "id": "p_ch5"
       }
     ]
   }

@@ -589,11 +589,11 @@ function setFrame(p) {{
   for (let i = 0; i < ROW_COUNT; i++) {{
     const row = document.getElementById("row-" + i);
     const bar = document.getElementById("bar-" + i);
-    const raw = clamp((f - 0.14 - i * 0.13) / 0.22, 0, 1);
+    const raw = clamp((f - 0.04 - i * 0.08) / 0.18, 0, 1);
     const sp = backOut(raw, 1.38);
-    row.style.opacity = clamp(raw / 0.42, 0, 1).toFixed(3);
+    row.style.opacity = clamp(raw / 0.35, 0, 1).toFixed(3);
     row.style.transform = `translateX(${{((1 - sp) * 42).toFixed(1)}}px)`;
-    const bp = power4Out(clamp((f - 0.22 - i * 0.13) / 0.26, 0, 1));
+    const bp = power4Out(clamp((f - 0.10 - i * 0.08) / 0.24, 0, 1));
     bar.style.width = (parseFloat(bar.getAttribute("data-pct") || "50") * bp).toFixed(1) + "%";
   }}
 }}

@@ -213,6 +213,11 @@ def generate_cloudflare_flux_image(
     if not clean_prompt:
         return False
 
+    if len(clean_prompt) >= 24 and "no text" not in clean_prompt.lower():
+        clean_prompt = (
+            f"{clean_prompt}, strictly no text, no letters, no words, no numbers, no labels, no signage"
+        )
+
     eff_steps = _resolve_cf_flux_steps(steps)
     cache_key = hashlib.sha256(f"{eff_steps}:{clean_prompt}".encode()).hexdigest()[:24]
     cache_file = _cf_flux_cache_dir() / f"{cache_key}.jpg"

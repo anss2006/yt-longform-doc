@@ -45,6 +45,8 @@ def _image_to_data_uri(image_path: Path) -> str:
 
 def _callout_svg_markup(variant: str) -> str:
     """Return subtle crimson SVG annotation markup matching Kind of Burgundy + hux style."""
+    if variant == "clean":
+        return ""
     if variant == "ink_ring":
         return (
             '<svg id="callout-svg" viewBox="0 0 1920 1080" aria-hidden="true">'
@@ -98,7 +100,7 @@ def build_annotated_scene_html(
     image_path: Path,
     label: str = "",
     sublabel: str = "",
-    variant: str = "corner_brackets",
+    variant: str = "clean",
     motion: str = "push_in",
     duration_s: float = 5.2,
     image_src: str | None = None,
@@ -277,7 +279,7 @@ function setFrame(p) {{
 
   const sx = tx * 0.24;
   const sy = ty * 0.24;
-  svg.style.transform = `translate3d(${{sx.toFixed(1)}}px, ${{sy.toFixed(1)}}px, 0)`;
+  if (svg) svg.style.transform = `translate3d(${{sx.toFixed(1)}}px, ${{sy.toFixed(1)}}px, 0)`;
 
   // Subtle chapter/beat directional crimson leading-edge wipe (exits quickly).
   if (wipe) {{
@@ -480,7 +482,7 @@ def render_annotated_scene_mp4(
     tag: str = "ann",
     label: str = "",
     sublabel: str = "",
-    variant: str = "corner_brackets",
+    variant: str = "clean",
     motion: str = "push_in",
     wipe_entry: bool = False,
 ) -> Path:
