@@ -75,5 +75,18 @@
     "thumbnail_uploaded": true,
     "sources_count": 3,
     "uploaded_at_utc": "2026-12-29T07:20:19.297229+00:00"
+  },
+  {
+    "video_id": "7EpXyMjwnNU",
+    "url": "https://www.youtube.com/watch?v=7EpXyMjwnNU",
+    "episode_id": "milgram-obedience-1961",
+    "title": "The Silent Experiment That Broke Human Obedience (Yale, 1961)",
+    "voice": "gemini-3.8-flash-tts:Orus",
+    "duration_sec": 290.79,
+    "avg_shot_sec": 11.18,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 3,
+    "uploaded_at_utc": "2026-12-29T07:47:21.052379+00:00"
   }
 ]
