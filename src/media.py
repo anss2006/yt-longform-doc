@@ -158,6 +158,77 @@ def _has_audio_stream(video_path: Path) -> bool:
         return False
 
 
+def generate_cloudflare_flux_image(
+    prompt: str,
+    out_path: Path,
+    steps: int = 6,
+    width: int = 1344,
+    height: int = 768,
+    timeout: int = 45,
+) -> bool:
+    """Generate a 100% watermark-free 16:9 image via Cloudflare Workers AI FLUX-1-schnell."""
+    account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    api_token = os.environ.get("CF_API_TOKEN", "").strip()
+    if not account_id or not api_token or not prompt.strip():
+        return False
+
+    url = (
+        f"https://api.cloudflare.com/client/v4/accounts/{account_id}"
+        "/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    )
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+    }
+    payload = {
+        "prompt": prompt.strip(),
+        "steps": max(4, min(8, int(steps))),
+        "width": int(width),
+        "height": int(height),
+    }
+
+    for attempt in range(2):
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            if resp.status_code in {429, 502, 503, 504} and attempt == 0:
+                time.sleep(2.0)
+                continue
+            if resp.status_code != 200:
+                print(
+                    f"[media] Cloudflare FLUX HTTP {resp.status_code}: {resp.text[:160]}",
+                    flush=True,
+                )
+                return False
+
+            ctype = (resp.headers.get("content-type") or "").lower()
+            raw_bytes: bytes | None = None
+            if "application/json" in ctype:
+                data = resp.json()
+                b64_img = (data.get("result") or {}).get("image") or data.get("image") or ""
+                if b64_img:
+                    raw_bytes = base64.b64decode(b64_img)
+            else:
+                raw_bytes = resp.content
+
+            if not raw_bytes or len(raw_bytes) < 10_000:
+                return False
+
+            im = Image.open(BytesIO(raw_bytes))
+            im.load()
+            rgb = im.convert("RGB")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            rgb.save(out_path, format="JPEG", quality=93)
+            print(f"[media] Cloudflare FLUX generated {out_path.name} ({rgb.size[0]}x{rgb.size[1]})", flush=True)
+            return True
+        except Exception as exc:
+            if attempt == 0:
+                time.sleep(1.5)
+                continue
+            print(f"[media] Cloudflare FLUX failed ({exc})", flush=True)
+    return False
+
+
 def _download_valid_image(url: str, out_path: Path, is_diagram: bool = False, timeout: int = 20) -> bool:
     try:
         resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
@@ -1041,6 +1112,34 @@ def fetch_shot_media(
     queries = [q for q in shot.media_queries if q.strip()]
     authors = used_authors if used_authors is not None else set()
     cache = url_cache if url_cache is not None else {}
+
+    # 0) Bespoke theme-locked Cloudflare FLUX scene (100% watermark-free, never overridden by stock video)
+    ai_prompt = getattr(shot, "ai_image_prompt", "") or ""
+    if ai_prompt.strip():
+        cache_key = f"cf_flux::{ai_prompt.strip()}"
+        cached = cache.get(cache_key)
+        if cached is not None and cached.exists():
+            return BeatMedia(
+                kind="image",
+                path=cached,
+                source="Cloudflare FLUX (Cached)",
+                credit=shot.attribution or "AI Reconstruction (FLUX)",
+                is_diagram=False,
+                crop_x_pct=shot.crop_x_pct,
+                crop_y_pct=shot.crop_y_pct,
+            )
+        target = out_stem.with_suffix(".jpg")
+        if generate_cloudflare_flux_image(ai_prompt, target):
+            cache[cache_key] = target
+            return BeatMedia(
+                kind="image",
+                path=target,
+                source="Cloudflare FLUX",
+                credit=shot.attribution or "AI Reconstruction (FLUX)",
+                is_diagram=False,
+                crop_x_pct=shot.crop_x_pct,
+                crop_y_pct=shot.crop_y_pct,
+            )
 
     # 1) Real video clips for interview_clip and broll_video
     if shot.kind == "interview_clip":

@@ -127,6 +127,7 @@ class Shot(BaseModel):
     fraction: float = Field(default=1.0, gt=0.0, le=10.0)
     wiki_page: str = Field(default="", max_length=100)
     direct_image_url: str = Field(default="", max_length=500)
+    ai_image_prompt: str = Field(default="", max_length=600)
     media_queries: list[str] = Field(default_factory=list)
     clip: ClipSource | None = None
     motion: MotionStyle = "auto"
@@ -240,6 +241,7 @@ class ThumbnailSpec(BaseModel):
     subline: str = Field(default="", max_length=32)
     wiki_page: str = Field(default="", max_length=100)
     direct_image_url: str = Field(default="", max_length=500)
+    ai_image_prompt: str = Field(default="", max_length=600)
     media_queries: list[str] = Field(default_factory=list)
     focus_x_pct: float = Field(default=0.68, ge=0.1, le=0.9)
 

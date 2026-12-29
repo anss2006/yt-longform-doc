@@ -58,11 +58,12 @@ def _enrich_items_with_images(spec: MotionGraphicSpec, cache_dir: Path | None = 
 
 
 def _build_intel_or_board_html(spec: MotionGraphicSpec, items_data: list[dict]) -> str:
-    """V8 Full-Bleed Cinema Sequence (Lemmino / Aperture / James Jani style).
+    """V9 Sleek Dark-Cinema Continuous 2.5D Card-to-Card Camera World.
 
-    Zero floating CSS cards, zero Polaroids, zero corkboards, zero pushpins, zero vignette.
-    Each item renders as a full-bleed 1920x1080 darkened archival photograph with smooth
-    Ken Burns push-in, subtle film grain, and stark editorial cinema typography.
+    Restores the continuous 2.5D camera gliding from one connected card to the next
+    along glowing amber/crimson threads, with kinetic 3D perspective card-drop reveals,
+    sleek matte obsidian editorial cards (zero cheap corkboard/Polaroid/AI look),
+    zero dark #vignette, and zero bottom red #timeline-bar.
     """
     accent = spec.accent_hex or "#F5B841"
     items_json = json.dumps(items_data)
@@ -75,67 +76,117 @@ def _build_intel_or_board_html(spec: MotionGraphicSpec, items_data: list[dict]) 
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: {W}px; height: {H}px; overflow: hidden;
-    background: #080a0d; color: #f4f1ea;
+    background: #080b10; color: #f4f1ea;
     font-family: "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
-  #stage {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: #080a0d; }}
-  .slide {{
-    position: absolute; inset: 0; width: {W}px; height: {H}px;
-    opacity: 0; overflow: hidden;
+  #viewport {{
+    position: relative; width: {W}px; height: {H}px; overflow: hidden;
+    perspective: 1400px;
   }}
-  .bg-img {{
-    position: absolute; inset: -4%; width: 108%; height: 108%;
-    object-fit: cover; object-position: center 28%;
-    filter: brightness(0.42) contrast(1.16) saturate(0.75);
+  #world {{
+    position: absolute; top: 0; left: 0;
+    width: 4400px; height: 2200px;
+    transform-origin: 0 0;
+    will-change: transform;
+    background-color: #080b10;
+    background-image:
+      linear-gradient(rgba(165, 195, 215, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(165, 195, 215, 0.045) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px;
+  }}
+  #map-svg {{
+    position: absolute; inset: 0; width: 4400px; height: 2200px; pointer-events: none;
+  }}
+  .station {{
+    position: absolute;
     transform-origin: center center;
+    transform-style: preserve-3d;
   }}
-  .bg-matte {{
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, #0b0e14 0%, #11161f 55%, #090b0f 100%);
+  .node-card {{
+    background: #11161f;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 4px solid {accent};
+    width: 680px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 32px 72px rgba(0,0,0,0.68), 0 6px 18px rgba(0,0,0,0.45);
+    position: relative;
   }}
-  .scrim {{
-    position: absolute; inset: 0;
-    background: linear-gradient(0deg, rgba(8,10,13,0.88) 0%, rgba(8,10,13,0.34) 48%, rgba(8,10,13,0.52) 100%);
+  .node-img-wrap {{
+    position: relative; width: 100%; height: 370px; overflow: hidden; background: #0c1016;
   }}
-  .copy {{
-    position: absolute; left: 132px; right: 132px; bottom: 136px; z-index: 5;
-    max-width: 1280px;
+  .node-img-wrap img {{
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%;
+    filter: contrast(1.12) saturate(0.84);
   }}
-  .kicker {{
+  .node-body {{
+    padding: 30px 36px 34px 36px;
+  }}
+  .node-kicker {{
     font-family: "Courier New", monospace;
-    font-size: 22px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
-    color: {accent}; margin-bottom: 18px;
+    font-size: 18px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    color: {accent}; margin-bottom: 12px;
   }}
-  .rule {{
-    height: 3px; width: 0px; background: {accent}; margin-bottom: 26px;
-  }}
-  .headline {{
+  .node-title {{
     font-family: "EB Garamond", "Georgia", serif;
-    font-size: 76px; line-height: 1.06; font-weight: 700; color: #ffffff;
-    letter-spacing: -0.01em; margin-bottom: 20px;
-    text-shadow: 0 6px 28px rgba(0,0,0,0.65);
+    font-size: 46px; line-height: 1.08; font-weight: 700; color: #ffffff;
+    margin-bottom: 14px;
   }}
-  .detail {{
-    font-size: 31px; line-height: 1.48; color: rgba(244,241,234,0.86);
-    max-width: 1040px;
+  .node-detail {{
+    font-size: 24px; line-height: 1.48; color: rgba(244, 241, 234, 0.84);
   }}
-  .hl {{ color: {accent}; font-weight: 600; }}
+  .hl {{
+    color: {accent};
+    border-bottom: 2px solid {accent};
+    padding-bottom: 1px;
+  }}
+  .node-dot {{
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 20px; border-radius: 50%;
+    background: {accent};
+    box-shadow: 0 0 18px {accent};
+    z-index: 6;
+  }}
+  #hero-header {{
+    position: absolute; left: 78px; top: 54px;
+    font-family: "Courier New", monospace;
+    font-size: 20px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(244, 241, 234, 0.80);
+    z-index: 20; pointer-events: none;
+  }}
+  #hero-header span {{ color: {accent}; font-weight: 700; }}
   #grain {{
-    position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: 0.04;
+    position: absolute; inset: 0; pointer-events: none; z-index: 19; opacity: 0.035;
   }}
 </style>
 </head>
 <body>
-  <div id="stage">
-    <div id="slides"></div>
+  <div id="viewport">
+    <div id="world">
+      <svg id="map-svg" viewBox="0 0 4400 2200" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="stations"></div>
+    </div>
+    <div id="hero-header">
+      <span>●</span> {_esc(spec.subtitle or "COREPLANE CASE FILE")}
+      &nbsp;·&nbsp; {_esc(spec.title)}
+    </div>
     <canvas id="grain" width="480" height="270"></canvas>
   </div>
 <script>
 const ITEMS = {items_json};
-const FALLBACK_TITLE = {json.dumps(spec.title or "")};
-const FALLBACK_SUB = {json.dumps(spec.subtitle or "")};
-const root = document.getElementById("slides");
+const ACCENT = {json.dumps(accent)};
+const world = document.getElementById("world");
+const mapSvg = document.getElementById("map-svg");
+const stationsRoot = document.getElementById("stations");
+
+const COORDS = [
+  {{ x: 680,  y: 740,  rot: -1.4 }},
+  {{ x: 1680, y: 1120, rot:  1.2 }},
+  {{ x: 2700, y: 700,  rot: -1.1 }},
+  {{ x: 3620, y: 1120, rot:  1.4 }},
+  {{ x: 2180, y: 1560, rot: -0.9 }},
+];
 
 function esc(s) {{
   const m = {{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}};
@@ -152,34 +203,52 @@ function highlightText(text, phrase) {{
     + safe.slice(pos + pSafe.length);
 }}
 
-const slideEls = [];
-let lastUri = "";
+const stationMeta = [];
 ITEMS.forEach((it, idx) => {{
-  if (it.image_data_uri) lastUri = it.image_data_uri;
-  const uri = it.image_data_uri || lastUri;
-  const div = document.createElement("div");
-  div.className = "slide";
-  const bg = uri
-    ? `<img class="bg-img" id="bg_${{idx}}" src="${{uri}}" alt="" />`
-    : `<div class="bg-matte" id="bg_${{idx}}"></div>`;
-  const kicker = esc(it.year_or_time ? `${{it.label}} · ${{it.year_or_time}}` : (it.label || FALLBACK_SUB));
-  const head = esc(it.value || FALLBACK_TITLE);
-  const det = it.detail ? highlightText(it.detail, it.highlight_phrase) : "";
-  div.innerHTML = `${{bg}}<div class="scrim"></div>
-    <div class="copy" id="cp_${{idx}}">
-      <div class="kicker">${{kicker}}</div>
-      <div class="rule" id="rl_${{idx}}"></div>
-      <div class="headline">${{head}}</div>
-      ${{det ? `<div class="detail">${{det}}</div>` : ""}}
+  const c = COORDS[idx % COORDS.length];
+  const wrap = document.createElement("div");
+  wrap.className = "station";
+  wrap.id = "st_" + idx;
+  wrap.style.left = (c.x - 340) + "px";
+  wrap.style.top = (c.y - 260) + "px";
+
+  const imgHtml = it.image_data_uri
+    ? `<div class="node-img-wrap"><img src="${{it.image_data_uri}}" alt="" /></div>`
+    : "";
+  const kicker = esc(it.year_or_time ? `${{it.label}} · ${{it.year_or_time}}` : it.label);
+  const detHtml = it.detail ? `<div class="node-detail">${{highlightText(it.detail, it.highlight_phrase)}}</div>` : "";
+  wrap.innerHTML = `
+    <div class="node-dot"></div>
+    <div class="node-card">
+      ${{imgHtml}}
+      <div class="node-body">
+        <div class="node-kicker">${{kicker}}</div>
+        <div class="node-title">${{esc(it.value)}}</div>
+        ${{detHtml}}
+      </div>
     </div>`;
-  root.appendChild(div);
-  slideEls.push({{
-    el: div,
-    bg: document.getElementById("bg_" + idx),
-    cp: document.getElementById("cp_" + idx),
-    rl: document.getElementById("rl_" + idx),
-  }});
+  stationsRoot.appendChild(wrap);
+  stationMeta.push({{ x: c.x, y: c.y, rot: c.rot, it }});
 }});
+
+const threadPaths = [];
+for (let i = 0; i < stationMeta.length - 1; i++) {{
+  const a = stationMeta[i], b = stationMeta[i + 1];
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2 - 90;
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const d = `M ${{a.x}} ${{a.y - 260}} Q ${{mx}} ${{my}}, ${{b.x}} ${{b.y - 260}}`;
+  path.setAttribute("d", d);
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", ACCENT);
+  path.setAttribute("stroke-width", "3.2");
+  path.setAttribute("stroke-opacity", "0.86");
+  mapSvg.appendChild(path);
+  const len = path.getTotalLength ? path.getTotalLength() : 1400;
+  path.setAttribute("stroke-dasharray", String(len));
+  path.setAttribute("stroke-dashoffset", String(len));
+  threadPaths.push({{ el: path, len }});
+}}
 
 const grainCanvas = document.getElementById("grain");
 const gctx = grainCanvas.getContext("2d");
@@ -196,35 +265,84 @@ function drawGrain(seed) {{
   gctx.putImageData(img, 0, 0);
 }}
 
-function easeOutCubic(x) {{
+function easeInOutCubic(x) {{
   const c = Math.max(0, Math.min(1, x));
-  return 1 - Math.pow(1 - c, 3);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+}}
+
+function easeOutBack(x) {{
+  const c = Math.max(0, Math.min(1, x));
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
 }}
 
 window.__setFrame = function(frameIdx, totalFrames, tSec) {{
   drawGrain(frameIdx + 1);
   const p = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 1;
-  const n = Math.max(1, slideEls.length);
-  const seg = p * n;
-  const activeIdx = Math.min(n - 1, Math.floor(seg));
-  const localP = seg - activeIdx;
+  const n = Math.max(1, stationMeta.length);
+  const segFloat = p * n;
+  const activeIdx = Math.min(n - 1, Math.floor(segFloat));
+  const localP = segFloat - activeIdx;
 
-  slideEls.forEach((s, idx) => {{
-    if (idx === activeIdx) {{
-      const fadeIn = Math.min(1, localP / 0.14);
-      s.el.style.opacity = fadeIn.toFixed(3);
-      if (s.bg) {{
-        const sc = 1.02 + 0.08 * localP;
-        const tx = (idx % 2 === 0 ? -1 : 1) * (14 * localP);
-        s.bg.style.transform = `translate3d(${{tx.toFixed(1)}}px, 0, 0) scale(${{sc.toFixed(4)}})`;
-      }}
-      const rev = easeOutCubic(Math.min(1, localP / 0.30));
-      s.cp.style.opacity = rev.toFixed(3);
-      s.cp.style.transform = `translateY(${{((1 - rev) * 28).toFixed(1)}}px)`;
-      s.rl.style.width = (rev * 120).toFixed(1) + "px";
+  let camX = stationMeta[0].x, camY = stationMeta[0].y, camScale = 1.14;
+  if (n > 1) {{
+    const transStart = 0.72;
+    if (localP > transStart && activeIdx < n - 1) {{
+      const u = easeInOutCubic((localP - transStart) / (1 - transStart));
+      camX = stationMeta[activeIdx].x + (stationMeta[activeIdx + 1].x - stationMeta[activeIdx].x) * u;
+      camY = stationMeta[activeIdx].y + (stationMeta[activeIdx + 1].y - stationMeta[activeIdx].y) * u;
+      camScale = 1.20 - 0.22 * Math.sin(Math.PI * u);
     }} else {{
-      s.el.style.opacity = "0";
+      camX = stationMeta[activeIdx].x;
+      camY = stationMeta[activeIdx].y;
+      camScale = 1.12 + 0.08 * Math.min(1, localP / transStart);
     }}
+  }} else {{
+    camScale = 1.10 + 0.08 * p;
+  }}
+
+  const swayX = Math.sin(tSec * 1.1) * 7.0;
+  const swayY = Math.cos(tSec * 0.8) * 5.0;
+  const swayRot = Math.sin(tSec * 0.55) * 0.25;
+
+  const tx = (1920 / 2) - camX * camScale + swayX;
+  const ty = (1080 / 2) - camY * camScale + swayY;
+  const tf = `translate3d(${{tx.toFixed(1)}}px, ${{ty.toFixed(1)}}px, 0) `;
+  world.style.transform = tf + `scale(${{camScale.toFixed(4)}}) rotate(${{swayRot.toFixed(3)}}deg)`;
+
+  stationMeta.forEach((st, idx) => {{
+    const el = document.getElementById("st_" + idx);
+    if (!el) return;
+    if (idx === activeIdx) {{
+      const rev = Math.min(1, localP / 0.24);
+      const spring = easeOutBack(rev);
+      const dropY = 54 * (1 - spring);
+      const tiltX = 20 * (1 - Math.min(1, rev * 1.2));
+      const popScale = 0.88 + 0.12 * spring;
+      const op = Math.min(1, 0.28 + rev * 0.92);
+      const blurPx = Math.max(0, 2.8 * (1 - rev));
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = `blur(${{blurPx.toFixed(2)}}px)`;
+      el.style.transform =
+        `perspective(1100px) translateY(${{dropY.toFixed(1)}}px) `
+        + `rotateX(${{tiltX.toFixed(2)}}deg) rotate(${{st.rot}}deg) scale(${{popScale.toFixed(4)}})`;
+    }} else if (idx < activeIdx) {{
+      el.style.opacity = "0.46";
+      el.style.filter = "blur(1.6px) brightness(0.80)";
+      el.style.transform = `perspective(1100px) rotate(${{st.rot}}deg) scale(0.96)`;
+    }} else {{
+      el.style.opacity = "0.18";
+      el.style.filter = "blur(3.2px) brightness(0.68)";
+      el.style.transform = `perspective(1100px) translateY(54px) rotateX(20deg) rotate(${{st.rot}}deg) scale(0.88)`;
+    }}
+  }});
+
+  threadPaths.forEach((tp, idx) => {{
+    let drawP = 0;
+    if (activeIdx > idx) drawP = 1;
+    else if (activeIdx === idx && localP > 0.60) drawP = easeInOutCubic((localP - 0.60) / 0.38);
+    tp.el.setAttribute("stroke-dashoffset", String((tp.len * (1 - drawP)).toFixed(1)));
   }});
 }};
 </script>
@@ -233,12 +351,7 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
 
 
 def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) -> str:
-    """V8 Stark Kinetic Counter (Lemmino / Aperture style).
-
-    Zero boxes, zero progress bars, zero glowing AI dots, zero vignette.
-    One monumental centered serif metric with animated count-up, expanding gold hairline,
-    and clean editorial context line on matte obsidian charcoal.
-    """
+    """V9 Stark Kinetic Counter / Voltage Meter (Lemmino / Aperture style, zero AI dots)."""
     accent = spec.accent_hex or "#F5B841"
     items_json = json.dumps(items_data)
     return f"""<!doctype html>
@@ -269,8 +382,13 @@ def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) ->
     font-size: 204px; font-weight: 700; line-height: 0.92;
     color: #ffffff; letter-spacing: -0.025em; margin-bottom: 34px;
   }}
-  .rule {{
-    height: 3px; width: 0px; background: {accent}; margin-bottom: 36px;
+  .meter-track {{
+    width: 620px; height: 6px; background: rgba(255,255,255,0.14);
+    border-radius: 3px; overflow: hidden; margin-bottom: 36px;
+  }}
+  .meter-fill {{
+    height: 100%; width: 0%; background: {accent};
+    box-shadow: 0 0 22px {accent};
   }}
   .headline {{
     font-family: "EB Garamond", "Georgia", serif;
@@ -278,7 +396,7 @@ def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) ->
     margin-bottom: 18px; max-width: 1200px;
   }}
   .sub {{
-    font-size: 28px; line-height: 1.5; color: rgba(245,242,234,0.74);
+    font-size: 28px; line-height: 1.5; color: rgba(245,242,234,0.78);
     max-width: 1020px;
   }}
 </style>
@@ -287,22 +405,22 @@ def _build_data_cascade_html(spec: MotionGraphicSpec, items_data: list[dict]) ->
   <div id="stage">
     <div class="kicker" id="kicker">{_esc(spec.subtitle or "HISTORICAL RECORD")}</div>
     <div class="counter" id="counter">0</div>
-    <div class="rule" id="rule"></div>
+    <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
     <div class="headline" id="headline">{_esc(spec.title)}</div>
     <div class="sub" id="sub"></div>
   </div>
 <script>
 const ITEMS = {items_json};
 const counterEl = document.getElementById("counter");
-const ruleEl = document.getElementById("rule");
+const fillEl = document.getElementById("meter-fill");
 const subEl = document.getElementById("sub");
 const headlineEl = document.getElementById("headline");
 
-const primary = ITEMS[0] || {{ label: "METRIC", value: "27", detail: "" }};
-const rawStr = String(primary.value || "27");
-const rawNum = parseFloat(rawStr.replace(/[^0-9.]/g, "")) || 27;
+const primary = ITEMS[0] || {{ label: "METRIC", value: "450V", detail: "" }};
+const rawStr = String(primary.value || "450V");
+const rawNum = parseFloat(rawStr.replace(/[^0-9.]/g, "")) || 450;
 const prefix = rawStr.startsWith("$") ? "$" : "";
-const suffix = rawStr.endsWith("M") ? "M" : (rawStr.endsWith("%") ? "%" : (rawStr.endsWith("K") ? "K" : ""));
+const suffix = rawStr.endsWith("V") ? "V" : (rawStr.endsWith("%") ? "%" : (rawStr.endsWith("M") ? "M" : ""));
 const stampFinal = (ITEMS[1] && ITEMS[1].stamp_text) || primary.stamp_text || "";
 
 function easeOutExpo(x) {{
@@ -317,10 +435,10 @@ function easeOutCubic(x) {{
 
 window.__setFrame = function(frameIdx, totalFrames, tSec) {{
   const p = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 1;
-  const countP = easeOutExpo(Math.min(1, p / 0.52));
+  const countP = easeOutExpo(Math.min(1, p / 0.56));
   const curVal = Math.round(rawNum * countP);
 
-  if (p > 0.68 && stampFinal) {{
+  if (p > 0.70 && stampFinal) {{
     counterEl.textContent = stampFinal;
   }} else if (/[0-9]/.test(rawStr)) {{
     counterEl.textContent = prefix + curVal.toLocaleString("en-US") + suffix;
@@ -328,12 +446,11 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
     counterEl.textContent = rawStr;
   }}
 
-  const rp = easeOutCubic(Math.min(1, p / 0.36));
-  ruleEl.style.width = (rp * 180).toFixed(1) + "px";
+  fillEl.style.width = (countP * 100).toFixed(1) + "%";
   const tp = easeOutCubic(Math.min(1, Math.max(0, (p - 0.10) / 0.30)));
   headlineEl.style.opacity = tp.toFixed(3);
   subEl.style.opacity = tp.toFixed(3);
-  subEl.textContent = (p > 0.68 && ITEMS[1] && ITEMS[1].detail) ? ITEMS[1].detail : (primary.detail || "");
+  subEl.textContent = (p > 0.70 && ITEMS[1] && ITEMS[1].detail) ? ITEMS[1].detail : (primary.detail || "");
 }};
 </script>
 </body>
@@ -341,7 +458,7 @@ window.__setFrame = function(frameIdx, totalFrames, tSec) {{
 
 
 def _build_doc_highlight_html(spec: MotionGraphicSpec, items_data: list[dict]) -> str:
-    """V8 Full-Bleed Declassified Quote / Cable (zero floating paper card, zero vignette)."""
+    """V9 Full-Bleed Declassified Quote / Script (zero floating paper card, zero vignette)."""
     accent = spec.accent_hex or "#F5B841"
     items_json = json.dumps(items_data)
     return f"""<!doctype html>
@@ -383,7 +500,7 @@ def _build_doc_highlight_html(spec: MotionGraphicSpec, items_data: list[dict]) -
 </head>
 <body>
   <div id="wrap">
-    <div class="meta">{_esc(spec.subtitle or "ARCHIVAL CABLE")}</div>
+    <div class="meta">{_esc(spec.subtitle or "ARCHIVAL RECORD")}</div>
     <div class="quote" id="quote"></div>
     <div class="attr">{_esc(spec.title)}</div>
   </div>
@@ -440,7 +557,7 @@ def build_motion_html(spec: MotionGraphicSpec, cache_dir: Path | None = None) ->
 
 def _render_fallback_png(spec: MotionGraphicSpec, out_png: Path) -> Path:
     """Clean Pillow editorial fallback when Playwright/Chromium is not available."""
-    bg = (8, 10, 13)
+    bg = (8, 11, 16)
     fg = (244, 241, 234)
     accent = (245, 184, 65)
     img = Image.new("RGB", (W, H), bg)
