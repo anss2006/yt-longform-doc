@@ -2367,9 +2367,9 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Gothic stone Yale university building silhouette at dusk with one glowing crimson-lit basement window standing out in the dark, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Gothic stone Yale building silhouette at dusk with one glowing crimson-lit basement window, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "Yale university stone hall dusk"
+                  "Yale hall dusk"
                 ],
                 "motion": "push_in",
                 "era_stamp": "NEW HAVEN, JULY 1961"
@@ -2379,11 +2379,33 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Close-up of a folded 1961 newspaper on a wooden breakfast table next to a coffee cup, one small rectangular classified ad boldly circled in bright crimson-red ink, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Folded 1961 newspaper on a wooden breakfast table beside a coffee cup, one small classified ad circled in bright crimson ink, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "vintage newspaper classified ad"
+                  "vintage newspaper ad"
                 ],
                 "motion": "reframe_tight"
+              },
+              {
+                "id": "s1_hook_bills",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of four crisp vintage dollar bills and two silver coins resting on a dark desk under a crimson spotlight, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "vintage dollar bills"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "s1_hook_door",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Heavy wooden university basement door slightly ajar spilling a sharp beam of warm light into a dark stone hallway, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "dark hallway door"
+                ],
+                "motion": "push_in"
               }
             ]
           },
@@ -2393,15 +2415,37 @@
             "narration": "Forty completely ordinary men answered that ad. Postal clerks, high school teachers, engineers, factory workers, and door-to-door salesmen. <breath> They walked in expecting an easy four-dollar check. None of them realized they had just stepped into the most unsettling psychology experiment of the twentieth century.",
             "shots": [
               {
+                "id": "s2_postman",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "1961 postal clerk in uniform cap and a schoolteacher in tweed jacket walking down a quiet brick street, crimson briefcase accent, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "1960s men street"
+                ],
+                "motion": "pan_right"
+              },
+              {
                 "id": "s2_corridor",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Line of ordinary 1961 men in suits, overalls, and postman caps walking single-file toward an open shadowy laboratory doorway glowing with crimson light inside, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Line of ordinary 1961 men in suits and overalls walking single-file toward an open laboratory doorway glowing crimson inside, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "men walking doorway vintage"
+                  "men walking doorway"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s2_clipboard",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of a metal clipboard with a neat checklist and a red pencil ticking off volunteer names on a dark table, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "vintage clipboard checklist"
+                ],
+                "motion": "reframe_tight"
               },
               {
                 "id": "s2_milgram",
@@ -2421,26 +2465,48 @@
             "narration": "Just three months earlier, Adolf Eichmann had stood trial in Jerusalem, insisting he was simply following orders. <short pause> Twenty-seven-year-old Yale psychologist Stanley Milgram wanted to test a chilling question. <breath> Was that blind obedience unique to one place, or would ordinary neighbors do the exact same thing?",
             "shots": [
               {
-                "id": "s3_desk_notes",
+                "id": "s3_courtroom",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Dark silhouette of a human head in profile filled with glowing crimson-red puppets strings and connected neural nodes floating in deep darkness, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Stark minimalist 1961 glass-booth courtroom silhouette under a cold overhead lamp, tense dark atmosphere with crimson rim light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "silhouette psychology mind dark"
+                  "vintage courtroom glass booth"
                 ],
                 "motion": "push_in"
               },
               {
-                "id": "s3_prediction",
+                "id": "s3_puppets",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Young 1961 university professor in glasses sketching a shock-machine blueprint at a wooden desk under a single warm lamp, crimson ink markings on the paper, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Dark silhouette of a human head in profile filled with glowing crimson puppet strings and connected nodes in deep darkness, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "professor drawing blueprint desk"
+                  "psychology mind silhouette"
+                ],
+                "motion": "pull_out"
+              },
+              {
+                "id": "s3_blueprint",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Young 1961 professor in glasses sketching a shock-machine blueprint at a wooden desk with crimson ink markings, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "professor drawing blueprint"
                 ],
                 "motion": "pan_right"
+              },
+              {
+                "id": "s3_question",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Row of identical calm suburban houses at dusk with one crimson window glowing ominously, visual metaphor of ordinary neighbors, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "1960s suburban houses dusk"
+                ],
+                "motion": "push_in"
               }
             ]
           }
@@ -2501,13 +2567,35 @@
               {
                 "id": "s4_hat_draw",
                 "kind": "broll_video",
-                "fraction": 0.9,
+                "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Stern man in a gray lab coat holding out a black hat while a nervous 1961 volunteer pulls a white slip of paper, a smiling older accountant standing beside him knowing the trick, crimson accent light on the paper slip, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Stern researcher in a gray lab coat holding out a black hat while a nervous 1961 volunteer pulls a white paper slip, crimson accent on the slip, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "drawing paper from hat vintage"
+                  "drawing paper from hat"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s4_two_slips",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Extreme close-up of two identical folded white paper slips lying side-by-side on dark wood, both stamped with a bold crimson mark, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "two folded paper slips"
+                ],
+                "motion": "reframe_tight"
+              },
+              {
+                "id": "s4_wallace_smile",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Friendly older 1961 accountant in a tweed vest adjusting his glasses with a calm knowing half-smile in a lab room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "older man tweed glasses"
+                ],
+                "motion": "pull_out"
               }
             ]
           },
@@ -2517,15 +2605,37 @@
             "narration": "Mr. Wallace was strapped into a heavy wooden chair in the next room, with copper electrodes taped to his wrist. <breath> The volunteer was seated before a menacing steel shock generator. Thirty metal toggle switches lined the front, climbing fifteen volts at a time all the way to four hundred and fifty volts, stamped simply: XXX.",
             "shots": [
               {
+                "id": "s5_straps",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Heavy wooden laboratory chair with thick leather wrist straps and a coiled copper wire resting under an overhead bulb, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "vintage wooden chair straps"
+                ],
+                "motion": "push_in"
+              },
+              {
                 "id": "s5_panel_wide",
                 "kind": "broll_video",
-                "fraction": 1.1,
+                "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Dramatic spotlight shining down in pitch darkness onto an ominous steel shock generator box with thirty metal switches and a glowing crimson-red warning dial, visual metaphor of dread, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Dramatic spotlight shining in pitch darkness onto an ominous steel shock generator box with thirty metal switches and a glowing crimson warning dial, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "vintage electrical switchboard panel"
+                  "vintage switchboard panel"
                 ],
                 "motion": "pan_right"
+              },
+              {
+                "id": "s5_switches_macro",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Extreme macro view along a row of brushed-steel toggle switches disappearing into dark shadow, the final switch glowing crimson-red, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "metal toggle switches row"
+                ],
+                "motion": "push_in"
               },
               {
                 "id": "s5_tape_machine",
@@ -2549,18 +2659,40 @@
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
                 "ai_image_prompt": "Architectural cutaway of two basement rooms split by a wall: left room shows a sweating man at a shock switchboard with a stern lab-coat researcher behind him; right room shows a relaxed actor sipping coffee beside a spinning crimson-accented tape recorder. Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black outlines, muted warm parchment and slate palette with crimson accent, no text, no watermarks",
                 "media_queries": [
-                  "cutaway room laboratory illustration"
+                  "cutaway room illustration"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s6_unplugged",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of a thick black electrical wire severed cleanly behind a metal console with zero spark, glowing crimson cut mark, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "disconnected wire close up"
+                ],
+                "motion": "reframe_tight"
+              },
+              {
+                "id": "s6_reels_spin",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
+                "ai_image_prompt": "Spinning magnetic reel-to-reel tape machine in a quiet back room with glowing crimson VU meter needle pulsing, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "reel to reel tape machine"
+                ],
+                "motion": "pan_left"
               },
               {
                 "id": "s6_intercom",
                 "kind": "broll_video",
                 "fraction": 0.9,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
-                "ai_image_prompt": "Close-up of a metal wall intercom speaker in deep shadow emitting sharp jagged crimson-red sound waves across a dark basement room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Metal wall intercom speaker in deep shadow emitting sharp jagged crimson-red sound waves across a dark basement room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "vintage wall intercom speaker"
+                  "wall intercom speaker"
                 ],
                 "motion": "pull_out"
               }
@@ -2584,20 +2716,42 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Close-up of a sweating trembling hand frozen inches above a glowing crimson-red toggle switch on a dark metal panel under a harsh spotlight, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Sweating trembling hand frozen inches above a glowing crimson-red toggle switch on a dark metal panel under a harsh spotlight, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "hand hovering over switch dark"
+                  "hand hovering switch"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s7_wall_pound",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Dramatic visual metaphor of a fist pounding against the far side of a dark concrete wall sending crimson shockwave ripples through the stone, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "fist pounding wall shadow"
+                ],
+                "motion": "pull_out"
+              },
+              {
+                "id": "s7_sweat_face",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Close-up of a stressed 1961 volunteer biting his lip with beads of sweat on his temple, glancing anxiously over his shoulder, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "anxious man looking back"
+                ],
+                "motion": "reframe_tight"
               },
               {
                 "id": "s7_experimenter",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
-                "ai_image_prompt": "Towering calm silhouette of a researcher in a gray lab coat holding a clipboard looming over a small hunched seated man in a dark room, subtle crimson rim light, visual metaphor of authority pressure, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Towering calm silhouette of a researcher in a gray lab coat holding a clipboard looming over a small hunched seated man in a dark room, crimson rim light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "scientist lab coat clipboard shadow"
+                  "lab coat silhouette"
                 ],
                 "motion": "pull_out"
               }
@@ -2630,15 +2784,37 @@
                 }
               },
               {
-                "id": "s8_silence",
+                "id": "s8_calm_clipboard",
                 "kind": "broll_video",
                 "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Seated man in a 1961 shirt with both hands pressed to his forehead in distress at a shock console while a calm hand in a gray sleeve points firmly at the switches, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of a calm researcher's hand holding a fountain pen steady over a printed protocol sheet with four crimson-underlined lines, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "man stressed sitting desk"
+                  "clipboard protocol lines"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "s8_silence",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Seated man in a 1961 shirt with both hands pressed to his forehead in distress while a calm gray-sleeved hand points firmly at the switches, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "man stressed desk"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s8_flip_click",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Macro close-up of a finger pressing a heavy metal toggle switch downward, casting a sharp crimson glow onto the steel panel, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "finger flipping metal switch"
+                ],
+                "motion": "reframe_tight"
               }
             ]
           },
@@ -2652,22 +2828,44 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Extreme close-up of a stark black-and-white analog voltage gauge needle slammed all the way into the glowing crimson-red danger zone in a pitch-black room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Extreme close-up of a stark black-and-white analog voltage gauge needle slammed into the glowing crimson-red danger zone in pitch darkness, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "analog voltage meter dial close up"
+                  "analog voltage meter red"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s9_flatline",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Minimalist dark void with a single crimson soundwave suddenly collapsing into a dead flat horizontal line, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "soundwave flatline dark"
+                ],
+                "motion": "pan_right"
               },
               {
                 "id": "s9_empty_chair",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
-                "ai_image_prompt": "Stark spotlight shining on an empty wooden chair with coiled dark wires in a silent concrete room, flat crimson waveform line floating in the dark air above it, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Stark spotlight shining on an empty wooden chair with coiled dark wires in a silent concrete room, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "empty wooden chair spotlight dark"
+                  "empty wooden chair spotlight"
                 ],
                 "motion": "pull_out"
+              },
+              {
+                "id": "s9_glass_stare",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Back view of a hunched volunteer staring silently at a blank frosted laboratory partition wall in dim light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "man staring blank wall"
+                ],
+                "motion": "push_in"
               }
             ]
           }
@@ -2716,6 +2914,28 @@
                     }
                   ]
                 }
+              },
+              {
+                "id": "s10_experts",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Group of 1961 psychiatrists in suits shaking their heads confidently around a small chalkboard showing a tiny crimson sliver, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "professors chalkboard"
+                ],
+                "motion": "pan_left"
+              },
+              {
+                "id": "s10_crowd_red",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Overhead minimalist crowd of forty stylized human silhouettes in neat rows, twenty-six of them illuminated in bold crimson-red, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "crowd silhouettes metaphor"
+                ],
+                "motion": "pull_out"
               },
               {
                 "id": "s10_milgram_study",
@@ -2776,15 +2996,37 @@
                 }
               },
               {
-                "id": "s11_rebels",
+                "id": "s11_bridgeport",
                 "kind": "broll_video",
                 "fraction": 0.9,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Two ordinary 1961 men standing up firmly from a laboratory table and walking out together toward an open sunlit doorway while a third man turns to follow them, bold crimson accent banner of defiance, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Rundown 1961 brick commercial office with peeling plaster and rain streaking down a bare window, muted slate and crimson accent, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "people walking out doorway rebellion"
+                  "old rundown office rain"
                 ],
                 "motion": "pan_left"
+              },
+              {
+                "id": "s11_rebels",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Two ordinary 1961 men standing up firmly from a laboratory table and walking out together toward an open doorway while a third man turns to follow, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "men walking out doorway"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "s11_open_door",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Wide dramatic shot of a dark lab door flung wide open into warm daylight, crimson shadows receding behind it, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "open door daylight"
+                ],
+                "motion": "pull_out"
               }
             ]
           }
@@ -2802,26 +3044,48 @@
             "narration": "Milgram did not prove that ordinary people are secretly cruel. Almost every man who hit four hundred and fifty volts was visibly shaken, begging the researcher to check on the man next door. <breath> He proved something far quieter. When authority sounds calm and nobody else speaks up, decency hesitates. <short pause> And it only takes one person refusing to break the spell.",
             "shots": [
               {
+                "id": "s12_shaken",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Exhausted 1961 volunteer wiping sweat from his forehead with shaking hands in a quiet room, compassionate warm lighting, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "man wiping forehead tired"
+                ],
+                "motion": "push_in"
+              },
+              {
                 "id": "s12_chain_break",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Visual metaphor of a long row of identical gray dominoes falling in the dark, stopped dead by one glowing crimson-red figure standing upright holding the line, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Visual metaphor of a long row of identical gray dominoes falling in the dark, stopped dead by one glowing crimson-red figure standing upright, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
                   "dominoes stopped by one figure"
                 ],
                 "motion": "pull_out"
               },
               {
-                "id": "s12_archive_box",
+                "id": "s12_voice_up",
                 "kind": "broll_video",
-                "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
-                "ai_image_prompt": "Quiet 1961 archive shelf holding neatly stacked magnetic tape reels and a locked wooden box with a crimson museum archive tag under soft warm morning light, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Single stylized person stepping out of a silent gray crowd raising one hand firmly, subtle crimson aura of courage, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "archival library shelves boxes"
+                  "one person standing out crowd"
                 ],
                 "motion": "push_in"
+              },
+              {
+                "id": "s12_archive_box",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
+                "ai_image_prompt": "Quiet 1961 archive shelf holding neatly stacked magnetic tape reels and a locked wooden box with a crimson museum tag, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "archival library shelves"
+                ],
+                "motion": "pan_right"
               }
             ]
           },
@@ -2832,13 +3096,24 @@
             "pause_after_s": 0.4,
             "shots": [
               {
+                "id": "s13_museum_case",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Vintage steel shock switchboard resting silently behind glass inside a dimly lit museum display case, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "museum glass display case"
+                ],
+                "motion": "pull_out"
+              },
+              {
                 "id": "s13_outro_campus",
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Wide quiet twilight illustration of a 1961 university courtyard with warm glowing windows and a lone person walking peacefully home under a starry deep-slate sky, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Wide quiet twilight illustration of a 1961 university courtyard with warm glowing windows and a lone person walking peacefully home, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
-                  "university courtyard dusk glowing windows"
+                  "university courtyard dusk"
                 ],
                 "motion": "pull_out"
               },
@@ -2847,11 +3122,22 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
-                "ai_image_prompt": "Minimalist bold-ink close-up of a single warm desk lamp beside a closed leather notebook with a crimson bookmark ribbon in a quiet dark study, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent highlights, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "Minimalist bold-ink close-up of a single warm desk lamp beside a closed leather notebook with a crimson bookmark ribbon, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
                   "warm desk lamp dark study"
                 ],
                 "motion": "static"
+              },
+              {
+                "id": "s13_outro_fade",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Quiet dark study window looking out over starry New England rooftops as a warm lamp glows softly on the sill, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "media_queries": [
+                  "quiet night window stars"
+                ],
+                "motion": "pull_out"
               }
             ]
           }
