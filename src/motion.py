@@ -436,24 +436,26 @@ def _render_pillow_fallback(spec: MotionGraphicSpec, duration: float, out_mp4: P
 
 def render_motion_graphic_mp4(
     spec: MotionGraphicSpec,
-    duration: float,
     out_mp4: Path,
+    duration: float,
     work_dir: Path | None = None,
-) -> Path:
+    tag: str = "mg",
+) -> tuple[Path, bool]:
     """Render a 1080p V10 hux-grade HTML5/SVG motion graphic via Playwright + FFmpeg rawvideo pipe."""
     dur = max(0.8, float(duration))
+    is_light = True
     cache_dir = (work_dir or out_mp4.parent) / "mg_cache"
     html_doc = build_motion_html(spec, image_cache_dir=cache_dir)
     if not html_doc:
-        return _render_pillow_fallback(spec, dur, out_mp4)
+        return _render_pillow_fallback(spec, dur, out_mp4), is_light
     try:
         from playwright.sync_api import sync_playwright
     except Exception:
-        return _render_pillow_fallback(spec, dur, out_mp4)
+        return _render_pillow_fallback(spec, dur, out_mp4), is_light
     fps = int(spec.fps or OUT_FPS)
     total_frames = max(2, int(round(dur * fps)))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    tmp_html = out_mp4.with_suffix(".html")
+    tmp_html = (work_dir or out_mp4.parent) / f"{tag}_mg.html"
     tmp_html.write_text(html_doc, encoding="utf-8")
     ff_cmd = [
         "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "png", "-framerate", str(fps),
@@ -476,8 +478,8 @@ def render_motion_graphic_mp4(
         ret = proc.wait(timeout=120)
         tmp_html.unlink(missing_ok=True)
         if ret == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10_000:
-            return out_mp4
+            return out_mp4, is_light
     except Exception as exc:
         print(f"[motion] Playwright render fallback ({exc})", flush=True)
     tmp_html.unlink(missing_ok=True)
-    return _render_pillow_fallback(spec, dur, out_mp4)
+    return _render_pillow_fallback(spec, dur, out_mp4), is_light
