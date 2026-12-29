@@ -162,11 +162,13 @@ def generate_cloudflare_flux_image(
     prompt: str,
     out_path: Path,
     steps: int = 6,
-    width: int = 1344,
-    height: int = 768,
     timeout: int = 45,
 ) -> bool:
-    """Generate a 100% watermark-free 16:9 image via Cloudflare Workers AI FLUX-1-schnell."""
+    """Generate a watermark-free 1024x1024 image via Cloudflare Workers AI FLUX-1-schnell.
+
+    Note: flux-1-schnell strictly accepts only {prompt, steps} (passing width/height returns HTTP 400);
+    prepare_photo_canvas() center-crops the 1:1 square cleanly to 16:9 full-bleed.
+    """
     account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     api_token = os.environ.get("CF_API_TOKEN", "").strip()
     if not account_id or not api_token or not prompt.strip():
@@ -184,8 +186,6 @@ def generate_cloudflare_flux_image(
     payload = {
         "prompt": prompt.strip(),
         "steps": max(4, min(8, int(steps))),
-        "width": int(width),
-        "height": int(height),
     }
 
     for attempt in range(2):
