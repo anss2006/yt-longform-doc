@@ -79,6 +79,14 @@ jobs:
             ~/.cache/ms-playwright
           key: tts-and-motion-v2-kokoro-whisper-chromium
 
+      - name: Cache Cloudflare FLUX generated frames by prompt hash
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/coreplane-flux
+          key: coreplane-flux-${{ github.run_id }}
+          restore-keys: |
+            coreplane-flux-
+
       - name: Ensure Playwright Chromium for HTML motion graphics
         run: playwright install chromium
 
@@ -93,6 +101,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_FLUX_STEPS: ${{ vars.CF_FLUX_STEPS || '4' }}
           PRIVACY_STATUS: ${{ inputs.privacy_status || vars.PRIVACY_STATUS || 'private' }}
           TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'auto' }}
           TTS_VOICE: ${{ vars.TTS_VOICE || '' }}

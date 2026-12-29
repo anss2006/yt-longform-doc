@@ -239,6 +239,10 @@ def test_cloudflare_flux_payload_omits_width_height(tmp_path: Path, monkeypatch)
 
     from src import media
 
+    media.reset_cf_quota_breaker()
+    monkeypatch.setenv("CF_FLUX_CACHE_DIR", str(tmp_path / "cf_cache"))
+    monkeypatch.delenv("CF_FLUX_STEPS", raising=False)
+
     big_buf = BytesIO()
     Image.effect_noise((256, 256), 60).convert("RGB").save(big_buf, format="JPEG", quality=95)
     b64_img = base64.b64encode(big_buf.getvalue()).decode("ascii")
@@ -264,6 +268,65 @@ def test_cloudflare_flux_payload_omits_width_height(tmp_path: Path, monkeypatch)
     assert media.generate_cloudflare_flux_image("dimly lit 1961 Yale laboratory", out_jpg)
     assert out_jpg.exists()
     assert set(captured["json"].keys()) == {"prompt", "steps"}
+    assert captured["json"]["steps"] == 4
     assert "width" not in captured["json"]
     assert "height" not in captured["json"]
+
+
+def test_cloudflare_flux_cache_and_quota_breaker(tmp_path: Path, monkeypatch) -> None:
+    import base64
+    from io import BytesIO
+    from types import SimpleNamespace
+
+    from PIL import Image
+
+    from src import media
+
+    media.reset_cf_quota_breaker()
+    monkeypatch.setenv("CF_FLUX_CACHE_DIR", str(tmp_path / "cf_cache"))
+    monkeypatch.setenv("CF_ACCOUNT_ID", "acct-test")
+    monkeypatch.setenv("CF_API_TOKEN", "tok-test")
+    monkeypatch.delenv("CF_FLUX_STEPS", raising=False)
+
+    big_buf = BytesIO()
+    Image.effect_noise((256, 256), 60).convert("RGB").save(big_buf, format="JPEG", quality=95)
+    b64_img = base64.b64encode(big_buf.getvalue()).decode("ascii")
+    calls = {"n": 0}
+
+    def fake_post(url: str, headers: dict, json: dict, timeout: int):
+        calls["n"] += 1
+        if json["prompt"] == "trigger-quota":
+            return SimpleNamespace(
+                status_code=429,
+                headers={"content-type": "application/json"},
+                json=lambda: {},
+                content=b"",
+                text='{"errors":[{"message":"you have used up your daily free allocation of 10,000 neurons"}]}',
+            )
+        return SimpleNamespace(
+            status_code=200,
+            headers={"content-type": "application/json"},
+            json=lambda: {"result": {"image": b64_img}},
+            content=b"",
+            text="",
+        )
+
+    monkeypatch.setattr(media.requests, "post", fake_post)
+
+    # First call populates cache; second call hits cache with 0 extra HTTP requests.
+    assert media.generate_cloudflare_flux_image("cached-prompt", tmp_path / "a.jpg")
+    assert media.generate_cloudflare_flux_image("cached-prompt", tmp_path / "b.jpg")
+    assert calls["n"] == 1
+    assert (tmp_path / "b.jpg").exists()
+
+    # Daily-quota 429 trips breaker immediately (no retry, no call on subsequent uncached prompt).
+    assert not media.generate_cloudflare_flux_image("trigger-quota", tmp_path / "c.jpg")
+    assert not media.generate_cloudflare_flux_image("after-quota", tmp_path / "d.jpg")
+    assert calls["n"] == 2
+
+    # Cached prompt STILL succeeds even after the quota breaker has tripped!
+    assert media.generate_cloudflare_flux_image("cached-prompt", tmp_path / "e.jpg")
+    assert calls["n"] == 2
+    media.reset_cf_quota_breaker()
+
 

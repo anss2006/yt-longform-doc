@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -158,20 +159,75 @@ def _has_audio_stream(video_path: Path) -> bool:
         return False
 
 
+_CF_QUOTA_EXHAUSTED = False
+
+
+def reset_cf_quota_breaker() -> None:
+    """Reset the per-process Cloudflare Workers AI daily-quota circuit breaker."""
+    global _CF_QUOTA_EXHAUSTED
+    _CF_QUOTA_EXHAUSTED = False
+
+
+def _cf_flux_cache_dir() -> Path:
+    custom = os.environ.get("CF_FLUX_CACHE_DIR", "").strip()
+    if custom:
+        return Path(custom)
+    return Path.home() / ".cache" / "coreplane-flux"
+
+
+def _resolve_cf_flux_steps(steps: int | None) -> int:
+    if steps is not None:
+        return max(1, min(8, int(steps)))
+    raw = os.environ.get("CF_FLUX_STEPS", "4").strip()
+    try:
+        return max(1, min(8, int(raw)))
+    except ValueError:
+        return 4
+
+
+def _is_cf_daily_quota_error(status_code: int, body: str) -> bool:
+    if status_code != 429:
+        return False
+    low = (body or "").lower()
+    return (
+        "daily free allocation" in low
+        or "10,000 neurons" in low
+        or ("neurons" in low and ("upgrade" in low or "used up" in low or "quota" in low))
+    )
+
+
 def generate_cloudflare_flux_image(
     prompt: str,
     out_path: Path,
-    steps: int = 6,
+    steps: int | None = None,
     timeout: int = 45,
 ) -> bool:
     """Generate a watermark-free 1024x1024 image via Cloudflare Workers AI FLUX-1-schnell.
 
-    Note: flux-1-schnell strictly accepts only {prompt, steps} (passing width/height returns HTTP 400);
-    prepare_photo_canvas() center-crops the 1:1 square cleanly to 16:9 full-bleed.
+    Uses a persistent prompt-hash disk cache (~/.cache/coreplane-flux or CF_FLUX_CACHE_DIR),
+    defaults to 4 steps (CF_FLUX_STEPS override), and trips a circuit breaker on daily-quota
+    HTTP 429 responses so reruns never hammer exhausted free-tier quota.
     """
+    global _CF_QUOTA_EXHAUSTED
+    clean_prompt = prompt.strip()
+    if not clean_prompt:
+        return False
+
+    eff_steps = _resolve_cf_flux_steps(steps)
+    cache_key = hashlib.sha256(f"{eff_steps}:{clean_prompt}".encode()).hexdigest()[:24]
+    cache_file = _cf_flux_cache_dir() / f"{cache_key}.jpg"
+    if cache_file.exists() and cache_file.stat().st_size > 10_000:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(cache_file, out_path)
+        print(f"[media] Cloudflare FLUX cache hit {out_path.name} ({cache_key[:8]})", flush=True)
+        return True
+
+    if _CF_QUOTA_EXHAUSTED:
+        return False
+
     account_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     api_token = os.environ.get("CF_API_TOKEN", "").strip()
-    if not account_id or not api_token or not prompt.strip():
+    if not account_id or not api_token:
         return False
 
     url = (
@@ -184,13 +240,21 @@ def generate_cloudflare_flux_image(
         "User-Agent": USER_AGENT,
     }
     payload = {
-        "prompt": prompt.strip(),
-        "steps": max(4, min(8, int(steps))),
+        "prompt": clean_prompt,
+        "steps": eff_steps,
     }
 
     for attempt in range(2):
         try:
             resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            if _is_cf_daily_quota_error(resp.status_code, resp.text):
+                _CF_QUOTA_EXHAUSTED = True
+                print(
+                    "[media] Cloudflare Workers AI daily quota exhausted — "
+                    "skipping remaining FLUX calls for this run.",
+                    flush=True,
+                )
+                return False
             if resp.status_code in {429, 502, 503, 504} and attempt == 0:
                 time.sleep(2.0)
                 continue
@@ -219,7 +283,18 @@ def generate_cloudflare_flux_image(
             rgb = im.convert("RGB")
             out_path.parent.mkdir(parents=True, exist_ok=True)
             rgb.save(out_path, format="JPEG", quality=93)
-            print(f"[media] Cloudflare FLUX generated {out_path.name} ({rgb.size[0]}x{rgb.size[1]})", flush=True)
+            try:
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                tmp_cache = cache_file.with_suffix(".tmp")
+                shutil.copy2(out_path, tmp_cache)
+                tmp_cache.replace(cache_file)
+            except Exception:
+                pass
+            print(
+                f"[media] Cloudflare FLUX generated {out_path.name} "
+                f"({rgb.size[0]}x{rgb.size[1]}, steps={eff_steps})",
+                flush=True,
+            )
             return True
         except Exception as exc:
             if attempt == 0:
