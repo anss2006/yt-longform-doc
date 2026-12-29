@@ -149,3 +149,9 @@ Human- and AI-readable log of architectural choices, design constraints, and not
 - **`src/audio_mix.py` & `src/renderer.py`:** Raised real-music bed peak from `0.068` to `0.165` (`-15.6 dBFS` in pauses, 52% smooth ducking under speech), disabled the raw 55Hz sine drone when real stems are present, and added studio-crafted layered SFX (`whoosh`, `sub_boom`, `pen_circle`, `stamp_hit`, `shutter`) auto-triggered by camera moves, highlights, stamps, and silence reveals.
 - **`episodes/library.json`:** Rebuilt `ariane-5-flight-501` in V6 Hybrid Cinematic style with 6 continuous-camera/document/cascade sequences and punchy pause-paced narration.
 - **`AGENTS.md`:** Replaced with a full V1→V6 AI handoff & DO/DO NOT playbook.
+
+## V9 — Cloudflare FLUX + Restored Sleek 2.5D Card-to-Card Glide + Episode 5 (2026-12-28)
+- Added `generate_cloudflare_flux_image` (`@cf/black-forest-labs/flux-1-schnell`) at Priority 0 in `src/media.py` and `ai_image_prompt` to `Shot` and `ThumbnailSpec` in `src/schema.py` for 100% watermark-free, theme-locked scenes.
+- Restored sleek matte-obsidian 2.5D card-to-card camera glide in `src/motion.py` (amber `#F5B841` threads, kinetic 3D perspective spring-drop, zero vignette, zero red bottom bar).
+- Upgraded `src/thumbnail.py` to glowing amber-on-obsidian 2-element Playwright/Pillow renderer backed by FLUX.
+- Added Episode 5 (`milgram-obedience-1961`): *The Silent Experiment That Broke Human Obedience (Yale, 1961)*.

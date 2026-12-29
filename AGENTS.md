@@ -57,3 +57,9 @@ Every episode MUST match the **Hybrid Cinematic Standard** derived from our two 
 4. **Zero audio splice glitches (`src/tts.py`, `src/renderer.py`)**: Upgraded `_slice_wav` to an 18ms raised-cosine (Hann) fade and removed harsh synthetic `shutter` and `stamp_hit` white-noise SFX bursts.
 5. **1-Second / 2-Element Viral Thumbnails (`src/thumbnail.py`)**: Full-bleed dramatic hero subject + 1–2 massive curiosity-gap words (`146px`), zero subline or accent-bar clutter.
 6. **Single-Story High-CTR Topics (`episodes/library.json`)**: No generic multi-person motivational listicles. Focus on one gripping, high-stakes true story (e.g., Episode 4 `agent-garbo-dday-deception`).
+
+
+## V9 Cloudflare FLUX + Sleek 2.5D Card-to-Card Glide (Dec 2026)
+- **Zero-Watermark Cloudflare FLUX (`src/media.py`)**: `Shot.ai_image_prompt` and `ThumbnailSpec.ai_image_prompt` call Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell` (`1344x768`, 6 steps) via `CF_ACCOUNT_ID` and `CF_API_TOKEN` at Priority 0, ensuring 100% theme-matched, watermark-free 16:9 visuals.
+- **Restored Sleek 2.5D Card-to-Card Glide (`src/motion.py`)**: `intel_desk` uses matte-obsidian editorial cards (`#11161f`) with amber `#F5B841` threads/pins, kinetic 3D spring-drop settle, zero vignette, and zero bottom red bar.
+- **Glowing 2-Element Thumbnail (`src/thumbnail.py`)**: Playwright-first glowing amber-on-obsidian split-screen thumbnail backed by Cloudflare FLUX hero imagery with identical Pillow GaussianBlur fallback.
