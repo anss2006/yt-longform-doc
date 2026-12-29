@@ -195,3 +195,91 @@ def test_v11_hyperframes_motion_and_annotated_scene(tmp_path: Path) -> None:
     render_annotated_scene_mp4(img, out_mp4, duration=1.0, work_dir=tmp_path, tag="t_ann", label="JULY 1961")
     assert out_mp4.exists() and out_mp4.stat().st_size > 2_000
 
+
+def test_v12_six_hux_templates_and_hyperframes_cli_contract(tmp_path: Path) -> None:
+    import re
+    import shutil
+    import subprocess
+
+    from PIL import Image
+
+    from src.hyperframes_motion import build_annotated_scene_html
+    from src.motion import build_motion_html
+    from src.schema import MotionGraphicItem, MotionGraphicSpec
+
+    cases = [
+        ("lab_schematic", "Two Rooms", "YALE FLOORPLAN", [MotionGraphicItem(label="A", value="Teacher")]),
+        (
+            "lab_schematic",
+            "Zero Electricity",
+            "CUTAWAY UNPLUGGED",
+            [MotionGraphicItem(label="CABLE", value="Off", stamp_text="UNPLUGGED")],
+        ),
+        ("rigged_slips", "Hat Draw", "RIGGED", [MotionGraphicItem(label="SLIP 1", value="TEACHER")]),
+        ("shock_switchboard", "Panel", "15V TO 450V", [MotionGraphicItem(label="V", value="450V")]),
+        ("shock_switchboard", "Danger Surge", "330V SURGE", [MotionGraphicItem(label="V", value="450V XXX")]),
+        ("tape_waveform", "Hidden Tape", "ROOM B", [MotionGraphicItem(label="AUDIO", value="Tape")]),
+        ("tape_waveform", "Then Silence", "330V FLATLINE", [MotionGraphicItem(label="330V", value="NO RESPONSE")]),
+        ("newspaper_clip", "Public Ad", "JULY 1961", [MotionGraphicItem(label="AD", value="$4.00")]),
+        (
+            "newspaper_clip",
+            "Who Came",
+            "CLIPBOARD CHECKLIST",
+            [
+                MotionGraphicItem(label="Clerks", value="IN"),
+                MotionGraphicItem(label="Teachers", value="IN"),
+                MotionGraphicItem(label="Engineers", value="IN"),
+            ],
+        ),
+        ("obedience_grid", "Experts", "40 PSYCHIATRISTS <1%", [MotionGraphicItem(label="P", value="<1%")]),
+        ("obedience_grid", "Actual", "26 OF 40 MEN 65%", [MotionGraphicItem(label="A", value="65%")]),
+        (
+            "obedience_grid",
+            "Collapse",
+            "BRIDGEPORT VARIATION DROP",
+            [
+                MotionGraphicItem(label="Yale", value="65%", numeric_value=65.0),
+                MotionGraphicItem(label="Bridgeport", value="47.5%", numeric_value=47.5),
+            ],
+        ),
+    ]
+    node = shutil.which("node")
+    for idx, (tpl, title, sub, items) in enumerate(cases):
+        spec = MotionGraphicSpec(template=tpl, title=title, subtitle=sub, items=items)
+        doc = build_motion_html(spec)
+        assert "window.__timelines" in doc, f"{tpl}/{sub} missing __timelines"
+        assert "window.__setFrame" in doc, f"{tpl}/{sub} missing __setFrame"
+        assert "backOut" in doc, f"{tpl}/{sub} missing backOut"
+        assert "Math.sin(f * Math.PI)" not in doc, f"{tpl}/{sub} has idle wobble"
+        assert "timeline-bar" not in doc
+        assert 'id="vignette"' not in doc
+        assert "https://" not in doc and "http://" not in doc
+        m = re.search(r"<script>(.*)</script>", doc, re.DOTALL)
+        assert m is not None
+        if node:
+            js_file = tmp_path / f"tpl_{idx}.js"
+            js_file.write_text(m.group(1), encoding="utf-8")
+            subprocess.run([node, "--check", str(js_file)], check=True)
+
+    img = tmp_path / "hero.jpg"
+    Image.new("RGB", (640, 360), (20, 22, 27)).save(img, format="JPEG")
+    cli_html = build_annotated_scene_html(
+        img,
+        label="150 VOLTS",
+        sublabel="VOLTAGE ESCALATION",
+        image_src="assets/hero.jpg",
+        wipe_entry=True,
+    )
+    assert 'src="assets/hero.jpg"' in cli_html
+    assert 'data-fps="30"' in cli_html
+    assert 'data-width="1920"' in cli_html
+    assert "wipe-curtain" in cli_html
+    assert "clip-path" in cli_html
+    if node:
+        m = re.search(r"<script>(.*)</script>", cli_html, re.DOTALL)
+        assert m is not None
+        js_file = tmp_path / "ann_cli.js"
+        js_file.write_text(m.group(1), encoding="utf-8")
+        subprocess.run([node, "--check", str(js_file)], check=True)
+
+

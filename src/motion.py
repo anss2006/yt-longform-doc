@@ -11,6 +11,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from src.hyperframes_motion import build_annotated_scene_html
+from src.motion_hux import (
+    build_lab_schematic_html,
+    build_newspaper_clip_html,
+    build_obedience_grid_html,
+    build_rigged_slips_html,
+    build_shock_switchboard_html,
+    build_tape_waveform_html,
+)
 from src.schema import MotionGraphicSpec
 
 W, H = 1920, 1080
@@ -623,6 +631,18 @@ def build_motion_html(spec: MotionGraphicSpec, image_cache_dir: Path | None = No
         return _build_hux_quote_html(spec)
     if spec.template in {"data_cascade", "chart_bar"}:
         return _build_hux_dial_html(spec)
+    if spec.template == "lab_schematic":
+        return build_lab_schematic_html(spec)
+    if spec.template == "rigged_slips":
+        return build_rigged_slips_html(spec)
+    if spec.template == "shock_switchboard":
+        return build_shock_switchboard_html(spec)
+    if spec.template == "tape_waveform":
+        return build_tape_waveform_html(spec)
+    if spec.template == "newspaper_clip":
+        return build_newspaper_clip_html(spec)
+    if spec.template == "obedience_grid":
+        return build_obedience_grid_html(spec)
     image_map: dict[int, str] = {}
     for idx, it in enumerate(spec.items[:5]):
         if it.image_url:

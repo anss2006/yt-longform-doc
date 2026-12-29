@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import base64
 import html
+import json
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -10,6 +13,18 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1920, 1080
 OUT_FPS = 30
 CRIMSON = "#C91D2B"
+
+_HF_STATS = {"cli_ok": 0, "playwright_fb": 0, "pillow_fb": 0}
+
+
+def reset_hyperframes_stats() -> None:
+    _HF_STATS["cli_ok"] = 0
+    _HF_STATS["playwright_fb"] = 0
+    _HF_STATS["pillow_fb"] = 0
+
+
+def get_hyperframes_stats() -> dict[str, int]:
+    return dict(_HF_STATS)
 
 
 def _esc(text: str) -> str:
@@ -31,7 +46,6 @@ def _image_to_data_uri(image_path: Path) -> str:
 def _callout_svg_markup(variant: str) -> str:
     """Return subtle crimson SVG annotation markup matching Kind of Burgundy + hux style."""
     if variant == "ink_ring":
-        # Hand-inked-feel offset crimson ellipse + short leader tick (never blocks center face).
         return (
             '<svg id="callout-svg" viewBox="0 0 1920 1080" aria-hidden="true">'
             '<path id="ring-main" class="draw-stroke" '
@@ -66,7 +80,6 @@ def _callout_svg_markup(variant: str) -> str:
             f'<circle id="rule-pip" cx="390" cy="94" r="5" fill="{CRIMSON}" />'
             "</svg>"
         )
-    # Default: clean architectural corner registration brackets (subtle hux precision).
     return (
         '<svg id="callout-svg" viewBox="0 0 1920 1080" aria-hidden="true">'
         '<path id="brk-tl" class="draw-stroke" d="M 64 134 L 64 64 L 134 64" '
@@ -88,16 +101,21 @@ def build_annotated_scene_html(
     variant: str = "corner_brackets",
     motion: str = "push_in",
     duration_s: float = 5.2,
+    image_src: str | None = None,
+    wipe_entry: bool = False,
 ) -> str:
     """Build a deterministic 1080p HyperFrames living scene over a FLUX/archival illustration.
 
-    Uses zero network fetches, zero dark vignette, zero bottom red bar, and zero idle wobble:
+    Zero network fetches, zero dark vignette, zero bottom red bar, zero idle wobble:
     camera moves with intent (expoOut / power3InOut), crimson SVG ink lines draw in via
-    stroke-dashoffset, and optional kinetic corner labels enter with a clipped Y waterfall.
-    Exposes both window.__setFrame(p) and window.__timelines['main'].
+    stroke-dashoffset, and optional kinetic corner labels enter via mask-wipe reveal.
+    Exposes both window.__setFrame(p) and a full GSAP-compatible window.__timelines['main'].
     """
-    data_uri = _image_to_data_uri(image_path) if image_path.exists() else ""
-    img_html = f'<img id="hero-img" src="{data_uri}" alt="" />' if data_uri else ""
+    if image_src is not None:
+        src = image_src
+    else:
+        src = _image_to_data_uri(image_path) if image_path.exists() else ""
+    img_html = f'<img id="hero-img" src="{_esc(src)}" alt="" />' if src else ""
     svg_html = _callout_svg_markup(variant)
 
     clean_label = label.strip()
@@ -116,6 +134,7 @@ def build_annotated_scene_html(
             "</div></div>"
         )
 
+    wipe_html = '<div id="wipe-curtain"></div>' if wipe_entry else ""
     motion_name = motion if motion in {"push_in", "pull_out", "pan_right", "pan_left", "reframe_tight"} else "push_in"
     dur = max(0.8, float(duration_s))
 
@@ -136,7 +155,7 @@ def build_annotated_scene_html(
     background: #14161B;
   }}
   #cam-plane {{
-    position: absolute; inset: -48px;
+    position: absolute; inset: -56px;
     transform-origin: 50% 44%;
     will-change: transform;
   }}
@@ -150,46 +169,54 @@ def build_annotated_scene_html(
     pointer-events: none; z-index: 6; overflow: visible;
     will-change: transform, opacity;
   }}
+  #wipe-curtain {{
+    position: absolute; top: 0; bottom: 0; left: 0; width: 10px;
+    background: {CRIMSON}; z-index: 10; transform-origin: left center;
+    opacity: 0;
+  }}
   .corner-scrim {{
-    position: absolute; left: 0; top: 0; width: 760px; height: 220px;
-    background: radial-gradient(ellipse at 0% 0%, rgba(12, 14, 18, 0.56) 0%, rgba(12, 14, 18, 0.0) 72%);
+    position: absolute; left: 0; top: 0; width: 820px; height: 240px;
+    background: radial-gradient(ellipse at 0% 0%, rgba(12, 14, 18, 0.62) 0%, rgba(12, 14, 18, 0.0) 72%);
     pointer-events: none; z-index: 7; opacity: 0;
   }}
   .corner-tag {{
-    position: absolute; left: 94px; top: 108px; z-index: 8;
+    position: absolute; left: 94px; top: 104px; z-index: 8;
     display: flex; align-items: stretch; gap: 16px;
   }}
   .tag-pip {{
-    width: 4px; background: {CRIMSON}; transform-origin: top center;
+    width: 5px; background: {CRIMSON}; transform-origin: top center;
     transform: scaleY(0);
   }}
   .tag-clip {{
     overflow: hidden; display: flex; flex-direction: column; gap: 4px;
-    padding: 2px 0;
+    padding: 2px 6px 2px 0;
   }}
   .tag-sub {{
     font-size: 14px; font-weight: 800; letter-spacing: 0.22em;
-    text-transform: uppercase; color: {CRIMSON};
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
-    transform: translateY(28px); opacity: 0;
+    text-transform: uppercase; color: #FF8F99;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.68);
+    clip-path: inset(0 100% 0 0); opacity: 0;
   }}
   .tag-main {{
     font-family: "EB Garamond", "Georgia", serif;
-    font-size: 38px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.04;
+    font-size: 40px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05;
     color: #F6F5F0;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.62);
-    transform: translateY(44px); opacity: 0;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+    clip-path: inset(0 100% 0 0); opacity: 0;
   }}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-duration="{dur:.3f}">
+<div id="root" data-composition-id="main" data-duration="{dur:.3f}"
+  data-fps="{OUT_FPS}" data-width="{W}" data-height="{H}">
   <div id="cam-plane">{img_html}</div>
   {svg_html}
   {tag_html}
+  {wipe_html}
 </div>
 <script>
 const MOTION = {motion_name!r};
+const DUR = {dur:.3f};
 const cam = document.getElementById("cam-plane");
 const svg = document.getElementById("callout-svg");
 const strokes = Array.from(document.querySelectorAll(".draw-stroke"));
@@ -198,6 +225,7 @@ const scrim = document.getElementById("corner-scrim");
 const pip = document.getElementById("tag-pip");
 const tagSub = document.getElementById("tag-sub");
 const tagMain = document.getElementById("tag-main");
+const wipe = document.getElementById("wipe-curtain");
 
 const strokeLengths = strokes.map((el) => {{
   const len = el.getTotalLength ? el.getTotalLength() : 400;
@@ -218,74 +246,83 @@ function backOut(x, s = 1.55) {{
   return 1 + c * c * ((s + 1) * c + s);
 }}
 
+let curTime = 0;
+
 function setFrame(p) {{
   const f = clamp(p, 0, 1);
+  curTime = f * DUR;
   const camEase = power3InOut(f);
   const entrySnap = expoOut(clamp(f / 0.22, 0, 1));
   let scale = 1.05, tx = 0, ty = 0;
 
   if (MOTION === "pull_out") {{
-    scale = 1.15 - 0.10 * camEase;
-    ty = -10 + 10 * camEase;
+    scale = 1.16 - 0.11 * camEase;
+    ty = -12 + 12 * camEase;
   }} else if (MOTION === "pan_right") {{
-    scale = 1.09 + 0.02 * entrySnap;
-    tx = -30 + 60 * camEase;
+    scale = 1.09 + 0.025 * entrySnap;
+    tx = -34 + 68 * camEase;
     ty = -4 + 8 * camEase;
   }} else if (MOTION === "pan_left") {{
-    scale = 1.09 + 0.02 * entrySnap;
-    tx = 30 - 60 * camEase;
+    scale = 1.09 + 0.025 * entrySnap;
+    tx = 34 - 68 * camEase;
     ty = 4 - 8 * camEase;
   }} else if (MOTION === "reframe_tight") {{
-    scale = 1.06 + 0.13 * expoOut(clamp(f / 0.85, 0, 1));
-    ty = -14 * camEase;
+    scale = 1.06 + 0.14 * expoOut(clamp(f / 0.85, 0, 1));
+    ty = -16 * camEase;
   }} else {{
-    scale = 1.03 + 0.095 * camEase;
-    ty = -8 * camEase;
+    scale = 1.03 + 0.105 * camEase;
+    ty = -10 * camEase;
   }}
-  // Subtle opening velocity settle (no idle wobble).
   cam.style.transform = `translate3d(${{tx.toFixed(1)}}px, ${{ty.toFixed(1)}}px, 0) scale(${{scale.toFixed(4)}})`;
 
-  // Slight counter-parallax on annotation SVG layer for genuine 2.5D depth.
-  const sx = tx * 0.22;
-  const sy = ty * 0.22;
+  const sx = tx * 0.24;
+  const sy = ty * 0.24;
   svg.style.transform = `translate3d(${{sx.toFixed(1)}}px, ${{sy.toFixed(1)}}px, 0)`;
 
-  // Staggered crimson SVG stroke draw-in (power4Out).
+  // Subtle chapter/beat directional crimson leading-edge wipe (exits quickly).
+  if (wipe) {{
+    if (f < 0.18) {{
+      const wp = expoOut(f / 0.18);
+      wipe.style.opacity = (1 - wp * 0.85).toFixed(3);
+      wipe.style.transform = `translateX(${{(wp * {W}).toFixed(1)}}px)`;
+    }} else {{
+      wipe.style.opacity = "0";
+    }}
+  }}
+
   strokes.forEach((el, idx) => {{
-    const start = 0.12 + idx * 0.09;
+    const start = 0.10 + idx * 0.085;
     const lp = power4Out(clamp((f - start) / 0.34, 0, 1));
     el.style.strokeDashoffset = (strokeLengths[idx] * (1 - lp)).toFixed(1);
     el.style.opacity = lp > 0.01 ? "1" : "0";
   }});
 
   dots.forEach((dot) => {{
-    const dp = backOut(clamp((f - 0.36) / 0.22, 0, 1), 1.6);
+    const dp = backOut(clamp((f - 0.34) / 0.22, 0, 1), 1.6);
     dot.style.transformBox = "fill-box";
     dot.style.transformOrigin = "center";
     dot.style.transform = `scale(${{Math.max(0, dp).toFixed(3)}})`;
-    dot.style.opacity = clamp((f - 0.36) / 0.10, 0, 1).toFixed(3);
+    dot.style.opacity = clamp((f - 0.34) / 0.10, 0, 1).toFixed(3);
   }});
 
-  // Kinetic corner stamp waterfall entry (clipped Y-slide, no box chrome).
   if (scrim) {{
     scrim.style.opacity = power4Out(clamp((f - 0.06) / 0.20, 0, 1)).toFixed(3);
   }}
   if (pip) {{
-    const pp = power4Out(clamp((f - 0.06) / 0.20, 0, 1));
+    const pp = power4Out(clamp((f - 0.06) / 0.18, 0, 1));
     pip.style.transform = `scaleY(${{pp.toFixed(4)}})`;
   }}
   if (tagSub) {{
-    const sp = power4Out(clamp((f - 0.11) / 0.20, 0, 1));
+    const sp = expoOut(clamp((f - 0.10) / 0.20, 0, 1));
     tagSub.style.opacity = sp > 0.02 ? "1" : "0";
-    tagSub.style.transform = `translateY(${{((1 - sp) * 26).toFixed(1)}}px)`;
+    tagSub.style.clipPath = `inset(0 ${{((1 - sp) * 100).toFixed(1)}}% 0 0)`;
   }}
   if (tagMain) {{
-    const mp = power4Out(clamp((f - 0.16) / 0.24, 0, 1));
+    const mp = expoOut(clamp((f - 0.15) / 0.24, 0, 1));
     tagMain.style.opacity = mp > 0.02 ? "1" : "0";
-    tagMain.style.transform = `translateY(${{((1 - mp) * 42).toFixed(1)}}px)`;
+    tagMain.style.clipPath = `inset(0 ${{((1 - mp) * 100).toFixed(1)}}% 0 0)`;
   }}
 
-  // Quiet fade-out of tag near very end of long shots so exit stays uncluttered.
   if (f > 0.88 && (pip || tagSub || tagMain)) {{
     const fo = 1 - power4Out((f - 0.88) / 0.12);
     if (scrim) scrim.style.opacity = fo.toFixed(3);
@@ -297,22 +334,113 @@ function setFrame(p) {{
   }}
 }}
 
-window.__setFrame = setFrame;
-window.__timelines = {{
-  main: {{
-    paused: true,
-    duration: () => {dur:.3f},
-    progress: (p) => {{ if (typeof p === "number") setFrame(p); }},
-  }},
+const tl = {{
+  _paused: true,
+  paused(v) {{ if (typeof v === "boolean") {{ this._paused = v; return this; }} return this._paused; }},
+  pause(t) {{ this._paused = true; if (typeof t === "number") this.time(t); return this; }},
+  play() {{ this._paused = false; return this; }},
+  duration() {{ return DUR; }},
+  totalDuration() {{ return DUR; }},
+  time(t) {{ if (typeof t === "number") {{ setFrame(t / DUR); return this; }} return curTime; }},
+  totalTime(t) {{ return this.time(t); }},
+  seek(t) {{ return this.time(t); }},
+  progress(p) {{ if (typeof p === "number") {{ setFrame(p); return this; }} return curTime / DUR; }},
+  totalProgress(p) {{ return this.progress(p); }},
+  timeScale() {{ return 1; }},
+  kill() {{}},
 }};
+
+window.__setFrame = setFrame;
+window.__timelines = {{ main: tl }};
 setFrame(0);
 </script>
 </body>
 </html>"""
 
 
+def _find_hyperframes_cmd() -> list[str] | None:
+    """Locate preinstalled HyperFrames CLI binary (zero telemetry, no unpinned downloads)."""
+    direct = shutil.which("hyperframes")
+    if direct:
+        return [direct]
+    npx = shutil.which("npx")
+    if npx and os.environ.get("HYPERFRAMES_USE_NPX") == "1":
+        return [npx, "--no-install", "hyperframes"]
+    return None
+
+
+def _render_via_hyperframes_cli(
+    image_path: Path,
+    out_mp4: Path,
+    duration: float,
+    work_dir: Path,
+    tag: str,
+    label: str,
+    sublabel: str,
+    variant: str,
+    motion: str,
+    wipe_entry: bool,
+) -> bool:
+    """Render a self-contained composition directory via real `hyperframes render` CLI."""
+    cmd_base = _find_hyperframes_cmd()
+    if not cmd_base:
+        return False
+    proj_dir = work_dir / f"{tag}_hf_proj"
+    assets_dir = proj_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    hero_jpg = assets_dir / "hero.jpg"
+    try:
+        with Image.open(image_path) as im:
+            im.convert("RGB").save(hero_jpg, format="JPEG", quality=92)
+        html_doc = build_annotated_scene_html(
+            image_path=image_path,
+            label=label,
+            sublabel=sublabel,
+            variant=variant,
+            motion=motion,
+            duration_s=duration,
+            image_src="assets/hero.jpg",
+            wipe_entry=wipe_entry,
+        )
+        (proj_dir / "index.html").write_text(html_doc, encoding="utf-8")
+        (proj_dir / "hyperframes.json").write_text(
+            json.dumps({"version": 1, "entry": "index.html"}), encoding="utf-8"
+        )
+        env = os.environ.copy()
+        env["HYPERFRAMES_NO_TELEMETRY"] = "1"
+        cmd = [
+            *cmd_base,
+            "render",
+            str(proj_dir),
+            "--output",
+            str(out_mp4),
+            "--fps",
+            str(OUT_FPS),
+            "--quality",
+            "draft",
+            "--crf",
+            "19",
+            "--no-browser-gpu",
+            "--workers",
+            "2",
+            "--quiet",
+        ]
+        res = subprocess.run(cmd, env=env, timeout=150, capture_output=True, text=True)
+        if res.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10_000:
+            _HF_STATS["cli_ok"] += 1
+            return True
+        err_snip = (res.stderr or res.stdout or "").strip().splitlines()
+        msg = err_snip[-1][:180] if err_snip else f"rc={res.returncode}"
+        print(f"[hyperframes] CLI render failed for {tag} ({msg}); falling back to Playwright", flush=True)
+    except Exception as exc:
+        print(f"[hyperframes] CLI error for {tag} ({exc}); falling back to Playwright", flush=True)
+    finally:
+        shutil.rmtree(proj_dir, ignore_errors=True)
+    return False
+
+
 def _render_annotated_fallback_mp4(image_path: Path, out_mp4: Path, duration: float, label: str) -> Path:
-    """Fast Pillow + FFmpeg fallback when Playwright is unavailable (e.g., unit test sandboxes)."""
+    """Fast Pillow + FFmpeg fallback when HyperFrames CLI and Playwright are unavailable."""
     with Image.open(image_path) as im:
         rgb = im.convert("RGB")
         scale = max(W / rgb.width, H / rgb.height)
@@ -340,6 +468,7 @@ def _render_annotated_fallback_mp4(image_path: Path, out_mp4: Path, duration: fl
     ]
     subprocess.run(cmd, check=True)
     png_path.unlink(missing_ok=True)
+    _HF_STATS["pillow_fb"] += 1
     return out_mp4
 
 
@@ -353,12 +482,29 @@ def render_annotated_scene_mp4(
     sublabel: str = "",
     variant: str = "corner_brackets",
     motion: str = "push_in",
+    wipe_entry: bool = False,
 ) -> Path:
-    """Render a living HyperFrames 2.5D parallax + crimson SVG annotation MP4 via fast JPEG-pipe Chromium."""
+    """Render a living HyperFrames 2.5D scene via real `hyperframes render` CLI, falling back to Playwright."""
     dur = max(0.8, float(duration))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     if not image_path.exists():
         raise FileNotFoundError(f"Missing image for annotated scene: {image_path}")
+
+    base_dir = work_dir or out_mp4.parent
+    if _render_via_hyperframes_cli(
+        image_path=image_path,
+        out_mp4=out_mp4,
+        duration=dur,
+        work_dir=base_dir,
+        tag=tag,
+        label=label,
+        sublabel=sublabel,
+        variant=variant,
+        motion=motion,
+        wipe_entry=wipe_entry,
+    ):
+        return out_mp4
+
     try:
         from playwright.sync_api import sync_playwright
     except Exception:
@@ -371,8 +517,9 @@ def render_annotated_scene_mp4(
         variant=variant,
         motion=motion,
         duration_s=dur,
+        wipe_entry=wipe_entry,
     )
-    tmp_html = (work_dir or out_mp4.parent) / f"{tag}_ann.html"
+    tmp_html = base_dir / f"{tag}_ann.html"
     tmp_html.write_text(html_doc, encoding="utf-8")
     total_frames = max(2, int(round(dur * OUT_FPS)))
     ff_cmd = [
@@ -396,6 +543,7 @@ def render_annotated_scene_mp4(
         ret = proc.wait(timeout=120)
         tmp_html.unlink(missing_ok=True)
         if ret == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10_000:
+            _HF_STATS["playwright_fb"] += 1
             return out_mp4
     except Exception as exc:
         print(f"[hyperframes] Annotated scene fallback ({exc})", flush=True)

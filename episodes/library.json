@@ -2376,14 +2376,24 @@
               },
               {
                 "id": "s1_hook_ad",
-                "kind": "broll_video",
+                "kind": "motion_graphic",
                 "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Folded 1961 newspaper on a wooden breakfast table beside a coffee cup, one small classified ad circled in bright crimson ink, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "vintage newspaper ad"
-                ],
-                "motion": "reframe_tight"
+                "motion_graphic": {
+                  "template": "newspaper_clip",
+                  "title": "Public Announcement",
+                  "subtitle": "NEW HAVEN REGISTER • JULY 1961",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "CLASSIFIED AD",
+                      "value": "$4.00 FOR ONE HOUR",
+                      "detail": "We will pay you four dollars for one hour of your time, plus fifty cents carfare, for a study of memory at Yale.",
+                      "highlight_phrase": "$4.00 FOR ONE HOUR",
+                      "year_or_time": "JULY 1961"
+                    }
+                  ]
+                }
               },
               {
                 "id": "s1_hook_bills",
@@ -2438,14 +2448,42 @@
               },
               {
                 "id": "s2_clipboard",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Close-up of a metal clipboard with a neat checklist and a red pencil ticking off volunteer names on a dark table, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "vintage clipboard checklist"
-                ],
-                "motion": "reframe_tight"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "newspaper_clip",
+                  "title": "Who Answered the Ad",
+                  "subtitle": "CLIPBOARD CHECKLIST • 40 OCCUPATIONS",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "Postal Clerks",
+                      "value": "CHECKED IN",
+                      "detail": "Everyday federal mailroom staff"
+                    },
+                    {
+                      "label": "High School Teachers",
+                      "value": "CHECKED IN",
+                      "detail": "Local New Haven educators"
+                    },
+                    {
+                      "label": "Engineers",
+                      "value": "CHECKED IN",
+                      "detail": "Practicing technical specialists"
+                    },
+                    {
+                      "label": "Factory Workers",
+                      "value": "CHECKED IN",
+                      "detail": "Industrial shift laborers"
+                    },
+                    {
+                      "label": "Salesmen",
+                      "value": "CHECKED IN",
+                      "detail": "Door-to-door sales representatives"
+                    }
+                  ]
+                }
               },
               {
                 "id": "s2_milgram",
@@ -2488,25 +2526,54 @@
               },
               {
                 "id": "s3_blueprint",
-                "kind": "broll_video",
+                "kind": "motion_graphic",
                 "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Young 1961 professor in glasses sketching a shock-machine blueprint at a wooden desk with crimson ink markings, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "professor drawing blueprint"
-                ],
-                "motion": "pan_right"
+                "motion_graphic": {
+                  "template": "lab_schematic",
+                  "title": "The Two-Room Setup",
+                  "subtitle": "YALE BASELINE FLOORPLAN • 1961",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "ROOM A • TEACHER",
+                      "value": "30 Switches",
+                      "detail": "Volunteer sat beside the calm experimenter at the console."
+                    },
+                    {
+                      "label": "PARTITION WALL",
+                      "value": "Audio Only",
+                      "detail": "Teacher could hear Mr. Wallace clearly but could not see him."
+                    },
+                    {
+                      "label": "ROOM B • LEARNER",
+                      "value": "Mr. Wallace",
+                      "detail": "Accountant strapped into a chair with wrist electrodes.",
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s3_question",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Row of identical calm suburban houses at dusk with one crimson window glowing ominously, visual metaphor of ordinary neighbors, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "1960s suburban houses dusk"
-                ],
-                "motion": "push_in"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "Stanley Milgram",
+                  "subtitle": "THE CORE QUESTION • YALE, 1961",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "HYPOTHESIS",
+                      "value": "Ordinary neighbors",
+                      "detail": "Was blind obedience unique to one courtroom in Jerusalem, or would ordinary neighbors do the exact same thing?",
+                      "highlight_phrase": "ordinary neighbors do the exact same thing",
+                      "year_or_time": "1961"
+                    }
+                  ]
+                }
               }
             ]
           }
@@ -2569,22 +2636,36 @@
                 "kind": "broll_video",
                 "fraction": 1.0,
                 "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Stern researcher in a gray lab coat holding out a black hat while a nervous 1961 volunteer pulls a white paper slip, crimson accent on the slip, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
+                "ai_image_prompt": "bold black ink editorial illustration of two hands drawing folded paper slips from a vintage felt fedora hat on a wooden desk, warm parchment background, crimson ink accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
                 "media_queries": [
                   "drawing paper from hat"
                 ],
-                "motion": "push_in"
+                "motion": "push_in",
+                "era_stamp": "LINSLY-CHITTENDEN HALL"
               },
               {
                 "id": "s4_two_slips",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Extreme close-up of two identical folded white paper slips lying side-by-side on dark wood, both stamped with a bold crimson mark, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "two folded paper slips"
-                ],
-                "motion": "reframe_tight"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "rigged_slips",
+                  "title": "The Rigged Hat Draw",
+                  "subtitle": "BOTH SLIPS WERE IDENTICAL • STEP 02",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SLIP 01 • VOLUNTEER",
+                      "value": "TEACHER",
+                      "detail": "Drawn out first by the unsuspecting New Haven volunteer."
+                    },
+                    {
+                      "label": "SLIP 02 • MR. WALLACE",
+                      "value": "TEACHER",
+                      "detail": "Also stamped Teacher — Wallace simply claimed Learner."
+                    }
+                  ]
+                }
               },
               {
                 "id": "s4_wallace_smile",
@@ -2628,14 +2709,24 @@
               },
               {
                 "id": "s5_switches_macro",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Extreme macro view along a row of brushed-steel toggle switches disappearing into dark shadow, the final switch glowing crimson-red, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "metal toggle switches row"
-                ],
-                "motion": "push_in"
+                "kind": "motion_graphic",
+                "fraction": 1.1,
+                "motion_graphic": {
+                  "template": "shock_switchboard",
+                  "title": "Shock Generator Panel",
+                  "subtitle": "30 TOGGLE SWITCHES • 15V TO 450V",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "RANGE",
+                      "value": "15V to 450V",
+                      "detail": "Each metal switch stepped fifteen volts higher up to XXX.",
+                      "numeric_value": 100.0,
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s5_tape_machine",
@@ -2654,14 +2745,35 @@
             "shots": [
               {
                 "id": "s6_cutaway",
-                "kind": "broll_video",
+                "kind": "motion_graphic",
                 "fraction": 1.1,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
-                "ai_image_prompt": "Architectural cutaway of two basement rooms split by a wall: left room shows a sweating man at a shock switchboard with a stern lab-coat researcher behind him; right room shows a relaxed actor sipping coffee beside a spinning crimson-accented tape recorder. Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black outlines, muted warm parchment and slate palette with crimson accent, no text, no watermarks",
-                "media_queries": [
-                  "cutaway room illustration"
-                ],
-                "motion": "push_in"
+                "motion_graphic": {
+                  "template": "lab_schematic",
+                  "title": "Zero Electricity",
+                  "subtitle": "CUTAWAY REVEAL • UNPLUGGED CABLE",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "SHOCK CABLE",
+                      "value": "Disconnected",
+                      "detail": "No electrical current ever crossed the wall to Mr. Wallace.",
+                      "stamp_text": "UNPLUGGED"
+                    },
+                    {
+                      "label": "THE ILLUSION",
+                      "value": "Hidden Tape",
+                      "detail": "Pre-recorded grunts and pleas played directly through the intercom.",
+                      "stamp_text": "FAKE AUDIO",
+                      "accent": true
+                    },
+                    {
+                      "label": "PERCEPTION",
+                      "value": "100% Real",
+                      "detail": "To the man flipping switches, the pain next door felt unmistakable."
+                    }
+                  ]
+                }
               },
               {
                 "id": "s6_unplugged",
@@ -2676,14 +2788,23 @@
               },
               {
                 "id": "s6_reels_spin",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
-                "ai_image_prompt": "Spinning magnetic reel-to-reel tape machine in a quiet back room with glowing crimson VU meter needle pulsing, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "reel to reel tape machine"
-                ],
-                "motion": "pan_left"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "tape_waveform",
+                  "title": "The Hidden Tape Deck",
+                  "subtitle": "PRE-RECORDED PROTESTS • ROOM B",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "AUDIO SOURCE",
+                      "value": "Reel-to-Reel Tape",
+                      "detail": "Every grunt, plea, and bang on the wall played from magnetic tape.",
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s6_intercom",
@@ -2720,7 +2841,8 @@
                 "media_queries": [
                   "hand hovering switch"
                 ],
-                "motion": "push_in"
+                "motion": "push_in",
+                "era_stamp": "150 VOLTS"
               },
               {
                 "id": "s7_wall_pound",
@@ -2731,7 +2853,8 @@
                 "media_queries": [
                   "fist pounding wall shadow"
                 ],
-                "motion": "pull_out"
+                "motion": "pull_out",
+                "era_stamp": "300 VOLTS"
               },
               {
                 "id": "s7_sweat_face",
@@ -2825,25 +2948,44 @@
             "shots": [
               {
                 "id": "s9_dial_red",
-                "kind": "broll_video",
+                "kind": "motion_graphic",
                 "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Extreme close-up of a stark black-and-white analog voltage gauge needle slammed into the glowing crimson-red danger zone in pitch darkness, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "analog voltage meter red"
-                ],
-                "motion": "push_in"
+                "motion_graphic": {
+                  "template": "shock_switchboard",
+                  "title": "Into the Danger Zone",
+                  "subtitle": "330V SURGE TO 450V XXX",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "DANGER ZONE",
+                      "value": "450V XXX",
+                      "detail": "Silence was treated as a wrong answer, pushing switches to XXX.",
+                      "numeric_value": 100.0,
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s9_flatline",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Minimalist dark void with a single crimson soundwave suddenly collapsing into a dead flat horizontal line, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "soundwave flatline dark"
-                ],
-                "motion": "pan_right"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "tape_waveform",
+                  "title": "Then Came Silence",
+                  "subtitle": "330V • AUDIO FLATLINE",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "330 VOLTS",
+                      "value": "NO RESPONSE",
+                      "detail": "At 330 volts, the cries stopped completely. Only dead silence remained.",
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s9_empty_chair",
@@ -2854,7 +2996,8 @@
                 "media_queries": [
                   "empty wooden chair spotlight"
                 ],
-                "motion": "pull_out"
+                "motion": "pull_out",
+                "era_stamp": "330 VOLTS"
               },
               {
                 "id": "s9_glass_stare",
@@ -2917,25 +3060,45 @@
               },
               {
                 "id": "s10_experts",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Group of 1961 psychiatrists in suits shaking their heads confidently around a small chalkboard showing a tiny crimson sliver, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "professors chalkboard"
-                ],
-                "motion": "pan_left"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "obedience_grid",
+                  "title": "What Experts Predicted",
+                  "subtitle": "40 PSYCHIATRISTS POLLED • <1%",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "PREDICTION",
+                      "value": "<1%",
+                      "detail": "Psychiatrists expected only a tiny pathological fringe to finish.",
+                      "numeric_value": 1.0,
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s10_crowd_red",
-                "kind": "broll_video",
-                "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
-                "ai_image_prompt": "Overhead minimalist crowd of forty stylized human silhouettes in neat rows, twenty-six of them illuminated in bold crimson-red, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, deep obsidian-charcoal dark background with dramatic overhead spotlight and glowing crimson-red accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "crowd silhouettes metaphor"
-                ],
-                "motion": "pull_out"
+                "kind": "motion_graphic",
+                "fraction": 1.1,
+                "motion_graphic": {
+                  "template": "obedience_grid",
+                  "title": "What Actually Happened",
+                  "subtitle": "26 OF 40 MEN • 65% OBEYED",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "ACTUAL",
+                      "value": "65%",
+                      "detail": "Twenty-six of forty ordinary men flipped the final 450V switch.",
+                      "numeric_value": 65.0,
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s10_milgram_study",
@@ -2997,25 +3160,75 @@
               },
               {
                 "id": "s11_bridgeport",
-                "kind": "broll_video",
-                "fraction": 0.9,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Rundown 1961 brick commercial office with peeling plaster and rain streaking down a bare window, muted slate and crimson accent, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "old rundown office rain"
-                ],
-                "motion": "pan_left"
+                "kind": "motion_graphic",
+                "fraction": 1.0,
+                "motion_graphic": {
+                  "template": "obedience_grid",
+                  "title": "Leaving Yale Behind",
+                  "subtitle": "BRIDGEPORT OFFICE VARIATION • DROP",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "YALE BASELINE (EXP 01)",
+                      "value": "65%",
+                      "detail": "Prestigious university basement in New Haven.",
+                      "numeric_value": 65.0,
+                      "stamp_text": "BASELINE",
+                      "accent": true
+                    },
+                    {
+                      "label": "BRIDGEPORT OFFICE (EXP 10)",
+                      "value": "47.5%",
+                      "detail": "Same machine moved into a rundown commercial building.",
+                      "numeric_value": 47.5,
+                      "stamp_text": "−17.5%"
+                    }
+                  ]
+                }
               },
               {
                 "id": "s11_rebels",
-                "kind": "broll_video",
-                "fraction": 1.0,
-                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
-                "ai_image_prompt": "Two ordinary 1961 men standing up firmly from a laboratory table and walking out together toward an open doorway while a third man turns to follow, Bold hand-drawn editorial comic-ink illustration in Kind of Burgundy style, thick black ink outlines, muted warm parchment and slate-gray palette with a single bold crimson-red focal accent, flat textured graphic novel shading, crisp readable visual metaphor, no text, no watermarks",
-                "media_queries": [
-                  "men walking out doorway"
-                ],
-                "motion": "push_in"
+                "kind": "motion_graphic",
+                "fraction": 1.1,
+                "motion_graphic": {
+                  "template": "obedience_grid",
+                  "title": "How Obedience Collapsed",
+                  "subtitle": "PROXIMITY & REBEL VARIATIONS • DROP",
+                  "theme": "editorial_paper",
+                  "accent_hex": "#C91D2B",
+                  "items": [
+                    {
+                      "label": "YALE BASELINE",
+                      "value": "65%",
+                      "detail": "Voice-only partition with authority inches away.",
+                      "numeric_value": 65.0,
+                      "stamp_text": "BASELINE"
+                    },
+                    {
+                      "label": "BRIDGEPORT OFFICE",
+                      "value": "47.5%",
+                      "detail": "Prestige stripped away in an ordinary building.",
+                      "numeric_value": 47.5,
+                      "stamp_text": "−17.5%"
+                    },
+                    {
+                      "label": "FACE-TO-FACE",
+                      "value": "30%",
+                      "detail": "Volunteer placed in the same room as Mr. Wallace.",
+                      "numeric_value": 30.0,
+                      "stamp_text": "−35%"
+                    },
+                    {
+                      "label": "TWO REBEL PEERS",
+                      "value": "10%",
+                      "detail": "Two fellow teachers walked out — 90% refused.",
+                      "numeric_value": 10.0,
+                      "stamp_text": "−55%",
+                      "accent": true
+                    }
+                  ]
+                }
               },
               {
                 "id": "s11_open_door",
@@ -3052,7 +3265,8 @@
                 "media_queries": [
                   "man wiping forehead tired"
                 ],
-                "motion": "push_in"
+                "motion": "push_in",
+                "era_stamp": "450 VOLTS · XXX"
               },
               {
                 "id": "s12_chain_break",
@@ -3104,7 +3318,8 @@
                 "media_queries": [
                   "museum glass display case"
                 ],
-                "motion": "pull_out"
+                "motion": "pull_out",
+                "era_stamp": "YALE ARCHIVE · 60 YEARS LATER"
               },
               {
                 "id": "s13_outro_campus",

@@ -13,7 +13,11 @@ from src.artifacts import (
     render_terminal_line_layers,
     render_text_document_layers,
 )
-from src.hyperframes_motion import render_annotated_scene_mp4
+from src.hyperframes_motion import (
+    get_hyperframes_stats,
+    render_annotated_scene_mp4,
+    reset_hyperframes_stats,
+)
 from src.media import BeatMedia
 from src.motion import render_motion_graphic_mp4
 from src.schema import Beat, BeatTiming, EditorialStatSpec, Shot, TreatmentStyle
@@ -653,9 +657,10 @@ def render_documentary_video(
     shot_light_spans: list[tuple[float, float, bool]] = []
     credit_spans: list[tuple[float, float, str, bool]] = []
     shot_counter = 0
-    image_shot_idx = 0
+    mg_count = 0
     annotated_count = 0
     annotated_variants = ("corner_brackets", "accent_rule", "ink_ring", "arrow_arc")
+    reset_hyperframes_stats()
     last_good_image: Path | None = None
     for _bm_list in shot_media_by_beat or []:
         for _bm in _bm_list or []:
@@ -714,6 +719,7 @@ def render_documentary_video(
                     shot, prep_dir, tag, fade_png, seg_mp4, seg_dur, dip_in, dip_out
                 )
             elif shot.kind == "motion_graphic" and shot.motion_graphic is not None:
+                mg_count += 1
                 mg_raw, is_light = render_motion_graphic_mp4(
                     shot.motion_graphic, prep_dir / f"{tag}_mg.mp4", seg_dur, prep_dir, tag=tag
                 )
@@ -776,18 +782,14 @@ def render_documentary_video(
                         treatment=shot.treatment,
                     )
                     motion = _pick_motion(shot.motion, shot.kind, shot_counter)
-                    is_key_image = (
-                        bool(shot.era_stamp.strip())
-                        or shot_counter == 0
-                        or (is_ch_start and s_idx == 0)
-                        or (image_shot_idx % 4 == 0)
-                    )
-                    use_hyperframes = is_key_image and annotated_count < 12 and seg_dur >= 2.2
-                    image_shot_idx += 1
+                    use_hyperframes = seg_dur >= 2.2
 
                 if use_hyperframes:
                     if shot.era_stamp.strip():
-                        ann_sub, ann_lbl = "", shot.era_stamp.strip()
+                        ann_lbl = shot.era_stamp.strip()
+                        ann_sub = "VOLTAGE ESCALATION" if "VOLT" in ann_lbl.upper() else (
+                            f"CHAPTER {bt.chapter_index + 1:02d}" if (is_ch_start and s_idx == 0) else ""
+                        )
                     elif is_ch_start and s_idx == 0:
                         ann_sub, ann_lbl = f"CHAPTER {bt.chapter_index + 1:02d}", bt.chapter_title
                     else:
@@ -804,6 +806,7 @@ def render_documentary_video(
                         sublabel=ann_sub,
                         variant=variant,
                         motion=motion,
+                        wipe_entry=(s_idx == 0 and (is_ch_start or b_idx == 0)),
                     )
                     _render_video_segment(
                         src_video=ann_raw,
@@ -867,6 +870,14 @@ def render_documentary_video(
             shot_counter += 1
             if shot_counter == 1 or shot_counter % 10 == 0 or shot_counter == total_shots:
                 print(f"[render] Shot {shot_counter}/{total_shots} ({shot.id}, {seg_dur:.2f}s)", flush=True)
+
+    hf_stats = get_hyperframes_stats()
+    print(
+        f"[render] Summary: total={total_shots} motion_graphic={mg_count} "
+        f"annotated={annotated_count} hyperframes_cli={hf_stats['cli_ok']} "
+        f"playwright_fb={hf_stats['playwright_fb']} pillow_fb={hf_stats['pillow_fb']}",
+        flush=True,
+    )
 
     concat_txt = work_dir / "concat.txt"
     concat_lines = [

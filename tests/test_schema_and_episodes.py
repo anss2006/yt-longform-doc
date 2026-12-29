@@ -330,3 +330,29 @@ def test_cloudflare_flux_cache_and_quota_breaker(tmp_path: Path, monkeypatch) ->
     media.reset_cf_quota_breaker()
 
 
+def test_milgram_v12_hybrid_motion_ratio_and_hat_prompt() -> None:
+    library = load_library(Path("episodes/library.json"))
+    ep = next(e for e in library if e.episode_id == "milgram-obedience-1961")
+    shots = [s for _, _, b in ep.all_beats() for s in b.resolved_shots()]
+    assert len(shots) == 52
+    assert sum(1 for s in shots if s.kind == "motion_graphic") == 18
+    assert sum(1 for s in shots if s.kind == "broll_video") == 31
+    used_templates = {s.motion_graphic.template for s in shots if s.motion_graphic is not None}
+    for required in (
+        "intel_desk",
+        "doc_highlight",
+        "data_cascade",
+        "lab_schematic",
+        "rigged_slips",
+        "shock_switchboard",
+        "tape_waveform",
+        "newspaper_clip",
+        "obedience_grid",
+    ):
+        assert required in used_templates, f"Missing template {required}"
+    hat = next(s for s in shots if s.id == "s4_hat_draw")
+    assert "fedora hat" in hat.ai_image_prompt.lower()
+    assert "stern researcher" not in hat.ai_image_prompt.lower()
+
+
+

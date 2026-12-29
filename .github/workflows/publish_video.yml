@@ -58,6 +58,11 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Set up Node.js 22 for HyperFrames CLI
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install FFmpeg and editorial fonts
         timeout-minutes: 4
         env:
@@ -79,6 +84,14 @@ jobs:
             ~/.cache/ms-playwright
           key: tts-and-motion-v2-kokoro-whisper-chromium
 
+      - name: Cache HyperFrames CLI & Chromium headless shell
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hyperframes
+          key: hyperframes-v0.10.81-${{ runner.os }}
+
       - name: Cache Cloudflare FLUX generated frames by prompt hash
         uses: actions/cache@v4
         with:
@@ -90,9 +103,17 @@ jobs:
       - name: Ensure Playwright Chromium for HTML motion graphics
         run: playwright install chromium
 
+      - name: Install HyperFrames CLI 0.10.81 and browser
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+        run: |
+          npm install -g --no-audit --no-fund hyperframes@0.10.81
+          hyperframes browser ensure
+
       - name: Render and publish documentary
         env:
           PYTHONUNBUFFERED: "1"
+          HYPERFRAMES_NO_TELEMETRY: "1"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
