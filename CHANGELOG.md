@@ -198,4 +198,9 @@ Human- and AI-readable log of architectural choices, design constraints, and not
   - Removed the `annotated_count < 12` cap in `src/renderer.py` so every non-diagram FLUX/image shot (`seg_dur >= 2.2s`) renders through HyperFrames living motion.
   - Updated `.github/workflows/publish_video.yml` with Node.js 22 (`actions/setup-node@v4`), `~/.npm` + `~/.cache/hyperframes` caching, global `hyperframes@0.10.81` install + `hyperframes browser ensure`, and `HYPERFRAMES_NO_TELEMETRY=1`.
 - **Tests:** Added `test_v12_six_hux_templates_and_hyperframes_cli_contract` (including `node --check` on all 12 template mode variants + annotated CLI HTML) and `test_milgram_v12_hybrid_motion_ratio_and_hat_prompt`. Verified `ruff check src scripts tests` clean + `27/27` pytest passed (`19.90s`).
+- **Run #18 (`52551042313`, attempt 2, commit `1fe8264`, upload `29iCzzy4aso`, private):**
+  - Attempt 1 hit a transient `azure.archive.ubuntu.com` `apt-get` timeout (`libcodec2-1.2`); attempt 2 succeeded in `~16m 39s` (`225.71s` / `3.76 min`, **`4.34s/shot`**, `65.7 MB` artifact, thumbnail uploaded).
+  - `[render] Summary: total=52 motion_graphic=18 annotated=34 hyperframes_cli=34 playwright_fb=0 pillow_fb=0`.
+  - FLUX: `30/30` cache hits (`0` Neurons) + `1/1` fresh `s4_hat_draw` (`1024×1024`, `steps=4`, `0` NSFW `8007`, `0` HTTP `429`). Caches saved: `coreplane-flux-52551042313`, `hyperframes-v0.10.81-Linux`.
+  - Voice: `gemini-3.8-flash-tts:Orus` hit transient `503 service_unavailable`; atomic single-voice fallback rendered full episode on `kokoro-82m:am_fenrir+am_michael`.
 
