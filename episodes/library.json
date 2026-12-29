@@ -2308,5 +2308,554 @@
         ]
       }
     ]
+  },
+  {
+    "episode_id": "milgram-obedience-1961",
+    "title": "The Silent Experiment That Broke Human Obedience (Yale, 1961)",
+    "description": "In July 1961, a 27-year-old Yale psychologist placed a four-dollar newspaper ad in New Haven, Connecticut, looking for ordinary men to join a study on memory. What actually happened inside the basement of Linsly-Chittenden Hall forced the world to rethink how far ordinary people will go when a calm voice in a lab coat tells them to continue.\n\nIn this Coreplane documentary, we trace Stanley Milgram's 1961 obedience experiment, the four quiet sentences that kept people flipping switches up to 450 volts, and the overlooked follow-up variations that proved obedience is far more fragile than the headline number suggests.",
+    "tags": [
+      "Stanley Milgram",
+      "Milgram Experiment",
+      "Yale 1961",
+      "Psychology Documentary",
+      "Human Obedience",
+      "Social Psychology",
+      "Coreplane",
+      "Documentary",
+      "History of Psychology"
+    ],
+    "category_id": "27",
+    "contains_synthetic_media": true,
+    "sources": [
+      {
+        "name": "Stanley Milgram (1963) - Behavioral Study of Obedience, Journal of Abnormal and Social Psychology",
+        "url": "https://en.wikipedia.org/wiki/Milgram_experiment"
+      },
+      {
+        "name": "Stanley Milgram Papers - Yale University Library Archives",
+        "url": "https://archives.yale.edu/repositories/12/resources/4264"
+      },
+      {
+        "name": "Gina Perry (2013) - Behind the Shock Machine: The Untold Story of the Notorious Milgram Psychology Experiments",
+        "url": "https://en.wikipedia.org/wiki/Stanley_Milgram"
+      }
+    ],
+    "thumbnail": {
+      "headline": "65% OBEYED",
+      "subline": "YALE 1961",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
+      "ai_image_prompt": "Dramatic 1961 neo-noir close-up on the right half of frame, pure deep obsidian dark shadows on the left half for clean negative space, a trembling man's hand hovering over an industrial vintage brushed-steel voltage toggle switch panel glowing with a warm amber tungsten indicator bulb, Mindhunter 35mm cinematography, crisp dramatic rim lighting, no text, no watermarks",
+      "media_queries": [
+        "Stanley Milgram Yale 1961"
+      ],
+      "focus_x_pct": 0.7
+    },
+    "chapters": [
+      {
+        "id": "ch1_ad",
+        "title": "Four Dollars and a Basement",
+        "mood": "tension",
+        "pause_before_s": 0.2,
+        "beats": [
+          {
+            "id": "b1_hook",
+            "kind": "broll_video",
+            "narration": "In the summer of 1961, a tiny advertisement appeared in the New Haven Register. <breath> Four dollars for one hour of your time, plus fifty cents for carfare. <short pause> No special skills required. Just show up at a stone hall on the Yale campus for a simple study on memory.",
+            "shots": [
+              {
+                "id": "s1_hook_lab",
+                "kind": "broll_video",
+                "fraction": 1.1,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Exterior of a moody Gothic stone university hall at Yale in 1961 at dusk, wet cobblestone street reflecting warm tungsten streetlamp glow, mist in the air, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "Yale university stone hall dusk"
+                ],
+                "motion": "push_in",
+                "era_stamp": "NEW HAVEN, JULY 1961"
+              },
+              {
+                "id": "s1_hook_ad",
+                "kind": "archival_photo",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Milgram_Experiment_advertising.png",
+                "motion": "reframe_tight",
+                "treatment": "bw_archival",
+                "attribution": "New Haven Register, 1961 (Wikimedia Commons)"
+              }
+            ]
+          },
+          {
+            "id": "b2_who_came",
+            "kind": "broll_video",
+            "narration": "Forty ordinary men answered that ad. Postal clerks, high school teachers, engineers, factory workers, and door-to-door salesmen, aged twenty to fifty. <breath> They arrived expecting a routine memory quiz and a quick four-dollar check. None of them knew they were walking into the most unsettling psychology experiment of the twentieth century.",
+            "shots": [
+              {
+                "id": "s2_corridor",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Harkness_Tower%2C_Yale_University%2C_New_Haven_CT.jpg",
+                "ai_image_prompt": "Long quiet 1961 university basement corridor with polished linoleum floor, a man in a wool overcoat and fedora walking away toward a single lit frosted-glass laboratory door, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "vintage university hallway dark"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "s2_milgram",
+                "kind": "portrait",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
+                "motion": "reframe_tight",
+                "treatment": "bw_archival",
+                "attribution": "Stanley Milgram, Yale Psychologist",
+                "crop_y_pct": 0.24
+              }
+            ]
+          },
+          {
+            "id": "b3_why_milgram",
+            "kind": "broll_video",
+            "narration": "Just three months earlier, Adolf Eichmann had stood trial in Jerusalem, claiming he was merely following orders. <short pause> Twenty-seven-year-old psychologist Stanley Milgram wanted to test a terrifying question. <breath> Could ordinary Americans do the same?",
+            "shots": [
+              {
+                "id": "s3_desk_notes",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Stanley_Milgram_1954.jpg",
+                "ai_image_prompt": "Overhead close-up of a 1961 wooden psychologist desk under a brass banker's lamp, scattered fountain pen notes, thick manila case folders, vintage black bakelite telephone, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "vintage wooden desk lamp notes"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "s3_prediction",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Silhouette of a young 1961 university professor standing beside a tall frosted laboratory window in New Haven, staring thoughtfully into a dimly lit testing room, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "silhouette window laboratory dark"
+                ],
+                "motion": "push_in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2_machine",
+        "title": "The Machine Behind the Glass",
+        "mood": "curious",
+        "pause_before_s": 0.36,
+        "beats": [
+          {
+            "id": "b4_rigged_draw",
+            "kind": "motion_graphic",
+            "narration": "Inside Linsly-Chittenden Hall, each volunteer met a stern researcher in a gray technician's coat, and a friendly forty-seven-year-old accountant named Mr. Wallace. <breath> They drew slips of paper from a hat to decide who would be the Teacher and who would be the Learner. <short pause> The draw was rigged. Both slips said Teacher.",
+            "shots": [
+              {
+                "id": "s4_intel_setup",
+                "kind": "motion_graphic",
+                "fraction": 1.4,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "THE RIGGED PROTOCOL",
+                  "subtitle": "LINSLY-CHITTENDEN HALL • YALE 1961",
+                  "theme": "slate",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "THE RECRUITMENT",
+                      "value": "$4.00 Newspaper Ad",
+                      "detail": "Ordinary New Haven men recruited for a fake study on memory and learning.",
+                      "year_or_time": "STEP 01",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Milgram_Experiment_advertising.png"
+                    },
+                    {
+                      "label": "THE RIGGED DRAW",
+                      "value": "Both Slips: Teacher",
+                      "detail": "Mr. Wallace was a trained actor working for Milgram from the very start.",
+                      "year_or_time": "STEP 02",
+                      "stamp_text": "RIGGED"
+                    },
+                    {
+                      "label": "THE MACHINE",
+                      "value": "30 Metal Switches",
+                      "detail": "Labeled from 15 volts Slight Shock up to 450 volts Danger Severe Shock.",
+                      "year_or_time": "STEP 03",
+                      "accent": true
+                    },
+                    {
+                      "label": "THE ILLUSION",
+                      "value": "Zero Real Current",
+                      "detail": "A hidden reel-to-reel tape played pre-recorded protests through the wall.",
+                      "year_or_time": "STEP 04",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s4_hat_draw",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of two men in 1961 suits sitting across a scarred wooden laboratory table, a stern experimenter in a gray lab coat holding a clipboard beside them, tense silence, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "1960s laboratory table meeting"
+                ],
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b5_shock_box",
+            "kind": "broll_video",
+            "narration": "Mr. Wallace was strapped into a heavy wooden chair in the next room, with thick copper electrodes taped to his wrist and a dab of conductive paste to prevent blisters. <breath> The volunteer was seated in front of an ominous steel shock generator. Thirty metal toggle switches ran across the panel, rising in fifteen-volt steps from fifteen volts all the way to four hundred and fifty volts, stamped with a simple, chilling label: XXX.",
+            "shots": [
+              {
+                "id": "s5_panel_wide",
+                "kind": "broll_video",
+                "fraction": 1.1,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Close-up of a menacing 1961 industrial steel electrical shock generator console on a wooden table, thirty brushed metal toggle switches in a neat horizontal row, analog voltage needle dial glowing warm amber in dark shadows, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "vintage electrical switchboard panel"
+                ],
+                "motion": "pan_right"
+              },
+              {
+                "id": "s5_tape_machine",
+                "kind": "archival_photo",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
+                "motion": "push_in",
+                "attribution": "1960s Reel-to-Reel Recorder (Wikimedia Commons)"
+              }
+            ]
+          },
+          {
+            "id": "b6_the_trick",
+            "kind": "broll_video",
+            "narration": "Here is what the volunteer never knew. The machine delivered no shock at all. <short pause> Every grunt, every plea, every desperate pound on the wall was played from a hidden reel-to-reel tape recorder. <breath> To the man flipping the switches, though, the pain in the next room was completely real.",
+            "shots": [
+              {
+                "id": "s6_tape_reels",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Vintage_Ross_Mark_1602_Reel-To-Reel_Tape_Recorder%2C_6_Transistor%2C_AC_Or_Battery_Operation%2C_Made_In_Japan_%2815461054244%29.jpg",
+                "ai_image_prompt": "Macro close-up of a 1961 magnetic reel-to-reel tape recorder spinning in a shadowy back observation room, glowing amber vacuum tube VU meter needle pulsing, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "vintage reel to reel tape recorder"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "s6_intercom",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Vintage_AFCO_Senior_75_Reel-To-Reel_Tape_Recorder%2C_Battery_And_AC_Power%2C_Made_In_Japan_%2814146604475%29.jpg",
+                "ai_image_prompt": "Close-up of a 1961 brushed-metal wall intercom speaker grille in a concrete university basement room, moody side tungsten lighting casting long shadows, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "vintage wall intercom speaker"
+                ],
+                "motion": "pull_out"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3_prods",
+        "title": "The Four Sentences",
+        "mood": "build",
+        "pause_before_s": 0.38,
+        "beats": [
+          {
+            "id": "b7_escalation",
+            "kind": "broll_video",
+            "narration": "Each time Mr. Wallace missed a word pair, the Teacher had to flip the next switch higher. At seventy-five volts, Wallace grunted. At one hundred and fifty, he begged to be let out, shouting that his heart was starting to bother him. <breath> Volunteers began to sweat, tremble, and bite their lips. Some broke into nervous, uncontrollable laughter. They turned to the man in the gray lab coat and asked to stop.",
+            "shots": [
+              {
+                "id": "s7_hand_switch",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Tense close-up of a middle-aged 1961 man's trembling hand resting hesitantly over a steel toggle switch on a dark laboratory console, beads of sweat on knuckles, warm amber lamp light, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "hand hovering over switch dark"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "s7_experimenter",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Stanley_Milgram_1954.jpg",
+                "ai_image_prompt": "Low-angle 1961 film portrait of a stern emotionless laboratory researcher in a gray technician coat standing calmly behind a seated man, holding a clipboard, cold slate shadows across his face, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "scientist lab coat clipboard shadow"
+                ],
+                "motion": "pull_out"
+              }
+            ]
+          },
+          {
+            "id": "b8_four_prods",
+            "kind": "motion_graphic",
+            "narration": "The experimenter never raised his voice. He never threatened them. <short pause> He simply read four calm, scripted sentences in order. Please continue. The experiment requires that you continue. It is absolutely essential that you continue. <breath> You have no other choice, you must go on.",
+            "shots": [
+              {
+                "id": "s8_doc_prods",
+                "kind": "motion_graphic",
+                "fraction": 1.5,
+                "motion_graphic": {
+                  "template": "doc_highlight",
+                  "title": "MILGRAM LAB PROTOCOL • VERBAL PRODS",
+                  "subtitle": "YALE ARCHIVE 1961",
+                  "theme": "slate",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "SCRIPTED ESCALATION",
+                      "value": "You have no other choice, you must go on.",
+                      "highlight_phrase": "You have no other choice, you must go on.",
+                      "year_or_time": "YALE, 1961",
+                      "detail": "1. Please continue.  2. The experiment requires that you continue.  3. It is absolutely essential that you continue.  4. You have no other choice, you must go on."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s8_silence",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Dimly lit 1961 testing room from behind a seated man in a white collared shirt, hunched forward over a metal console staring at a blank frosted partition wall, oppressive silence, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "man sitting alone dark room"
+                ],
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b9_330_silence",
+            "kind": "broll_video",
+            "narration": "At three hundred and thirty volts, the screaming stopped. <short pause> Only dead silence came through the wall. The experimenter told the volunteer to treat silence as a wrong answer, and deliver the next shock anyway.",
+            "shots": [
+              {
+                "id": "s9_dial_red",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Presentation_CGE_laboratories_of_Marcoussis_works_circular_wave_guide_1967.jpg",
+                "ai_image_prompt": "Extreme macro close-up of a vintage analog voltmeter needle pegged far to the right in the red danger zone, glass face catching warm amber tungsten reflections, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "analog voltage meter dial close up"
+                ],
+                "motion": "push_in"
+              },
+              {
+                "id": "s9_empty_chair",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Vintage_Ross_Mark_1602_Reel-To-Reel_Tape_Recorder%2C_6_Transistor%2C_AC_Or_Battery_Operation%2C_Made_In_Japan_%2815461054244%29.jpg",
+                "ai_image_prompt": "Empty 1961 wooden laboratory chair with leather straps and coiled wire cables resting quietly in a stark concrete basement room lit by a single overhead bulb, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "empty wooden chair basement light"
+                ],
+                "motion": "pull_out"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch4_sixty_five",
+        "title": "Sixty-Five Percent",
+        "mood": "tension",
+        "pause_before_s": 0.42,
+        "beats": [
+          {
+            "id": "b10_the_number",
+            "kind": "motion_graphic",
+            "narration": "Before the study began, Milgram polled forty psychiatrists and asked how many people would go all the way to four hundred and fifty volts. <short pause> They predicted less than one percent. Only the truly sadistic. <breath> In reality, twenty-six out of forty men, sixty-five percent, flipped the final switch.",
+            "shots": [
+              {
+                "id": "s10_cascade_65",
+                "kind": "motion_graphic",
+                "fraction": 1.4,
+                "motion_graphic": {
+                  "template": "data_cascade",
+                  "title": "OBEDIENCE TO 450 VOLTS",
+                  "subtitle": "YALE BASELINE EXPERIMENT • N = 40",
+                  "theme": "slate",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "EXPERT PREDICTION",
+                      "value": "1%",
+                      "detail": "40 psychiatrists predicted only a pathological fringe would reach 450V.",
+                      "numeric_value": 1.0
+                    },
+                    {
+                      "label": "ACTUAL OBEDIENCE",
+                      "value": "65%",
+                      "detail": "26 of 40 ordinary New Haven men delivered the maximum 450-volt shock.",
+                      "numeric_value": 65.0,
+                      "accent": true
+                    },
+                    {
+                      "label": "REACHED 300 VOLTS",
+                      "value": "100%",
+                      "detail": "Every single participant continued past the point where the Learner pounded the wall.",
+                      "numeric_value": 100.0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s10_milgram_study",
+                "kind": "portrait",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
+                "motion": "reframe_tight",
+                "treatment": "bw_archival",
+                "attribution": "Stanley Milgram (Wikimedia Commons)",
+                "crop_y_pct": 0.25
+              }
+            ]
+          },
+          {
+            "id": "b11_the_twist",
+            "kind": "motion_graphic",
+            "narration": "That sixty-five percent headline became famous overnight, cited in textbooks for generations. <breath> What almost nobody remembers is what happened when Milgram changed the room. Move the exact same machine out of Yale to a rundown commercial office in Bridgeport, and obedience dropped to forty-seven percent. Require the Teacher to hold the Learner's hand directly onto a metal shock plate, and compliance fell to thirty percent. Put two fellow teachers in the room who openly refused to go on, and obedience collapsed to just ten percent.",
+            "shots": [
+              {
+                "id": "s11_intel_variations",
+                "kind": "motion_graphic",
+                "fraction": 1.5,
+                "motion_graphic": {
+                  "template": "intel_desk",
+                  "title": "WHAT BROKE OBEDIENCE",
+                  "subtitle": "MILGRAM VARIATIONS • 1961–1962",
+                  "theme": "slate",
+                  "accent_hex": "#F5B841",
+                  "items": [
+                    {
+                      "label": "YALE BASELINE",
+                      "value": "65% Obeyed",
+                      "detail": "Prestigious university basement with a calm authority figure standing inches away.",
+                      "year_or_time": "EXP 01",
+                      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg"
+                    },
+                    {
+                      "label": "BRIDGEPORT OFFICE",
+                      "value": "47.5% Obeyed",
+                      "detail": "Strip away the Yale prestige into a bare commercial building and compliance drops.",
+                      "year_or_time": "EXP 10"
+                    },
+                    {
+                      "label": "TOUCH PROXIMITY",
+                      "value": "30% Obeyed",
+                      "detail": "Forcing the Teacher to press the Learner's hand onto the shock plate broke the spell.",
+                      "year_or_time": "EXP 04"
+                    },
+                    {
+                      "label": "TWO REBEL PEERS",
+                      "value": "10% Obeyed",
+                      "detail": "When two ordinary peers refused to continue, 90% of volunteers found the courage to stop.",
+                      "year_or_time": "EXP 17",
+                      "accent": true,
+                      "stamp_text": "90% REFUSED"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "s11_bridgeport",
+                "kind": "broll_video",
+                "fraction": 0.9,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Harkness_Tower%2C_Yale_University%2C_New_Haven_CT.jpg",
+                "ai_image_prompt": "Sparse 1961 rundown brick commercial office room in Bridgeport with peeling paint, rain streaking down a tall window, bare wooden desk under a single hanging bulb, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "old empty office rain window"
+                ],
+                "motion": "pan_left"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch5_remains",
+        "title": "What Remains",
+        "mood": "calm",
+        "pause_before_s": 0.42,
+        "beats": [
+          {
+            "id": "b12_meaning",
+            "kind": "broll_video",
+            "narration": "Milgram did not prove that human beings are secretly cruel. Almost every man who reached four hundred and fifty volts was visibly shaken, wiping sweat from his forehead and begging the researcher to check on the man next door. <breath> He proved something far quieter and far more human. When authority wears a calm face, responsibility feels shared, and no one else in the room speaks up, ordinary decency hesitates. <short pause> And it only takes one person refusing to break the spell.",
+            "shots": [
+              {
+                "id": "s12_window_rain",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Quiet 1961 university hallway at dawn, warm golden morning light cutting through tall arched windows across an empty stone corridor, calm reflective mood, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "morning sunlight stone hallway"
+                ],
+                "motion": "pull_out"
+              },
+              {
+                "id": "s12_archive_box",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Vintage_Ross_Mark_1602_Reel-To-Reel_Tape_Recorder%2C_6_Transistor%2C_AC_Or_Battery_Operation%2C_Made_In_Japan_%2815461054244%29.jpg",
+                "ai_image_prompt": "Rows of aged 1961 archival tape reels and labeled cardboard experiment boxes resting on steel library shelves in soft warm tungsten light, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "archival library shelves boxes"
+                ],
+                "motion": "push_in"
+              }
+            ]
+          },
+          {
+            "id": "b13_outro",
+            "kind": "broll_video",
+            "narration": "Six decades later, the switches are locked inside a museum archive, but the question never really left the room. <breath> Thank you for spending a few quiet minutes with Coreplane. If this story stayed with you, subscribe, and I will see you in the next one.",
+            "pause_after_s": 0.4,
+            "shots": [
+              {
+                "id": "s13_outro_campus",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+                "ai_image_prompt": "Wide atmospheric dusk shot of a quiet 1961 New England university courtyard, warm glowing library windows against deep twilight blue sky, peaceful stillness, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "university courtyard dusk glowing windows"
+                ],
+                "motion": "pull_out"
+              },
+              {
+                "id": "s13_outro_lamp",
+                "kind": "broll_video",
+                "fraction": 1.0,
+                "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Stanley_Milgram_1974.jpg",
+                "ai_image_prompt": "Minimalist close-up of a single warm tungsten desk lamp glowing softly in a dark 1961 study room with a closed leather notebook beside it, calm cinematic ending, 1961 cinematic neo-noir 35mm film still, David Fincher Mindhunter atmosphere, warm tungsten overhead lamp against deep slate-blue shadows, subtle film grain, shallow depth of field, photorealistic, no text, no watermarks, 16:9 widescreen",
+                "media_queries": [
+                  "warm desk lamp dark study"
+                ],
+                "motion": "static"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
