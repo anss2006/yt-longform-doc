@@ -142,3 +142,56 @@ def test_real_music_stem_loader_and_motion_html(tmp_path: Path) -> None:
     html_out = build_motion_html(spec)
     assert "window.__setFrame" in html_out
     assert "Ten Days of Git" in html_out
+
+
+def test_v11_hyperframes_motion_and_annotated_scene(tmp_path: Path) -> None:
+    from PIL import Image
+
+    from src.hyperframes_motion import build_annotated_scene_html, render_annotated_scene_mp4
+    from src.motion import build_motion_html
+    from src.schema import MotionGraphicItem, MotionGraphicSpec
+
+    for tpl in ("intel_desk", "doc_highlight", "data_cascade"):
+        spec = MotionGraphicSpec(
+            template=tpl,
+            title="Milgram Lab Protocol",
+            subtitle="YALE 1961",
+            items=[
+                MotionGraphicItem(
+                    label="STEP 1",
+                    value="65%",
+                    detail="Please continue.",
+                    numeric_value=65.0,
+                    accent=True,
+                    highlight_phrase="continue",
+                ),
+                MotionGraphicItem(label="STEP 2", value="450V", detail="Switch panel limit.", numeric_value=100.0),
+            ],
+        )
+        doc = build_motion_html(spec)
+        assert "window.__timelines" in doc
+        assert "backOut" in doc
+        assert "Math.sin(f * Math.PI)" not in doc
+        assert "timeline-bar" not in doc
+        assert "id=\"vignette\"" not in doc
+
+    img = tmp_path / "scene.jpg"
+    Image.new("RGB", (640, 360), (235, 229, 214)).save(img, format="JPEG", quality=92)
+    ann_spec = MotionGraphicSpec(
+        template="annotated_scene",
+        title="NEW HAVEN, JULY 1961",
+        subtitle="CHAPTER 01",
+        items=[MotionGraphicItem(label="LOC", value="Yale", image_url=str(img))],
+    )
+    ann_html = build_motion_html(ann_spec)
+    assert "data:image/jpeg;base64," in ann_html
+    assert "#C91D2B" in ann_html
+    assert "window.__timelines" in ann_html
+    assert "https://" not in ann_html and "http://" not in ann_html
+
+    doc2 = build_annotated_scene_html(img, label="NEW HAVEN, JULY 1961", variant="ink_ring", motion="reframe_tight")
+    assert "ring-main" in doc2
+    out_mp4 = tmp_path / "ann.mp4"
+    render_annotated_scene_mp4(img, out_mp4, duration=1.0, work_dir=tmp_path, tag="t_ann", label="JULY 1961")
+    assert out_mp4.exists() and out_mp4.stat().st_size > 2_000
+

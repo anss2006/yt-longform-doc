@@ -105,6 +105,7 @@ class MotionGraphicSpec(BaseModel):
         "evidence_board",
         "data_cascade",
         "doc_highlight",
+        "annotated_scene",
         "custom_html",
         "timeline",
         "chart_bar",

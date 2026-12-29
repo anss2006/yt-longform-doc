@@ -13,6 +13,7 @@ from src.artifacts import (
     render_terminal_line_layers,
     render_text_document_layers,
 )
+from src.hyperframes_motion import render_annotated_scene_mp4
 from src.media import BeatMedia
 from src.motion import render_motion_graphic_mp4
 from src.schema import Beat, BeatTiming, EditorialStatSpec, Shot, TreatmentStyle
@@ -573,6 +574,9 @@ def _render_video_segment(
     dip_in: bool = False,
     dip_out: bool = False,
     video_crop_box: tuple[float, float, float, float] | None = None,
+    apply_fade: bool = True,
+    apply_vignette: bool = True,
+    preserve_colors: bool = False,
 ) -> None:
     """Render video segment with optional multi-cam close-up crop, subtle cohesive grade, and vignette."""
     n_frames = max(1, int(round(duration * FPS)))
@@ -581,27 +585,33 @@ def _render_video_segment(
     if video_crop_box is not None:
         cx, cy, cw, ch = video_crop_box
         crop_fx = f"crop=iw*{cw:.4f}:ih*{ch:.4f}:iw*{cx:.4f}:ih*{cy:.4f},"
-    if treatment == "bw_archival":
+    if preserve_colors:
+        grade = ""
+    elif treatment == "bw_archival":
         grade = ",hue=s=0,eq=contrast=1.14:brightness=0.01"
     elif treatment == "muted_warm":
         grade = ",hue=s=0.76,eq=contrast=1.06"
     else:
         grade = ",eq=contrast=1.05:saturation=0.92"
-    vignette = ",vignette=angle=PI/5"
+    vignette = ",vignette=angle=PI/5" if apply_vignette else ""
 
     cmd = ["ffmpeg", "-y", "-v", "error"]
     if loop_if_short:
         cmd += ["-stream_loop", "-1"]
     if start_s > 0:
         cmd += ["-ss", f"{start_s:.3f}"]
-    cmd += ["-i", str(src_video), "-loop", "1", "-i", str(fade_png)]
+    cmd += ["-i", str(src_video)]
     chains = [
         f"[0:v]{crop_fx}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
         f"fps={FPS}{grade}{vignette},format=rgba[bg]",
-        "[bg][1:v]overlay=0:0:shortest=1[s1]",
     ]
-    cur_label = "s1"
-    in_idx = 2
+    cur_label = "bg"
+    in_idx = 1
+    if apply_fade:
+        cmd += ["-loop", "1", "-i", str(fade_png)]
+        chains.append(f"[{cur_label}][{in_idx}:v]overlay=0:0:shortest=1[s{in_idx}]")
+        cur_label = f"s{in_idx}"
+        in_idx += 1
     if era_overlay_png is not None and era_overlay_png.exists() and exact_dur >= 1.4:
         cmd += ["-loop", "1", "-i", str(era_overlay_png)]
         hold_end = min(exact_dur - 0.45, 2.75)
@@ -643,6 +653,9 @@ def render_documentary_video(
     shot_light_spans: list[tuple[float, float, bool]] = []
     credit_spans: list[tuple[float, float, str, bool]] = []
     shot_counter = 0
+    image_shot_idx = 0
+    annotated_count = 0
+    annotated_variants = ("corner_brackets", "accent_rule", "ink_ring", "arrow_arc")
     last_good_image: Path | None = None
     for _bm_list in shot_media_by_beat or []:
         for _bm in _bm_list or []:
@@ -719,6 +732,9 @@ def render_documentary_video(
                     era_overlay_png=era_png,
                     dip_in=dip_in,
                     dip_out=dip_out,
+                    apply_fade=not is_light,
+                    apply_vignette=False,
+                    preserve_colors=True,
                 )
             elif sm is not None and sm.kind == "video" and sm.path.exists():
                 is_clip = bt.audio_source == "clip" and s_idx == 0
@@ -749,6 +765,7 @@ def render_documentary_video(
                     prepare_diagram_canvas(sm.path, prep_png, bg_hex=bg_hex)
                     motion = _pick_motion(shot.motion, "diagram", shot_counter)
                     gentle = True
+                    use_hyperframes = False
                 else:
                     last_good_image = sm.path
                     prepare_photo_canvas(
@@ -759,22 +776,67 @@ def render_documentary_video(
                         treatment=shot.treatment,
                     )
                     motion = _pick_motion(shot.motion, shot.kind, shot_counter)
-                if shot.era_stamp.strip():
-                    era_png = render_era_stamp_overlay_png(
-                        shot.era_stamp, prep_dir / f"era_{tag}.png", light_bg=is_light
+                    is_key_image = (
+                        bool(shot.era_stamp.strip())
+                        or shot_counter == 0
+                        or (is_ch_start and s_idx == 0)
+                        or (image_shot_idx % 4 == 0)
                     )
-                _render_still_segment(
-                    prep_png,
-                    fade_png,
-                    seg_mp4,
-                    duration=seg_dur,
-                    motion=motion,
-                    apply_fade=not is_light,
-                    gentle_motion=gentle,
-                    era_overlay_png=era_png,
-                    dip_in=dip_in,
-                    dip_out=dip_out,
-                )
+                    use_hyperframes = is_key_image and annotated_count < 12 and seg_dur >= 2.2
+                    image_shot_idx += 1
+
+                if use_hyperframes:
+                    if shot.era_stamp.strip():
+                        ann_sub, ann_lbl = "", shot.era_stamp.strip()
+                    elif is_ch_start and s_idx == 0:
+                        ann_sub, ann_lbl = f"CHAPTER {bt.chapter_index + 1:02d}", bt.chapter_title
+                    else:
+                        ann_sub, ann_lbl = "", ""
+                    variant = annotated_variants[annotated_count % len(annotated_variants)]
+                    annotated_count += 1
+                    ann_raw = render_annotated_scene_mp4(
+                        image_path=prep_png,
+                        out_mp4=prep_dir / f"{tag}_ann.mp4",
+                        duration=seg_dur,
+                        work_dir=prep_dir,
+                        tag=tag,
+                        label=ann_lbl,
+                        sublabel=ann_sub,
+                        variant=variant,
+                        motion=motion,
+                    )
+                    _render_video_segment(
+                        src_video=ann_raw,
+                        fade_png=fade_png,
+                        out_mp4=seg_mp4,
+                        duration=seg_dur,
+                        start_s=0.0,
+                        loop_if_short=False,
+                        treatment="natural",
+                        era_overlay_png=None,
+                        dip_in=dip_in,
+                        dip_out=dip_out,
+                        apply_fade=True,
+                        apply_vignette=False,
+                        preserve_colors=True,
+                    )
+                else:
+                    if shot.era_stamp.strip():
+                        era_png = render_era_stamp_overlay_png(
+                            shot.era_stamp, prep_dir / f"era_{tag}.png", light_bg=is_light
+                        )
+                    _render_still_segment(
+                        prep_png,
+                        fade_png,
+                        seg_mp4,
+                        duration=seg_dur,
+                        motion=motion,
+                        apply_fade=not is_light,
+                        gentle_motion=gentle,
+                        era_overlay_png=era_png,
+                        dip_in=dip_in,
+                        dip_out=dip_out,
+                    )
             else:
                 prep_png = prep_dir / f"{tag}_fb.png"
                 if shot.era_stamp.strip():
