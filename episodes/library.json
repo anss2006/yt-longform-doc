@@ -3459,7 +3459,7 @@
                 "motion_graphic": {
                   "template": "data_cascade",
                   "title": "Time to Nuclear Impact",
-                  "subtitle": "ICBM FLIGHT WINDOW • NORTH DAKOTA TO MOSCOW",
+                  "subtitle": "ICBM FLIGHT WINDOW • MONTANA TO MOSCOW",
                   "theme": "editorial_paper",
                   "accent_hex": "#C91D2B",
                   "items": [
@@ -3632,7 +3632,7 @@
           {
             "id": "p_b4",
             "kind": "broll_video",
-            "narration": "Above the Earth, the Soviet Oko satellite system scanned American missile silos in North Dakota. Its computer checked twenty-nine separate verification layers before triggering an alarm. <breath> Petrov checked the terminal. Reliability level: highest. The machine wasn't guessing. It was reporting total certainty.",
+            "narration": "Above the Earth, the Soviet Oko satellite system scanned American missile silos in Montana. Its computer checked twenty-nine separate verification layers before triggering an alarm. <breath> Petrov checked the terminal. Reliability level: highest. The machine wasn't guessing. It was reporting total certainty.",
             "shots": [
               {
                 "id": "p4_oko_orbit",
@@ -3664,7 +3664,7 @@
                     },
                     {
                       "label": "TARGET ORIGIN",
-                      "value": "NORTH DAKOTA",
+                      "value": "MONTANA",
                       "detail": "Signal locked directly onto a known US Minuteman ICBM field.",
                       "year_or_time": "LOCKED"
                     }
@@ -4085,7 +4085,7 @@
           {
             "id": "p_b10",
             "kind": "broll_video",
-            "narration": "No missiles ever arrived. Days later, Soviet investigators traced the phantom attack to a bizarre cosmic alignment. <short pause> The Oko satellite had caught a rare reflection of high-altitude sunlight bouncing off tops of clouds over North Dakota—at the exact angle where its infrared sensors mistook reflected sunbeams for five rocket plumes.",
+            "narration": "No missiles ever arrived. Days later, Soviet investigators traced the phantom attack to a bizarre cosmic alignment. <short pause> The Oko satellite had caught a rare reflection of high-altitude sunlight bouncing off tops of clouds over Montana—at the exact angle where its infrared sensors mistook reflected sunbeams for five rocket plumes.",
             "shots": [
               {
                 "id": "p10_dawn_break",
@@ -4111,7 +4111,7 @@
                     {
                       "label": "SUNLIGHT ANGLE",
                       "value": "AUTUMN EQUINOX",
-                      "detail": "Rare alignment bounced bright high-altitude sunbeams off cloud tops over North Dakota."
+                      "detail": "Rare alignment bounced bright high-altitude sunbeams off cloud tops over Montana."
                     },
                     {
                       "label": "SENSOR ERROR",

@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from src.audio_mix import build_master_audio
+from src.bespoke import collect_bespoke_foley_events, has_bespoke_builder, render_bespoke_episode
 from src.episodes import HISTORY_PATH, LIBRARY_PATH, format_chapters, load_history, save_history, select_next_episode
 from src.media import BeatMedia, fetch_shot_media
 from src.renderer import render_documentary_video
@@ -23,6 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-gemini", action="store_true", help="Skip live Gemini script generation.")
     parser.add_argument("--no-media", action="store_true", help="Skip downloading media (plain/artifact frames).")
     parser.add_argument("--no-underscore", action="store_true", help="Disable dynamic background music score.")
+    parser.add_argument("--no-bespoke", action="store_true", help="Skip bespoke per-episode HyperFrames builder.")
     parser.add_argument("--privacy", default=os.getenv("PRIVACY_STATUS", "private"), help="private/unlisted/public.")
     parser.add_argument("--engine", default=os.getenv("TTS_ENGINE", "auto"), help="auto, gemini, kokoro, or edge.")
     parser.add_argument("--voice", default=os.getenv("TTS_VOICE", ""), help="Optional TTS voice override.")
@@ -105,9 +107,13 @@ def main() -> int:
     if total_duration > 900.0:
         raise RuntimeError(f"Generated video is {total_duration:.1f}s (>15 min safety cap).")
 
-    from src.renderer import collect_foley_events
+    use_bespoke = has_bespoke_builder(episode.episode_id) and not args.no_bespoke
+    if use_bespoke:
+        foley_events = collect_bespoke_foley_events(episode, timings)
+    else:
+        from src.renderer import collect_foley_events
 
-    foley_events = collect_foley_events(beats, timings)
+        foley_events = collect_foley_events(beats, timings)
     master_wav = work_dir / "master.wav"
     build_master_audio(
         timings,
@@ -119,14 +125,26 @@ def main() -> int:
     )
 
     video_path = out_dir / f"{episode.episode_id}.mp4"
-    render_documentary_video(
-        beats=beats,
-        beat_timings=timings,
-        shot_media_by_beat=shot_media_by_beat,
-        master_audio_wav=master_wav,
-        out_mp4=video_path,
-        work_dir=work_dir,
-    )
+    if use_bespoke:
+        print(f"[main] Using bespoke themed HyperFrames + GSAP scenes for '{episode.episode_id}'", flush=True)
+        render_bespoke_episode(
+            episode=episode,
+            beat_timings=timings,
+            shot_media_by_beat=shot_media_by_beat,
+            master_audio_wav=master_wav,
+            out_mp4=video_path,
+            work_dir=work_dir,
+            total_duration=total_duration,
+        )
+    else:
+        render_documentary_video(
+            beats=beats,
+            beat_timings=timings,
+            shot_media_by_beat=shot_media_by_beat,
+            master_audio_wav=master_wav,
+            out_mp4=video_path,
+            work_dir=work_dir,
+        )
     size_mb = video_path.stat().st_size / (1024 * 1024)
     avg_shot = total_duration / max(1, total_shots)
     print(f"[main] Rendered video: {video_path} ({size_mb:.2f} MB, avg {avg_shot:.1f}s/shot)", flush=True)
@@ -139,6 +157,7 @@ def main() -> int:
             kind="portrait",
             wiki_page=episode.thumbnail.wiki_page,
             direct_image_url=episode.thumbnail.direct_image_url,
+            ai_image_prompt=episode.thumbnail.ai_image_prompt,
             media_queries=episode.thumbnail.media_queries,
         )
         t_media = fetch_shot_media(thumb_shot, out_stem=media_dir / "thumb_hero", used_urls=set())
