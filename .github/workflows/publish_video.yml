@@ -35,6 +35,16 @@ on:
           - kokoro
           - edge
         default: ""
+      gemini_voice:
+        description: "Optional Gemini 3.8 TTS voice (e.g. Algenib, Charon, Schedar, Rasalgethi)"
+        required: false
+        type: string
+        default: ""
+      gemini_atempo:
+        description: "Optional Gemini TTS pitch-preserved tempo multiplier (e.g. 0.95 for ~153 WPM Algenib)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -129,6 +139,9 @@ jobs:
           TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'auto' }}
           TTS_VOICE: ${{ vars.TTS_VOICE || '' }}
           TTS_RATE: ${{ vars.TTS_RATE || '+4%' }}
+          GEMINI_TTS_VOICE: ${{ inputs.gemini_voice || vars.GEMINI_TTS_VOICE || 'Algenib' }}
+          GEMINI_TTS_ATEMPO: ${{ inputs.gemini_atempo || vars.GEMINI_TTS_ATEMPO || '0.95' }}
+          GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE || '' }}
           CONTAINS_SYNTHETIC_MEDIA: ${{ vars.CONTAINS_SYNTHETIC_MEDIA || 'false' }}
           UPLOAD_THUMBNAIL: ${{ vars.UPLOAD_THUMBNAIL || 'true' }}
           USE_GEMINI_SCRIPTS: ${{ vars.USE_GEMINI_SCRIPTS || 'false' }}

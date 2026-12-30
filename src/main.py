@@ -150,21 +150,30 @@ def main() -> int:
     print(f"[main] Rendered video: {video_path} ({size_mb:.2f} MB, avg {avg_shot:.1f}s/shot)", flush=True)
 
     thumb_path = out_dir / f"{episode.episode_id}_thumb.jpg"
-    thumb_hero: Path | None = None
-    if not args.no_media:
-        thumb_shot = Shot(
-            id="thumbnail_hero",
-            kind="portrait",
-            wiki_page=episode.thumbnail.wiki_page,
-            direct_image_url=episode.thumbnail.direct_image_url,
-            ai_image_prompt=episode.thumbnail.ai_image_prompt,
-            media_queries=episode.thumbnail.media_queries,
-        )
-        t_media = fetch_shot_media(thumb_shot, out_stem=media_dir / "thumb_hero", used_urls=set())
-        if t_media is not None and t_media.kind == "image":
-            thumb_hero = t_media.path
-    build_thumbnail(episode.thumbnail, hero_image_path=thumb_hero, out_jpg=thumb_path)
-    print(f"[main] Generated thumbnail: {thumb_path} ({thumb_path.stat().st_size // 1024} KB)", flush=True)
+    bespoke_thumb = Path("episodes/bespoke") / episode.episode_id / "thumbnail.jpg"
+    if bespoke_thumb.exists() and not args.no_bespoke:
+        import shutil
+
+        thumb_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(bespoke_thumb, thumb_path)
+        kb = thumb_path.stat().st_size // 1024
+        print(f"[main] Using bespoke episode thumbnail: {bespoke_thumb} ({kb} KB)", flush=True)
+    else:
+        thumb_hero: Path | None = None
+        if not args.no_media:
+            thumb_shot = Shot(
+                id="thumbnail_hero",
+                kind="portrait",
+                wiki_page=episode.thumbnail.wiki_page,
+                direct_image_url=episode.thumbnail.direct_image_url,
+                ai_image_prompt=episode.thumbnail.ai_image_prompt,
+                media_queries=episode.thumbnail.media_queries,
+            )
+            t_media = fetch_shot_media(thumb_shot, out_stem=media_dir / "thumb_hero", used_urls=set())
+            if t_media is not None and t_media.kind == "image":
+                thumb_hero = t_media.path
+        build_thumbnail(episode.thumbnail, hero_image_path=thumb_hero, out_jpg=thumb_path)
+        print(f"[main] Generated thumbnail: {thumb_path} ({thumb_path.stat().st_size // 1024} KB)", flush=True)
 
     chapters_text = format_chapters(timings)
     manifest_path = out_dir / f"{episode.episode_id}.json"

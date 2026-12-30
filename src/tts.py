@@ -266,11 +266,14 @@ def _synthesize_chunk_gemini(text: str, out_wav: Path, voice: str) -> None:
         raise RuntimeError("GEMINI_API_KEY not set")
     from google import genai
 
-    # Short constant prosody cue — avoids drift and drops the sleepy monotone from V1.
-    style = (
-        "Deeply human, emotional documentary narrator. Warm, intimate voice with natural breaths, "
-        "genuine wonder, quiet gravity on painful moments, and rising conviction on breakthroughs."
+    # Crisp, natural documentary delivery (no slow breathy whisper drag).
+    default_style = (
+        "Crisp, natural, engaging modern YouTube documentary narrator. "
+        "Conversational and grounded, speaking briskly with forward momentum. "
+        "Clean articulation, subtle tension, zero melodrama, zero breathy whispering, "
+        "and no slow dramatic pauses."
     )
+    style = os.getenv("GEMINI_TTS_STYLE", "").strip() or default_style
     client = genai.Client(
         api_key=api_key,
         http_options={
@@ -301,6 +304,33 @@ def _synthesize_chunk_gemini(text: str, out_wav: Path, voice: str) -> None:
     raw_wav = out_wav.with_name(out_wav.stem + "_graw.wav")
     raw_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
     _trim_and_resample(raw_wav, out_wav)
+    raw_atempo = os.getenv("GEMINI_TTS_ATEMPO", "").strip()
+    if raw_atempo:
+        try:
+            tempo = float(raw_atempo)
+        except ValueError:
+            tempo = 1.0
+        if 0.75 <= tempo <= 1.35 and abs(tempo - 1.0) >= 0.01:
+            paced_wav = out_wav.with_name(out_wav.stem + "_paced.wav")
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(out_wav),
+                    "-af",
+                    f"atempo={tempo:.4f}",
+                    "-ar",
+                    "48000",
+                    "-ac",
+                    "2",
+                    str(paced_wav),
+                ],
+                check=True,
+            )
+            paced_wav.replace(out_wav)
     raw_wav.unlink(missing_ok=True)
 
 

@@ -3362,7 +3362,7 @@
   {
     "episode_id": "petrov-1983-nuclear-false-alarm",
     "title": "The 5-Minute Mistake That Almost Ended Humanity (1983)",
-    "description": "At 12:14 AM on September 26, 1983, inside a secret concrete bunker south of Moscow, Soviet early-warning satellites reported five incoming American nuclear missiles. With 25 minutes before impact and 29 automated verification layers flashing highest reliability, one civilian-trained software engineer made a split-second call that violated every protocol in the room.",
+    "description": "At 12:14 AM on September 26, 1983, inside a secret concrete bunker south of Moscow, Soviet early-warning satellites reported five incoming American nuclear missiles. With 25 minutes before impact and 29 automated verification layers flashing highest reliability, one civilian-trained software engineer made a split-second call that violated every protocol in the room.\n\nArchival credits: Stanislav Petrov photo by Queery-54 (CC BY-SA 4.0). Minuteman III GT-245 launch footage courtesy of U.S. Space Force (Public Domain). 3D Earth maps powered by NASA Blue Marble & Natural Earth.",
     "tags": [
       "Stanislav Petrov",
       "Cold War history",
@@ -3387,6 +3387,22 @@
       {
         "name": "David E. Hoffman, The Dead Hand — Stanislav Petrov Account (2009)",
         "url": "https://www.bbc.com/news/world-europe-24280831"
+      },
+      {
+        "name": "U.S. Space Force — Minuteman III GT-245 Launch (Public Domain)",
+        "url": "https://commons.wikimedia.org/wiki/File:Minuteman_GT_245_Operational_Test_Launch_-_LF-10_Vandenberg_Space_Force_Base_CA_-_9_Feb_2023.webm"
+      },
+      {
+        "name": "Stanislav Petrov portrait — Queery-54 (CC BY-SA 4.0)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stanislaw-jewgrafowitsch-petrow-2016.jpg"
+      },
+      {
+        "name": "NORAD / USAF / CIA / KAL 007 Archives (Public Domain & CC0 via Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/Main_Page"
+      },
+      {
+        "name": "NASA Blue Marble & Natural Earth vector borders (Public Domain)",
+        "url": "https://www.naturalearthdata.com/"
       }
     ],
     "thumbnail": {

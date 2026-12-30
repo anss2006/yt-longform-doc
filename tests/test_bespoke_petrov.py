@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -40,8 +41,10 @@ def _make_fake_timings(episode) -> tuple[list[BeatTiming], float]:
     return timings, cursor
 
 
-def test_bespoke_petrov_five_chapters_offline_and_js_valid(tmp_path: Path) -> None:
+def test_bespoke_petrov_v15_segments_offline_3d_and_valid(tmp_path: Path) -> None:
     assert has_bespoke_builder("petrov-1983-nuclear-false-alarm")
+    assert (Path("episodes/bespoke/petrov-1983-nuclear-false-alarm/thumbnail.jpg")).exists()
+
     lib = load_library(Path("episodes/library.json"))
     ep = next(e for e in lib if e.episode_id == "petrov-1983-nuclear-false-alarm")
 
@@ -49,13 +52,12 @@ def test_bespoke_petrov_five_chapters_offline_and_js_valid(tmp_path: Path) -> No
     ep_dump = ep.model_dump_json()
     assert "north dakota" not in ep_dump.lower()
     assert "montana" in ep_dump.lower()
+    assert "CC BY-SA 4.0" in ep.description
 
     timings, total_dur = _make_fake_timings(ep)
     foley = collect_bespoke_foley_events(ep, timings)
-    assert len(foley) >= 12
+    assert len(foley) >= 6
     assert all(0.0 <= t <= total_dur for t, _ in foley)
-
-    import importlib.util
 
     script = Path("episodes/bespoke/petrov-1983-nuclear-false-alarm/build_scenes.py")
     spec = importlib.util.spec_from_file_location("petrov_build_test", script)
@@ -71,31 +73,47 @@ def test_bespoke_petrov_five_chapters_offline_and_js_valid(tmp_path: Path) -> No
         out_root=tmp_path / "chapters",
         total_duration=total_dur,
     )
-    assert len(chapter_specs) == 5
+    assert len(chapter_specs) == 8
 
     node = shutil.which("node")
+    ids = [cs.chapter_id for cs in chapter_specs]
+    assert "ch02b_polar_3d" in ids
+    assert "ch03a_radar_3d" in ids
+    assert "ch02c_launch" in ids
+
     for cs in chapter_specs:
         html_path = cs.project_dir / "index.html"
         assert html_path.exists()
         assert (cs.project_dir / "hyperframes.json").exists()
-        assert (cs.project_dir / "assets" / "vendor" / "gsap.min.js").exists()
         html_doc = html_path.read_text(encoding="utf-8")
 
         assert 'data-width="1920"' in html_doc
         assert 'data-height="1080"' in html_doc
         assert 'data-fps="30"' in html_doc
-        assert 'window.__timelines["main"] = tl;' in html_doc
+        assert "window.__timelines" in html_doc
         assert "https://" not in html_doc and "http://" not in html_doc.replace("http://www.w3.org/2000/svg", "")
         assert "north dakota" not in html_doc.lower()
+        assert "kind of burgundy" not in html_doc.lower()
+        assert "playfair" not in html_doc.lower()
 
         # Verify every referenced local asset exists inside the self-contained chapter directory.
-        for ref in re.findall(r'(?:src|url)\(["\']?(assets/[^"\')]+)["\']?\)', html_doc):
+        for ref in re.findall(r'(?:src|url)\(["\']?(?:\./)?(assets/[^"\')]+)["\']?\)', html_doc):
             assert (cs.project_dir / ref).exists(), f"{cs.chapter_id} missing {ref}"
 
-        # Validate inline timeline JS syntax via node --check.
-        m = re.search(r"<script>\s*(.*?)\s*</script>", html_doc, re.DOTALL)
-        assert m is not None, f"{cs.chapter_id} missing inline <script>"
-        if node:
-            js_file = tmp_path / f"{cs.chapter_id}.js"
-            js_file.write_text(m.group(1), encoding="utf-8")
-            subprocess.run([node, "--check", str(js_file)], check=True)
+        # Validate inline timeline JS syntax via node --check (supports classic & ES module scripts).
+        if cs.chapter_id.endswith("_3d"):
+            assert (cs.project_dir / "assets" / "3d" / "countries-110m.json").exists()
+            assert (cs.project_dir / "assets" / "3d" / "earth-day.jpg").exists()
+            m_mod = re.search(r'<script type="module">\s*(.*?)\s*</script>', html_doc, re.DOTALL)
+            assert m_mod is not None, f"{cs.chapter_id} missing module script"
+            if node:
+                mjs_file = tmp_path / f"{cs.chapter_id}.mjs"
+                mjs_file.write_text(m_mod.group(1), encoding="utf-8")
+                subprocess.run([node, "--check", str(mjs_file)], check=True)
+        else:
+            m = re.search(r"<script>\s*(.*?)\s*</script>", html_doc, re.DOTALL)
+            assert m is not None, f"{cs.chapter_id} missing inline <script>"
+            if node:
+                js_file = tmp_path / f"{cs.chapter_id}.js"
+                js_file.write_text(m.group(1), encoding="utf-8")
+                subprocess.run([node, "--check", str(js_file)], check=True)

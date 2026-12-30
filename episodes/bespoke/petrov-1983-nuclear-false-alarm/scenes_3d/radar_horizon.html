@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ground Radar Horizon Blindspot</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("./assets/fonts/ep6/BarlowCondensed-700.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("./assets/fonts/ep6/JetBrainsMono-400.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("./assets/fonts/ep6/JetBrainsMono-700.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { width: 1920px; height: 1080px; overflow: hidden; background: #03070b; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  .hud {
+    position: absolute; left: 72px; top: 60px; z-index: 10; pointer-events: none;
+    border-left: 3px solid #3ee68a; padding-left: 20px;
+  }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.22em; color: #3ee68a; }
+  .title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 56px; color: #eef3f8; text-transform: uppercase; margin-top: 4px; }
+  .status {
+    position: absolute; right: 72px; top: 60px; z-index: 10; text-align: right;
+    padding: 14px 24px; background: rgba(4, 14, 10, 0.84);
+    border: 1px solid rgba(62, 230, 138, 0.55); border-radius: 3px;
+  }
+  .s-lbl { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: 0.22em; color: rgba(62,230,138,0.82); }
+  .s-val { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 52px; color: #3ee68a; line-height: 1.0; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-duration="7.0" data-fps="30" data-width="1920" data-height="1080">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div class="hud">
+    <div class="kicker">OVER-THE-HORIZON VERIFICATION</div>
+    <div class="title">Ground Radar Sweep</div>
+  </div>
+  <div class="status">
+    <div class="s-lbl">CONFIRMED TARGETS</div>
+    <div class="s-val">0 CONTACTS</div>
+  </div>
+</div>
+<script src="./assets/3d/topojson-client.min.js"></script>
+<script type="module">
+import * as THREE from "./assets/3d/three.module.min.js";
+import { createRenderer, createStarfield, createEarthGroup, addCountryBorders, addGraticule, latLonToVec3 } from "./common_3d.js";
+
+const DUR = 7.0;
+const R = 2.0;
+const renderer = createRenderer(document.getElementById("gl"));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x03070b);
+const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.05, 120);
+
+const sunDir = new THREE.Vector3(2.2, 2.0, 2.2).normalize();
+scene.add(createStarfield(2000));
+const world = new THREE.Group();
+scene.add(world);
+const { group: earthGroup } = await createEarthGroup({ radius: R, sunDir, darkMode: true, withClouds: false });
+world.add(earthGroup);
+addGraticule(world, R + 0.004);
+await addCountryBorders(world, R + 0.008);
+
+const radarPos = latLonToVec3(60.2, 34.0, R + 0.015);
+const up = radarPos.clone().normalize();
+const markerPivot = new THREE.Group();
+markerPivot.position.copy(radarPos);
+markerPivot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+world.add(markerPivot);
+
+// Crisp phosphor crosshair beacon (replaces oversized dot).
+markerPivot.add(new THREE.Mesh(new THREE.CircleGeometry(0.016, 24), new THREE.MeshBasicMaterial({ color: 0x9bffc6 })));
+markerPivot.add(new THREE.Mesh(new THREE.RingGeometry(0.042, 0.048, 40), new THREE.MeshBasicMaterial({ color: 0x3ee68a, side: THREE.DoubleSide })));
+const chGeo = new THREE.BufferGeometry().setFromPoints([
+  new THREE.Vector3(-0.09, 0, 0.002), new THREE.Vector3(-0.052, 0, 0.002),
+  new THREE.Vector3(0.052, 0, 0.002), new THREE.Vector3(0.09, 0, 0.002),
+  new THREE.Vector3(0, -0.09, 0.002), new THREE.Vector3(0, -0.052, 0.002),
+  new THREE.Vector3(0, 0.052, 0.002), new THREE.Vector3(0, 0.09, 0.002),
+]);
+markerPivot.add(new THREE.LineSegments(chGeo, new THREE.LineBasicMaterial({ color: 0x3ee68a, transparent: true, opacity: 0.9 })));
+
+// Razor-thin concentric radar range rings.
+const rings = [];
+for (let i = 0; i < 4; i++) {
+  const rad = 0.22 + i * 0.20;
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(rad, rad + 0.005, 96),
+    new THREE.MeshBasicMaterial({ color: 0x3ee68a, transparent: true, opacity: 0.36 - i * 0.06, side: THREE.DoubleSide, depthWrite: false })
+  );
+  ring.position.z = 0.005;
+  markerPivot.add(ring);
+  rings.push(ring);
+}
+
+// Authentic CRT phosphor sweep shader (bright leading edge fading smoothly behind).
+const sweepDisk = new THREE.Mesh(
+  new THREE.CircleGeometry(0.92, 96),
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: { uAngle: { value: 0.0 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `
+      uniform float uAngle; varying vec2 vUv;
+      void main() {
+        float r = length(vUv);
+        if (r > 1.0) discard;
+        float a = atan(vUv.y, vUv.x);
+        float d = mod(uAngle - a + 6.2831853, 6.2831853);
+        float trail = exp(-d * 3.1) * (1.0 - smoothstep(0.92, 1.0, r));
+        float lead = smoothstep(0.035, 0.0, d) * (1.0 - smoothstep(0.96, 1.0, r));
+        vec3 col = vec3(0.24, 0.90, 0.54) * trail * 0.38 + vec3(0.75, 1.0, 0.85) * lead * 0.72;
+        gl_FragColor = vec4(col, clamp(trail * 0.45 + lead * 0.85, 0.0, 1.0));
+      }
+    `,
+  })
+);
+sweepDisk.position.z = 0.008;
+markerPivot.add(sweepDisk);
+
+function renderAt(t) {
+  const p = Math.max(0, Math.min(1, t / DUR));
+  sweepDisk.material.uniforms.uAngle.value = -t * 1.45 + 2.1;
+  rings.forEach((rg, i) => {
+    const wave = ((t * 0.55 + i * 0.25) % 1.0);
+    rg.scale.setScalar(0.75 + wave * 0.52);
+    rg.material.opacity = (1 - wave) * 0.42;
+  });
+  const camDir = latLonToVec3(61.0, 26.0 + p * 18.0, 1).normalize();
+  camera.position.copy(camDir.multiplyScalar(4.85));
+  camera.lookAt(up.clone().multiplyScalar(R * 0.80));
+  renderer.render(scene, camera);
+}
+
+renderAt(2.4);
+window.__timelines = {
+  main: {
+    duration: () => DUR,
+    seek: (t) => renderAt(t),
+    pause: () => {},
+    progress: (p) => renderAt(p * DUR),
+  },
+};
+window.__hfReady = true;
+</script>
+</body>
+</html>

@@ -1,5 +1,12 @@
 # Changelog
 
+## [V15] — Per-Episode Unique Identity, Real 3D WebGL, Archival Footage & Algenib 153 WPM (Episode 6 Rebuild)
+- **Retired global *Kind of Burgundy* / amber-left thumbnail template** after Run #19 (`Pm1-Lnd6p4g`) user review flagged template repetition, crude SVG maps/satellite, and slow `147 WPM` `Orus` voice.
+- **Unique Episode 6 theme (`petrov-1983-nuclear-false-alarm`):** Orbital slate, cold steel, phosphor green (`#3EE68A`), ice-blue atmosphere, alert red; offline OFL fonts `Barlow Condensed` / `Space Grotesk` / `JetBrains Mono` (`assets/fonts/ep6/`); custom `Option D` thumbnail (`episodes/bespoke/petrov-1983-nuclear-false-alarm/thumbnail.jpg`).
+- **Real 3D WebGL + Real Footage + PD Archives:** Two standalone Three.js WebGL segments (`ch02b_polar_3d`, `ch03a_radar_3d`) powered by NASA Blue Marble / Night Lights + Natural Earth borders (`assets/3d/`); real U.S. Space Force PD Minuteman III `GT-245` launch clip (`<video>` owned by HyperFrames); 13 verified PD/CC0/CC BY-SA archival photos (incl. `Stanislav Petrov 2016` CC BY-SA 4.0 credited in description); and 11 cohesive 35mm / NASA IMAX plates (`assets/ep6_media/`).
+- **Narration & Auditions (`src/tts.py`, `.github/workflows/voice_audition.yml`):** Replaced slow breathy TTS style with crisp conversational documentary cue + pitch-preserved `GEMINI_TTS_ATEMPO`. Selected **`Algenib` at `0.95×` (`~153 WPM`)**.
+- **Per-episode thumbnail hook (`src/main.py`):** Copies `episodes/bespoke/<episode_id>/thumbnail.jpg` verbatim when present.
+
 ## [V8] — Card-Free Cinema Motion, Glitch-Free Audio, 1:1 Matched Visuals & Episode 4 (`agent-garbo-dday-deception`)
 - **Scrapped all AI-slop CSS cards, Polaroids, pushpins, and progress bars** in `src/motion.py`, replacing them with full-bleed Lemmino/Aperture cinema sequences, stark centered serif kinetic counters, and full-bleed declassified cables.
 - **Eliminated blank opening seconds** in `src/renderer.py` by pre-seeding `last_good_image` from `beat_media` before Shot 1 renders.

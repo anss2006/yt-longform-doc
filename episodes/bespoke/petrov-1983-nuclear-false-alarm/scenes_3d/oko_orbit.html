@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Oko US-K Early Warning Satellite</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("./assets/fonts/ep6/BarlowCondensed-700.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("./assets/fonts/ep6/JetBrainsMono-400.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("./assets/fonts/ep6/JetBrainsMono-700.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { width: 1920px; height: 1080px; overflow: hidden; background: #010307; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  .hud {
+    position: absolute; left: 72px; top: 62px; z-index: 10; pointer-events: none;
+    border-left: 3px solid #3ee68a; padding-left: 20px;
+  }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.22em; color: #3ee68a; text-transform: uppercase; }
+  .title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 58px; color: #eef3f8; letter-spacing: 0.03em; line-height: 0.98; margin-top: 6px; text-transform: uppercase; }
+  .spec {
+    position: absolute; right: 72px; top: 66px; z-index: 10; text-align: right;
+    font-family: "JetBrains Mono", monospace; font-size: 15px; line-height: 1.75;
+    color: rgba(214,228,242,0.72); letter-spacing: 0.14em;
+  }
+  .spec b { color: #eef3f8; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-duration="8.0" data-fps="30" data-width="1920" data-height="1080">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div class="hud">
+    <div class="kicker">MOLNIYA HIGH-ELLIPTICAL ORBIT · 1983</div>
+    <div class="title">Soviet Oko US-K</div>
+  </div>
+  <div class="spec">
+    <div>APOGEE &nbsp;<b>40,000 KM</b></div>
+    <div>SENSOR &nbsp;<b>IR TELESCOPE</b></div>
+    <div>TARGET &nbsp;<b>MALMSTROM, MT</b></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from "./assets/3d/three.module.min.js";
+import { createRenderer, createStarfield, createEarthGroup } from "./common_3d.js";
+
+function createOrbitalEnvMap(renderer) {
+  // Build an HDR-style orbital reflection environment (blazing sun key, blue Earth bounce below, dark space above).
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x04070d);
+  const earthHem = new THREE.Mesh(
+    new THREE.SphereGeometry(20, 32, 16, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48),
+    new THREE.MeshBasicMaterial({ color: 0x3f88d8, side: THREE.BackSide })
+  );
+  envScene.add(earthHem);
+  const atmosBand = new THREE.Mesh(
+    new THREE.TorusGeometry(19.5, 1.4, 8, 48),
+    new THREE.MeshBasicMaterial({ color: 0x8cc9ff })
+  );
+  atmosBand.rotation.x = Math.PI / 2;
+  atmosBand.position.y = -0.6;
+  envScene.add(atmosBand);
+  const sunPatch = new THREE.Mesh(
+    new THREE.SphereGeometry(3.2, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xfff3d4 })
+  );
+  sunPatch.position.set(14, 7, 10);
+  envScene.add(sunPatch);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const rt = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return rt.texture;
+}
+
+function makeKaptonMaps(size = 512) {
+  const cCol = document.createElement("canvas");
+  const cNrm = document.createElement("canvas");
+  const cRgh = document.createElement("canvas");
+  cCol.width = cNrm.width = cRgh.width = size;
+  cCol.height = cNrm.height = cRgh.height = size;
+  const ctxC = cCol.getContext("2d");
+  const ctxN = cNrm.getContext("2d");
+  const ctxR = cRgh.getContext("2d");
+
+  const hmap = new Float32Array(size * size);
+  let s = 198301;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  // Faceted crinkle heightfield (sharp creases like real multilayer Kapton insulation).
+  const pts = Array.from({ length: 140 }, () => [rnd() * size, rnd() * size, rnd()]);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      let d1 = 1e9, d2 = 1e9, v1 = 0;
+      for (let i = 0; i < pts.length; i++) {
+        let dx = Math.abs(x - pts[i][0]); if (dx > size * 0.5) dx = size - dx;
+        let dy = Math.abs(y - pts[i][1]); if (dy > size * 0.5) dy = size - dy;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < d1) { d2 = d1; d1 = d; v1 = pts[i][2]; }
+        else if (d < d2) { d2 = d; }
+      }
+      const ridge = Math.min(1, (d2 - d1) / 14.0);
+      hmap[y * size + x] = ridge * 0.72 + v1 * 0.28;
+    }
+  }
+  const colImg = ctxC.createImageData(size, size);
+  const nrmImg = ctxN.createImageData(size, size);
+  const rghImg = ctxR.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const idx = y * size + x;
+      const h = hmap[idx];
+      const hx = hmap[y * size + ((x + 1) % size)] - hmap[y * size + ((x + size - 1) % size)];
+      const hy = hmap[((y + 1) % size) * size + x] - hmap[((y + size - 1) % size) * size + x];
+      const p = idx * 4;
+      // Rich metallic Kapton amber-gold base (never muddy brown).
+      colImg.data[p] = Math.min(255, Math.round(196 + h * 46));
+      colImg.data[p + 1] = Math.min(255, Math.round(142 + h * 48));
+      colImg.data[p + 2] = Math.min(255, Math.round(40 + h * 34));
+      colImg.data[p + 3] = 255;
+      // Tangent normal map from sharp crease gradient.
+      const nx = -hx * 7.5, ny = -hy * 7.5, nz = 1.0;
+      const nl = Math.hypot(nx, ny, nz);
+      nrmImg.data[p] = Math.round((nx / nl * 0.5 + 0.5) * 255);
+      nrmImg.data[p + 1] = Math.round((ny / nl * 0.5 + 0.5) * 255);
+      nrmImg.data[p + 2] = Math.round((nz / nl * 0.5 + 0.5) * 255);
+      nrmImg.data[p + 3] = 255;
+      const rg = Math.max(28, Math.min(130, Math.round(52 + (1 - h) * 68)));
+      rghImg.data[p] = rghImg.data[p + 1] = rghImg.data[p + 2] = rg;
+      rghImg.data[p + 3] = 255;
+    }
+  }
+  ctxC.putImageData(colImg, 0, 0);
+  ctxN.putImageData(nrmImg, 0, 0);
+  ctxR.putImageData(rghImg, 0, 0);
+  const tCol = new THREE.CanvasTexture(cCol); tCol.colorSpace = THREE.SRGBColorSpace;
+  const tNrm = new THREE.CanvasTexture(cNrm);
+  const tRgh = new THREE.CanvasTexture(cRgh);
+  [tCol, tNrm, tRgh].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 1.5); t.anisotropy = 4; });
+  return { tCol, tNrm, tRgh };
+}
+
+function makeSolarMaps() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 256;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 512, 256);
+  g.addColorStop(0, "#0b2248"); g.addColorStop(0.5, "#153d7a"); g.addColorStop(1, "#091b38");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 256);
+  for (let x = 0; x <= 512; x += 32) {
+    ctx.strokeStyle = "rgba(182,214,255,0.68)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
+  }
+  for (let y = 0; y <= 256; y += 64) {
+    ctx.strokeStyle = "rgba(210,230,255,0.52)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(220,238,255,0.22)"; ctx.lineWidth = 1;
+  for (let y = 12; y < 256; y += 12) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  return tex;
+}
+
+function makeCarbonMatte() {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#181d24"; ctx.fillRect(0, 0, 256, 256);
+  ctx.strokeStyle = "rgba(255,255,255,0.05)";
+  for (let y = 0; y < 256; y += 8) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
+  ctx.strokeStyle = "rgba(0,0,0,0.25)";
+  for (let x = 0; x < 256; x += 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function buildRealisticOko() {
+  const sat = new THREE.Group();
+  const { tCol, tNrm, tRgh } = makeKaptonMaps(256);
+  const solarTex = makeSolarMaps();
+  const carbonTex = makeCarbonMatte();
+
+  const kapton = new THREE.MeshStandardMaterial({
+    map: tCol, normalMap: tNrm, normalScale: new THREE.Vector2(1.6, 1.6),
+    roughnessMap: tRgh, metalness: 0.96, roughness: 0.28, envMapIntensity: 1.85,
+  });
+  const alloy = new THREE.MeshStandardMaterial({
+    color: 0xc2cbd4, metalness: 0.88, roughness: 0.26, envMapIntensity: 1.4,
+  });
+  const gunmetal = new THREE.MeshStandardMaterial({
+    map: carbonTex, color: 0x3b434d, metalness: 0.72, roughness: 0.42, envMapIntensity: 1.1,
+  });
+  const carbonBaffle = new THREE.MeshStandardMaterial({
+    map: carbonTex, color: 0x161a20, metalness: 0.35, roughness: 0.65, side: THREE.DoubleSide,
+  });
+  const solar = new THREE.MeshStandardMaterial({
+    map: solarTex, metalness: 0.82, roughness: 0.16, envMapIntensity: 1.65,
+  });
+
+  // Main multi-faceted avionics bus wrapped in crinkled Kapton MLI + bevel end plates.
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.21, 0.42, 16), kapton);
+  bus.rotation.x = Math.PI / 2;
+  sat.add(bus);
+  [-0.215, 0.215].forEach((z, i) => {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(i ? 0.186 : 0.212, i ? 0.186 : 0.212, 0.02, 24), gunmetal);
+    cap.rotation.x = Math.PI / 2; cap.position.z = z; sat.add(cap);
+  });
+  // Precision machined bolt flanges (subtle, thin — no chunky chrome pipes!).
+  [-0.19, 0.0, 0.19].forEach((z, i) => {
+    const r = i === 0 ? 0.213 : (i === 1 ? 0.200 : 0.189);
+    const fl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.016, 32), gunmetal);
+    fl.rotation.x = Math.PI / 2; fl.position.z = z; sat.add(fl);
+  });
+
+  // Long matte-black IR telescope barrel + tapered thermal sun-shade baffle hood.
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 0.56, 36), gunmetal);
+  barrel.rotation.x = Math.PI / 2; barrel.position.z = 0.49; sat.add(barrel);
+  [0.28, 0.44, 0.60, 0.74].forEach((z, i) => {
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(0.146 - i * 0.01, 0.005, 8, 36), alloy);
+    rib.position.z = z; sat.add(rib);
+  });
+  // Angled scarf-cut anti-glare thermal hood (authentic US-K silhouette!).
+  const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.112, 0.34, 36, 1, true), carbonBaffle);
+  hood.rotation.x = Math.PI / 2; hood.position.z = 0.94; sat.add(hood);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.006, 10, 40), alloy);
+  lip.position.z = 1.11; sat.add(lip);
+  // Germanium infrared mirror recessed deep inside baffle.
+  const lens = new THREE.Mesh(
+    new THREE.CircleGeometry(0.104, 32),
+    new THREE.MeshStandardMaterial({ color: 0x0a1729, metalness: 0.98, roughness: 0.05, envMapIntensity: 2.2 })
+  );
+  lens.position.z = 0.78; sat.add(lens);
+
+  // Twin articulated solar wings with delicate lattice yoke trusses.
+  [-1, 1].forEach((side) => {
+    const wing = new THREE.Group();
+    const strutGeo = new THREE.CylinderGeometry(0.0055, 0.0055, 0.24, 6);
+    strutGeo.rotateZ(Math.PI / 2);
+    [-0.08, 0.08].forEach((dz) => {
+      const st = new THREE.Mesh(strutGeo, alloy);
+      st.position.set(side * 0.28, 0, dz - 0.02); wing.add(st);
+    });
+    for (let s = 0; s < 3; s++) {
+      const pw = 0.32, ph = 0.34;
+      const x = side * (0.48 + s * 0.345);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.012, 0.010, ph + 0.012), gunmetal);
+      const cell = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.013, ph), solar);
+      frame.position.set(x, 0, -0.02); cell.position.set(x, 0, -0.02);
+      wing.add(frame, cell);
+    }
+    wing.rotation.x = 0.36;
+    sat.add(wing);
+  });
+
+  // High-gain S-band parabolic dish on tripod feed struts.
+  const dishPts = [];
+  for (let i = 0; i <= 12; i++) { const r = (i / 12) * 0.14; dishPts.push(new THREE.Vector2(r, r * r * 3.2)); }
+  const dishGrp = new THREE.Group();
+  const dish = new THREE.Mesh(new THREE.LatheGeometry(dishPts, 32), alloy);
+  dish.material.side = THREE.DoubleSide;
+  dishGrp.add(dish);
+  const feedTip = new THREE.Vector3(0, 0.14, 0);
+  [0, 2.094, 4.188].forEach((a) => {
+    const base = new THREE.Vector3(Math.cos(a) * 0.11, 0.04, Math.sin(a) * 0.11);
+    const dir = new THREE.Vector3().subVectors(feedTip, base);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, dir.length(), 6), gunmetal);
+    leg.position.copy(base).addScaledVector(dir, 0.5);
+    leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    dishGrp.add(leg);
+  });
+  const feed = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.013, 0.028, 12), kapton);
+  feed.position.copy(feedTip); dishGrp.add(feed);
+  dishGrp.position.set(0, 0.25, -0.06);
+  dishGrp.rotation.x = -0.52;
+  sat.add(dishGrp);
+
+  // Star-tracker optical baffle cylinders + side telemetry boom.
+  [-1, 1].forEach((side) => {
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.032, 0.09, 14), gunmetal);
+    tr.position.set(side * 0.16, 0.15, 0.16);
+    tr.rotation.set(-0.6, 0, -side * 0.45);
+    sat.add(tr);
+  });
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.55, 6), alloy);
+  boom.position.set(0, -0.34, -0.10); boom.rotation.x = 0.28; sat.add(boom);
+
+  return sat;
+}
+
+function makeFlareSprite() {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(128, 128, 2, 128, 128, 126);
+  g.addColorStop(0.0, "rgba(255,252,240,1.0)");
+  g.addColorStop(0.14, "rgba(180,220,255,0.68)");
+  g.addColorStop(0.42, "rgba(76,163,255,0.18)");
+  g.addColorStop(1.0, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Sprite(new THREE.SpriteMaterial({ map: t, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+}
+
+const DUR = 8.0;
+const renderer = createRenderer(document.getElementById("gl"));
+renderer.toneMappingExposure = 1.24;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010307);
+scene.environment = createOrbitalEnvMap(renderer);
+const camera = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.05, 140);
+
+const sunDir = new THREE.Vector3(3.6, 1.35, 1.4).normalize();
+const sunKey = new THREE.DirectionalLight(0xfff5e4, 4.6);
+sunKey.position.copy(sunDir).multiplyScalar(16);
+scene.add(sunKey);
+const earthBounce = new THREE.DirectionalLight(0x5daeff, 1.65);
+earthBounce.position.set(-2.5, -5.0, 2.0);
+scene.add(earthBounce);
+scene.add(new THREE.AmbientLight(0x162438, 0.45));
+scene.add(createStarfield(3400));
+
+const { group: earthGroup, clouds } = await createEarthGroup({ radius: 3.15, sunDir, darkMode: false, withClouds: true });
+earthGroup.rotation.set(0.75, 1.05, -0.22);
+earthGroup.position.set(0.1, -3.28, -2.55);
+scene.add(earthGroup);
+
+const sat = buildRealisticOko();
+sat.scale.setScalar(0.95);
+scene.add(sat);
+
+// Grazing atmospheric sunrise flare right off Earth's curved blue horizon.
+const flare = makeFlareSprite();
+flare.position.set(2.35, -0.28, -3.15);
+flare.scale.set(2.6, 1.85, 1.0);
+scene.add(flare);
+
+const targetWorld = new THREE.Vector3(-0.75, -1.25, -1.95);
+function renderAt(t) {
+  const p = Math.max(0, Math.min(1, t / DUR));
+  const eased = p * p * (3 - 2 * p);
+  sat.position.set(-0.35 + eased * 0.55, 0.46 - eased * 0.08, -0.10 + eased * 0.12);
+  sat.lookAt(targetWorld);
+  sat.rotateZ(-0.28 + eased * 0.06);
+  if (clouds) clouds.rotation.y = t * 0.008;
+  earthGroup.rotation.y = 1.02 + t * 0.009;
+  // Sweeping heroic low-angle 3/4 orbit showcasing Kapton foil reflections, telescope baffle, and blue limb.
+  camera.position.set(0.88 - eased * 0.32, 0.16 + eased * 0.12, 1.72 - eased * 0.18);
+  camera.lookAt(sat.position.x - 0.18, sat.position.y - 0.16, sat.position.z - 0.12);
+  renderer.render(scene, camera);
+}
+
+renderAt(3.2);
+window.__timelines = {
+  main: {
+    duration: () => DUR,
+    seek: (t) => renderAt(t),
+    pause: () => {},
+    progress: (p) => renderAt(p * DUR),
+  },
+};
+window.__hfReady = true;
+</script>
+</body>
+</html>
