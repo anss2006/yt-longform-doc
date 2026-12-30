@@ -211,4 +211,5 @@ Human- and AI-readable log of architectural choices, design constraints, and not
 - **Historical accuracy fix (`episodes/library.json`):** Corrected `"North Dakota"` → `"Montana"` (`Malmstrom AFB, MT`) in Episode 6.
 - **Workflow headroom (`.github/workflows/publish_video.yml`):** Bumped `timeout-minutes` `35 → 45` for 5-chapter `1920×1080` renders.
 - **Tests & Visual QA:** Added `tests/test_bespoke_petrov.py` (`28/28` pytest + `ruff` clean + `node --check`) and inspected real `hyperframes@0.10.82 snapshot` frames across all 5 chapters (fixing dial centering, relay conduit `z-index`, clock bezel ticks/pill, and sunlight diagram label spacing).
+- **Run #19 (`52842470551`, commit `71d9403`, upload `Pm1-Lnd6p4g`, private):** `completed:success` in `19m 34s` (`4.89 min` / `293.25s`, `74.92 MB`, `avg 5.87s/shot`, **`gemini-3.8-flash-tts:Orus`**, `74 KB` FLUX `thumb_hero.jpg` uploaded). All 5 chapters rendered cleanly on first try (`workers=2`): `ch1` `30.93 MB`, `ch2` `19.25 MB`, `ch3` `21.49 MB`, `ch4` `14.63 MB`, `ch5` `11.12 MB`. Zero errors, zero fallbacks; caches `coreplane-flux-52842470551` and `hyperframes-v0.10.82-Linux` saved.
 
