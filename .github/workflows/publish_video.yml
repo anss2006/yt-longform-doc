@@ -90,7 +90,9 @@ jobs:
           path: |
             ~/.npm
             ~/.cache/hyperframes
-          key: hyperframes-v0.10.81-${{ runner.os }}
+          key: hyperframes-v0.10.82-${{ runner.os }}
+          restore-keys: |
+            hyperframes-
 
       - name: Cache Cloudflare FLUX generated frames by prompt hash
         uses: actions/cache@v4
@@ -103,11 +105,11 @@ jobs:
       - name: Ensure Playwright Chromium for HTML motion graphics
         run: playwright install chromium
 
-      - name: Install HyperFrames CLI 0.10.81 and browser
+      - name: Install HyperFrames CLI 0.10.82 and browser
         env:
           HYPERFRAMES_NO_TELEMETRY: "1"
         run: |
-          npm install -g --no-audit --no-fund hyperframes@0.10.81
+          npm install -g --no-audit --no-fund hyperframes@0.10.82
           hyperframes browser ensure
 
       - name: Render and publish documentary
