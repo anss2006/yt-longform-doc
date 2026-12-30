@@ -1,0 +1,52 @@
+name: Audition Gemini TTS Voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: "Comma-separated voice names (default: Charon,Schedar,Rasalgethi,Algenib)"
+        required: false
+        type: string
+        default: ""
+      style:
+        description: "Optional style instruction override"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install google-genai
+        run: pip install --quiet "google-genai>=2.25.0"
+
+      - name: Generate voice audition clips
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUDITION_VOICES: ${{ inputs.voices }}
+          AUDITION_STYLE: ${{ inputs.style }}
+        run: python -u scripts/audition_voices.py
+
+      - name: Upload audition artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-audition-${{ github.run_id }}
+          path: output/audition/*
+          retention-days: 3
