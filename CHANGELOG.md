@@ -6,6 +6,7 @@
 - **Real 3D WebGL + Real Footage + PD Archives:** Two standalone Three.js WebGL segments (`ch02b_polar_3d`, `ch03a_radar_3d`) powered by NASA Blue Marble / Night Lights + Natural Earth borders (`assets/3d/`); real U.S. Space Force PD Minuteman III `GT-245` launch clip (`<video>` owned by HyperFrames); 13 verified PD/CC0/CC BY-SA archival photos (incl. `Stanislav Petrov 2016` CC BY-SA 4.0 credited in description); and 11 cohesive 35mm / NASA IMAX plates (`assets/ep6_media/`).
 - **Narration & Auditions (`src/tts.py`, `.github/workflows/voice_audition.yml`):** Replaced slow breathy TTS style with crisp conversational documentary cue + pitch-preserved `GEMINI_TTS_ATEMPO`. Selected **`Algenib` at `0.95×` (`~153 WPM`)**.
 - **Per-episode thumbnail hook (`src/main.py`):** Copies `episodes/bespoke/<episode_id>/thumbnail.jpg` verbatim when present.
+- **Run #20 (`52861273305`, upload `SQNb8fLQGyk`, private):** `completed:success`, `4.38 min` (`262.8s`), `91.17 MB`, `Algenib` (`atempo=0.95`), `131 KB` bespoke `Option D` thumbnail, all 8 segments rendered first try at `workers=2`.
 
 ## [V8] — Card-Free Cinema Motion, Glitch-Free Audio, 1:1 Matched Visuals & Episode 4 (`agent-garbo-dday-deception`)
 - **Scrapped all AI-slop CSS cards, Polaroids, pushpins, and progress bars** in `src/motion.py`, replacing them with full-bleed Lemmino/Aperture cinema sequences, stark centered serif kinetic counters, and full-bleed declassified cables.
