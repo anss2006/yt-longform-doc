@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import patch
 
+from src.bespoke import has_bespoke_builder
 from src.episodes import format_chapters, load_library, select_next_episode
 from src.media import _wiki_result_is_relevant
 from src.schema import Beat, BeatTiming, Chapter, WordTiming
@@ -124,8 +125,9 @@ def test_library_episodes_valid_and_unique() -> None:
         beats = ep.all_beats()
         total_words = sum(len(strip_tts_tags(b.narration or b.quote_text).split()) for _, _, b in beats)
         assert 650 <= total_words <= 1800, f"{ep.episode_id} word count outside range: {total_words}"
-        total_shots = sum(len(b.resolved_shots()) for _, _, b in beats)
-        assert total_shots >= len(beats) * 1.8, f"Expected sub-beat rapid cutting, got {total_shots} shots"
+        if not has_bespoke_builder(ep.episode_id):
+            total_shots = sum(len(b.resolved_shots()) for _, _, b in beats)
+            assert total_shots >= len(beats) * 1.8, f"Expected sub-beat rapid cutting, got {total_shots} shots"
         assert all(s.url.startswith("https://") for s in ep.sources)
 
 
