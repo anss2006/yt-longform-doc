@@ -166,5 +166,18 @@
     "thumbnail_uploaded": true,
     "sources_count": 7,
     "uploaded_at_utc": "2026-12-30T23:50:32.601908+00:00"
+  },
+  {
+    "video_id": "uu59jj083pM",
+    "url": "https://www.youtube.com/watch?v=uu59jj083pM",
+    "episode_id": "petrov-1983-nuclear-false-alarm",
+    "title": "The 5-Minute Mistake That Almost Ended Humanity (1983)",
+    "voice": "gemini-3.8-flash-tts:Algenib",
+    "duration_sec": 265.91,
+    "avg_shot_sec": 5.32,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 7,
+    "uploaded_at_utc": "2026-12-31T00:19:32.579730+00:00"
   }
 ]
