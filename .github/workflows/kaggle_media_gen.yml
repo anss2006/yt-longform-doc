@@ -1,0 +1,58 @@
+name: Generate Media on Kaggle GPU
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode ID under episodes/bespoke/<episode_id>/kaggle_jobs.json"
+        required: true
+        type: string
+      task:
+        description: "Generation task to run on Kaggle GPU"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - flux_plates
+          - i2v_clips
+          - both
+
+jobs:
+  kaggle-gpu-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: pip install -q kaggle
+
+      - name: Configure Kaggle credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p ~/.kaggle
+          python3 -c 'import json, os, pathlib; pathlib.Path.home().joinpath(".kaggle/kaggle.json").write_text(json.dumps({"username": os.environ["KAGGLE_USERNAME"], "key": os.environ["KAGGLE_KEY"]}))'
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Run Kaggle GPU media worker
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          python3 scripts/kaggle_worker.py \
+            --episode-id "${{ github.event.inputs.episode_id }}" \
+            --task "${{ github.event.inputs.task }}" \
+            --out-dir out/kaggle_media
+
+      - name: Upload generated plates and clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-media-${{ github.event.inputs.episode_id }}
+          path: out/kaggle_media/${{ github.event.inputs.episode_id }}
+          retention-days: 30
