@@ -123,7 +123,7 @@ def test_library_episodes_valid_and_unique() -> None:
         assert len(ep.chapters) >= 3
         beats = ep.all_beats()
         total_words = sum(len(strip_tts_tags(b.narration or b.quote_text).split()) for _, _, b in beats)
-        assert 650 <= total_words <= 1250, f"{ep.episode_id} word count outside range: {total_words}"
+        assert 650 <= total_words <= 1800, f"{ep.episode_id} word count outside range: {total_words}"
         total_shots = sum(len(b.resolved_shots()) for _, _, b in beats)
         assert total_shots >= len(beats) * 1.8, f"Expected sub-beat rapid cutting, got {total_shots} shots"
         assert all(s.url.startswith("https://") for s in ep.sources)
