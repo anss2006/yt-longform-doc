@@ -4377,5 +4377,378 @@
         "id": "p_ch5"
       }
     ]
-  }
+  },
+  {
+  "episode_id": "silicon-valley-1995-ten-to-million",
+  "title": "Could You Turn $10 Into $1,000,000 in 1995 Silicon Valley?",
+  "description": "You wake up in Palo Alto in June 1995 with one crisp $10 bill and 30 years of future knowledge—until a coffee shop cashier spots 'Series 2026' on your cash and drops your starting net worth to $0. Here is the historically accurate step-by-step path from $0 and no ID to $1,040,000 before the March 2000 dot-com crash.",
+  "tags": [
+    "silicon valley 1995",
+    "dot com bubble",
+    "time travel finance",
+    "turn 10 into 1 million",
+    "netscape ipo 1995",
+    "amazon ipo 1997",
+    "history documentary",
+    "coreplane"
+  ],
+  "category_id": "27",
+  "contains_synthetic_media": true,
+  "sources": [
+    {
+      "name": "NSF / Network Solutions Domain Fee History (Sept 14, 1995)",
+      "url": "https://en.wikipedia.org/wiki/Network_Solutions"
+    },
+    {
+      "name": "Netscape IPO (August 9, 1995)",
+      "url": "https://en.wikipedia.org/wiki/Netscape"
+    },
+    {
+      "name": "Amazon IPO (May 15, 1997)",
+      "url": "https://en.wikipedia.org/wiki/History_of_Amazon"
+    },
+    {
+      "name": "Dot-Com Bubble & Nasdaq Peak (March 10, 2000)",
+      "url": "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    }
+  ],
+  "thumbnail": {
+    "headline": "$10 TO $1M",
+    "subline": "SILICON VALLEY 1995",
+    "ai_image_prompt": "2D editorial cartoon illustration, hand-inked charcoal outlines, matte gouache risograph grain, young man in electric cobalt-blue 1990s bomber jacket with amber collar looking shocked holding a green paper bill on a sunny 1995 Palo Alto street with beige CRT monitor glow, strictly no text, no letters, no numbers",
+    "media_queries": [
+      "silicon valley 1995 palo alto"
+    ],
+    "focus_x_pct": 0.35
+  },
+  "chapters": [
+    {
+      "id": "sv_ch1",
+      "title": "Trap #1: The Worthless $10 Bill",
+      "mood": "tension",
+      "beats": [
+        {
+          "id": "sv_b1",
+          "kind": "broll_video",
+          "narration": "You wake up on a warm Tuesday morning in June 1995, standing on University Avenue in Palo Alto, California. In your pocket: one crisp ten-dollar bill. In your head: thirty years of future knowledge. You know Amazon is about to take over retail. You know Google doesn't even have a name yet. Turning ten dollars into a million should be easy.",
+          "shots": [
+            {
+              "id": "sv_b1_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Sunny 1995 University Avenue Palo Alto California editorial cartoon illustration",
+              "media_queries": ["palo alto 1995"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b2",
+          "kind": "broll_video",
+          "narration": "Except you haven't even made it five minutes, and your plan is already dead. You walk into a corner coffee shop to grab a seventy-five-cent drip coffee and break your ten into change. You slide the bill across the oak counter. The barista picks it up. He doesn't open the register. He squints through his wire-frame glasses, holds the bill up to the ceiling lamp, and flips it over.",
+          "shots": [
+            {
+              "id": "sv_b2_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 Palo Alto coffee shop interior editorial cartoon illustration",
+              "media_queries": ["vintage coffee shop"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b3",
+          "kind": "broll_video",
+          "narration": "Your ten-dollar bill has a giant off-center portrait of Alexander Hamilton, metallic color-shifting ink, and right there in the corner: Series 2026. To a cashier in 1995, you just handed him Monopoly money from thirty-one years in the future. He slides it right back across the wood. Nice try, kid. Your net worth didn't start at ten dollars. It just dropped to zero.",
+          "shots": [
+            {
+              "id": "sv_b3_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Shocked young man in cobalt bomber jacket editorial cartoon illustration",
+              "media_queries": ["vintage cash register"],
+              "motion": "pull_out"
+            }
+          ]
+        },
+        {
+          "id": "sv_b4",
+          "kind": "broll_video",
+          "narration": "And it gets worse. Check your other pockets. No 1995 driver's license. No Social Security number in any government database. No credit history. No bank account. You can't walk into Netscape and get hired as a coder. You can't open a Charles Schwab brokerage account. You are legally a ghost in the richest zip code on Earth—and you need cash before sunset.",
+          "shots": [
+            {
+              "id": "sv_b4_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Closed 1995 bank entrance door editorial cartoon illustration",
+              "media_queries": ["palo alto sunset"],
+              "motion": "pull_out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv_ch2",
+      "title": "Survival Cash: The Sunnyvale Hardware Flip",
+      "mood": "build",
+      "beats": [
+        {
+          "id": "sv_b5",
+          "kind": "broll_video",
+          "narration": "Forget Wall Street. When you have zero dollars and zero ID in 1995 Silicon Valley, there is only one place where cash changes hands with no paperwork: weekend garage sales and the Foothill Electronics Flea Market in Los Altos Hills. First, you need seed money—fifty bucks. You walk down Alma Street and offer to clear overgrown yards and haul old boxes out of garages for twenty dollars cash. Two driveways later, your hands are blistered, your jacket smells like eucalyptus, and your net worth ticks up to forty dollars.",
+          "shots": [
+            {
+              "id": "sv_b5_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 Palo Alto driveway yard work editorial cartoon illustration",
+              "media_queries": ["california suburb"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b6",
+          "kind": "broll_video",
+          "narration": "Saturday morning, six AM. You walk into the Foothill Electronics Flea Market—the legendary open-air swap meet where HP engineers dump boxes of surplus gear out of station wagon trunks. Most buyers are hunting for ham radios and oscilloscopes. You're looking for one specific thing: 72-pin EDO SIMM RAM sticks and Sound Blaster 16 cards. In June 1995, RAM is brutally expensive—a single four-megabyte stick retails at Fry's Electronics for nearly a hundred and forty dollars. Windows 95 launches in two months, and every PC owner in the Bay Area is scrambling to upgrade.",
+          "shots": [
+            {
+              "id": "sv_b6_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 outdoor electronics flea market editorial cartoon illustration",
+              "media_queries": ["vintage electronics"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b7",
+          "kind": "broll_video",
+          "narration": "You spot a dusty cardboard box labeled Old PC Junk, five dollars each. Inside: three four-megabyte SIMM sticks pulled from a decommissioned office 486, plus an intact Sound Blaster card. You buy all four for twenty dollars. You walk across town to a busy bulletin board near Fry's Electronics in Sunnyvale and post handwritten index cards: four megabyte RAM, ninety dollars cash, tested. By Sunday night, three local college kids hand you crisp, authentic 1995 twenties. After food and bus fare, your net worth hits four hundred and twenty dollars. You are officially in the game.",
+          "shots": [
+            {
+              "id": "sv_b7_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Cardboard box of vintage 1995 RAM sticks editorial cartoon illustration",
+              "media_queries": ["computer ram 1995"],
+              "motion": "pull_out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv_ch3",
+      "title": "Trap #2: Why You Can't Just Buy Amazon",
+      "mood": "tension",
+      "beats": [
+        {
+          "id": "sv_b8",
+          "kind": "broll_video",
+          "narration": "Right now, every viewer is yelling the same thing at the screen: Just buy Amazon! Buy Google! Buy Apple! Slow down. Let's check the calendar. It is July 1995. Amazon literally just opened its online bookstore this month—from Jeff Bezos's garage in Bellevue. It won't go public for another two years. Google? Larry Page and Sergey Brin haven't even met at Stanford yet.",
+          "shots": [
+            {
+              "id": "sv_b8_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 suburban garage bookstore desk editorial cartoon illustration",
+              "media_queries": ["1995 garage computer"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b9",
+          "kind": "broll_video",
+          "narration": "Apple is public, trading around eleven dollars a share—except Apple is currently bleeding cash and headed toward near-bankruptcy in 1997 before Steve Jobs returns. Buying it today ties up your money for years. And besides—even if you wanted to buy a single share of anything, no broker on Earth will touch you without a Social Security number. To reach a million, you don't need stocks yet. You need a cash machine that pays this week and uses knowledge nobody else in 1995 has.",
+          "shots": [
+            {
+              "id": "sv_b9_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 Palo Alto library beige desktop computer editorial cartoon illustration",
+              "media_queries": ["vintage library computer"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b10",
+          "kind": "broll_video",
+          "narration": "You walk into the Palo Alto Main Library, sit down at a humming beige desktop connected to a T1 line, and open Notepad. In mid-1995, almost zero local businesses in Silicon Valley have a website—even though every business owner is hearing the word Internet on the evening news and panicking that they're being left behind. You write a clean, 40-line HTML 2.0 page with a business's phone number, hours, and a scanned photo—and you pitch local dentists, auto shops, and realtors on El Camino Real. Three hundred dollars cash. Your business is live on the World Wide Web by Friday. In 1995, agencies are quoting five thousand dollars for that exact page. You close nine clients in three weeks. Your net worth jumps to three thousand one hundred dollars.",
+          "shots": [
+            {
+              "id": "sv_b10_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 El Camino Real California local shops editorial cartoon illustration",
+              "media_queries": ["1995 strip mall"],
+              "motion": "pull_out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv_ch4",
+      "title": "The 90-Day Free .com Window",
+      "mood": "build",
+      "beats": [
+        {
+          "id": "sv_b11",
+          "kind": "broll_video",
+          "narration": "Now comes the single most asymmetric loophole of the entire 1990s—and you have less than ninety days before it closes forever. In the summer of 1995, a single company called Network Solutions controls dot-com domain registrations under a National Science Foundation contract. And until September 14, 1995, registering a dot-com domain is completely free. Not cheap. Zero dollars. After September 14th, they introduce a hundred-dollar fee for two years. Right now, the entire dictionary is sitting wide open.",
+          "shots": [
+            {
+              "id": "sv_b11_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 telecom server room blinking LEDs editorial cartoon illustration",
+              "media_queries": ["vintage server room"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b12",
+          "kind": "broll_video",
+          "narration": "You don't touch trademarked names like microsoft dot com or nike dot com—lawsuits will bury you later. Instead, you register ultra-clean generic category names that venture-backed startups are about to spend millions fighting over: loans dot com, hotels dot com, insurance dot com, auto dot com, jobs dot com. You rent a cheap PO Box in Mountain View, list a prepaid voicemail line, and register forty prime generic dot-com names before the September deadline hits.",
+          "shots": [
+            {
+              "id": "sv_b12_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 California post office brass PO boxes editorial cartoon illustration",
+              "media_queries": ["vintage post office boxes"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b13",
+          "kind": "broll_video",
+          "narration": "Six months pass. By early 1996, Sand Hill Road venture capital firms are writing million-dollar checks to dot-com founders every week—and those founders are discovering that every clean dot-com name is already taken. Your voicemail starts ringing. You don't even hold out for the million-dollar payouts of 1999—you need liquid capital now. You quietly broker just four of your secondary domains to funded Bay Area startups for ten to fifteen thousand dollars each. By spring 1996, your stack of authentic 1990s cash—and your first real business escrow—crosses forty-eight thousand dollars.",
+          "shots": [
+            {
+              "id": "sv_b13_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 Sand Hill Road venture capital offices editorial cartoon illustration",
+              "media_queries": ["menlo park offices"],
+              "motion": "push_in"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv_ch5",
+      "title": "The Netscape Shockwave & The Identity Key",
+      "mood": "resolve",
+      "beats": [
+        {
+          "id": "sv_b14",
+          "kind": "broll_video",
+          "narration": "Back on August 9, 1995, something happened that changed Silicon Valley forever. Netscape went public at twenty-eight dollars a share, opened at seventy-one, and hit seventy-five before lunch. The dot-com gold rush is officially underway. And now that you have nearly fifty thousand dollars, the Identity Wall is the only thing stopping you from compounding into seven figures.",
+          "shots": [
+            {
+              "id": "sv_b14_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 stock exchange trading floor editorial cartoon illustration",
+              "media_queries": ["1995 stock exchange"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b15",
+          "kind": "broll_video",
+          "narration": "You still can't open a personal brokerage account. So you solve it the exact way Silicon Valley solves every bottleneck: you find a co-founder. You walk into a crowded coffee shop near Stanford's Gates Computer Science Building and find a broke, sharp grad student who actually has a Social Security number, a US passport, and a clean tax record. You offer a dead-simple California LLC partnership: you put up forty-eight thousand dollars of seed capital and make the investment calls; your partner handles legal incorporation, banking, and brokerage execution—and keeps twenty percent of the profits.",
+          "shots": [
+            {
+              "id": "sv_b15_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1995 Stanford coffee shop two founders notebook editorial cartoon illustration",
+              "media_queries": ["stanford campus"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b16",
+          "kind": "broll_video",
+          "narration": "Suddenly, you have a corporate EIN, a Silicon Valley Bank business account, and a live Charles Schwab institutional desk. April 12, 1996: Yahoo goes public. You put half your capital into Yahoo and Dell—the quiet hardware monster compounding like a rocket ship throughout 1996 and 1997. By May 1997, Dell alone has more than quadrupled, and your LLC's brokerage screen crosses two hundred and forty thousand dollars. Your cobalt bomber jacket gets swapped for a crisp charcoal blazer.",
+          "shots": [
+            {
+              "id": "sv_b16_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Confident young founder in 1990s charcoal blazer editorial cartoon illustration",
+              "media_queries": ["1990s office"],
+              "motion": "pull_out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv_ch6",
+      "title": "The Dot-Com Multiplier & The March 2000 Exit Trap",
+      "mood": "calm",
+      "beats": [
+        {
+          "id": "sv_b17",
+          "kind": "broll_video",
+          "narration": "May 15, 1997. The moment you've been waiting two years for: Amazon dot com goes public at eighteen dollars a share. You don't gamble on pets dot com or obscure vaporware. You split your two hundred and forty thousand across the three undisputed titans of the late-90s run: Amazon, Cisco Systems, and Dell.",
+          "shots": [
+            {
+              "id": "sv_b17_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1999 beige CRT monitor green stock chart editorial cartoon illustration",
+              "media_queries": ["1999 stock chart"],
+              "motion": "push_in"
+            }
+          ]
+        },
+        {
+          "id": "sv_b18",
+          "kind": "broll_video",
+          "narration": "Over the next thirty months, the Nasdaq goes completely vertical. Amazon splits two-for-one, then three-for-one, then two-for-one again. A single share from the 1997 IPO explodes more than fifty-fold by late 1999. By December 1999, your partnership account hits one point three million dollars. After your partner's twenty-percent cut, your personal net worth crosses one million and forty thousand dollars.",
+          "shots": [
+            {
+              "id": "sv_b18_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "1999 business magazine newsstand editorial cartoon illustration",
+              "media_queries": ["1999 magazine"],
+              "motion": "pan_right"
+            }
+          ]
+        },
+        {
+          "id": "sv_b19",
+          "kind": "broll_video",
+          "narration": "And here is the final trap—the one that destroys almost every real millionaire of 1999. Every magazine cover says the boom will never end. Your broker begs you to hold into the new millennium. If you get greedy and stay in past March 10, 2000, the Nasdaq crashes seventy-eight percent—and wipes out your entire fortune. You don't wait for March. On December 28, 1999, you pick up the phone, sell every share to cash, and lock the proceeds into US Treasury bills. You started with a counterfeit bill from the future and zero dollars to your name. Four and a half years later, you're a millionaire—and this time, the cash is real.",
+          "shots": [
+            {
+              "id": "sv_b19_s1",
+              "kind": "broll_video",
+              "fraction": 1.0,
+              "ai_image_prompt": "Calm founder holding classic office telephone overlooking Palo Alto palms editorial cartoon illustration",
+              "media_queries": ["palo alto sunset"],
+              "motion": "pull_out"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 ]
