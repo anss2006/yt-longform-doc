@@ -73,13 +73,16 @@ def test_bespoke_petrov_v15_segments_offline_3d_and_valid(tmp_path: Path) -> Non
         out_root=tmp_path / "chapters",
         total_duration=total_dur,
     )
-    assert len(chapter_specs) == 8
+    assert len(chapter_specs) == 10
 
     node = shutil.which("node")
     ids = [cs.chapter_id for cs in chapter_specs]
     assert "ch02b_polar_3d" in ids
     assert "ch03a_radar_3d" in ids
-    assert "ch02c_launch" in ids
+    assert "ch02c_strike" in ids
+    for cs in chapter_specs:
+        if cs.chapter_id.endswith("_3d"):
+            assert cs.duration_s <= 9.0, f"{cs.chapter_id} too long: {cs.duration_s:.1f}s"
 
     for cs in chapter_specs:
         html_path = cs.project_dir / "index.html"

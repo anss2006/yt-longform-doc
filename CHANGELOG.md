@@ -7,6 +7,7 @@
 - **Narration & Auditions (`src/tts.py`, `.github/workflows/voice_audition.yml`):** Replaced slow breathy TTS style with crisp conversational documentary cue + pitch-preserved `GEMINI_TTS_ATEMPO`. Selected **`Algenib` at `0.95×` (`~153 WPM`)**.
 - **Per-episode thumbnail hook (`src/main.py`):** Copies `episodes/bespoke/<episode_id>/thumbnail.jpg` verbatim when present.
 - **Run #20 (`52861273305`, upload `SQNb8fLQGyk`, private):** `completed:success`, `4.38 min` (`262.8s`), `91.17 MB`, `Algenib` (`atempo=0.95`), `131 KB` bespoke `Option D` thumbnail, all 8 segments rendered first try at `workers=2`.
+- **V15.1 Rapid-Cut Edit:** Doubled visual pace from `32` → **`68` cuts (`~3.86s` avg/cut)** across 10 segments; capped `ch02b_polar_3d` at **`8.5s`** (faster 1→5 launches) and `ch03a_radar_3d` at **`8.0s`** (brisker CRT sweep), followed immediately by real Minuteman III launch footage and tight macro cuts.
 
 ## [V8] — Card-Free Cinema Motion, Glitch-Free Audio, 1:1 Matched Visuals & Episode 4 (`agent-garbo-dday-deception`)
 - **Scrapped all AI-slop CSS cards, Polaroids, pushpins, and progress bars** in `src/motion.py`, replacing them with full-bleed Lemmino/Aperture cinema sequences, stark centered serif kinetic counters, and full-bleed declassified cables.
