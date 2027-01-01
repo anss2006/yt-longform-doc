@@ -1,0 +1,40 @@
+{
+  "style_suffix": "museum archival documentary visual, high contrast, crisp detail, zero watermark",
+  "plates": [
+    {
+      "id": "bg_eye_diagram",
+      "prompt": "Authentic 17th-century monochrome black ink copperplate anatomical optics diagram of a human eye in cross-section showing light rays, lens, retina, and concentric geometric circles, drawn on warm aged cream parchment paper",
+      "seed": 1665
+    },
+    {
+      "id": "bg_prism",
+      "prompt": "Minimalist editorial documentary studio photograph of an antique heavy triangular crystal glass prism resting on a dark matte charcoal slate surface, a single thin beam of warm white light entering from the left and refracting into a subtle muted rainbow spectrum, dramatic chiaroscuro rim lighting, subtle film grain",
+      "seed": 1666
+    },
+    {
+      "id": "bg_manuscript",
+      "prompt": "Authentic 17th-century museum scan of aged cream rag-paper manuscript pages spread open flat, covered in crisp sepia-black ink geometric diagrams of elliptical planetary orbits, triangles, concentric circles, and optical refraction lines, subtle paper grain and foxing",
+      "seed": 1687
+    },
+    {
+      "id": "cut_newton",
+      "prompt": "High-contrast 18th-century monochrome black and white copperplate steel-engraving bust portrait of Sir Isaac Newton with long wavy shoulder-length hair and intense piercing gaze, crisp vintage crosshatching, isolated cleanly on a pure solid pitch-black background, centered head and shoulders with generous margin, no frame",
+      "seed": 1689
+    },
+    {
+      "id": "cut_alchemy",
+      "prompt": "High-contrast 17th-century monochrome black and white copperplate engraving of an antique alchemical glass alembic retort flask beside a brass balance scale, crisp museum etching linework, isolated cleanly on a pure solid pitch-black background, centered with generous margin",
+      "seed": 1675
+    },
+    {
+      "id": "cut_coins",
+      "prompt": "High-contrast 18th-century monochrome black and white copperplate steel engraving of three antique hammered and milled silver coins beside an antique brass magnifying glass, crisp museum crosshatching, isolated cleanly on a pure solid pitch-black background, centered with generous margin",
+      "seed": 1696
+    },
+    {
+      "id": "cut_apple",
+      "prompt": "High-contrast 17th-century monochrome black and white copperplate botanical engraving of a single heritage apple hanging from a short twig with two leaves, crisp vintage ink crosshatching, isolated cleanly on a pure solid pitch-black background, centered with generous margin",
+      "seed": 1667
+    }
+  ]
+}
