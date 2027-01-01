@@ -16,16 +16,16 @@ def run_flux_or_sdxl_plates(jobs: list[dict], style_suffix: str, base_seed: int 
     import torch
     from diffusers import AutoPipelineForText2Image
 
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.float16 if device == "cuda" else torch.float32
     model_id = os.environ.get("COREPLANE_IMG_MODEL", "stabilityai/sdxl-turbo")
     steps = int(os.environ.get("COREPLANE_IMG_STEPS", "4"))
     pipe = AutoPipelineForText2Image.from_pretrained(
         model_id,
-        torch_dtype=torch.float16,
-        variant="fp16",
+        torch_dtype=dtype,
+        variant="fp16" if device == "cuda" else None,
     )
-    pipe = pipe.to("cuda")
-    if hasattr(pipe, "upcast_vae"):
-        pipe.upcast_vae()
+    pipe = pipe.to(device)
 
     plates_dir = OUT_DIR / "plates"
     plates_dir.mkdir(parents=True, exist_ok=True)
@@ -33,7 +33,7 @@ def run_flux_or_sdxl_plates(jobs: list[dict], style_suffix: str, base_seed: int 
     for idx, job in enumerate(jobs):
         shot_id = job["id"]
         prompt = f"{job['prompt'].strip()}, {style_suffix}, strictly no text, no letters, no words, no labels"
-        gen = torch.Generator(device="cuda").manual_seed(int(job.get("seed", base_seed + idx)))
+        gen = torch.Generator(device=device).manual_seed(int(job.get("seed", base_seed + idx)))
         image = pipe(
             prompt=prompt,
             num_inference_steps=steps,
