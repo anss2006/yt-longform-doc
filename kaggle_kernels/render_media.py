@@ -23,7 +23,9 @@ def run_flux_or_sdxl_plates(jobs: list[dict], style_suffix: str, base_seed: int 
         torch_dtype=torch.float16,
         variant="fp16",
     )
-    pipe.enable_model_cpu_offload()
+    pipe = pipe.to("cuda")
+    if hasattr(pipe, "upcast_vae"):
+        pipe.upcast_vae()
 
     plates_dir = OUT_DIR / "plates"
     plates_dir.mkdir(parents=True, exist_ok=True)
