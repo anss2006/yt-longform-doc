@@ -1,0 +1,245 @@
+{
+  "style_suffix": "cinematic documentary still, moody chiaroscuro lighting, subtle 35mm film grain, rich shadow detail, editorial photography, zero watermark",
+  "plates": [
+    {
+      "id": "p01_bodkin_eye",
+      "prompt": "Authentic 17th-century monochrome sepia ink copperplate anatomical optics diagram of a human eye in cross-section showing light rays, cornea, lens, and concentric optical circles on warm aged cream parchment paper",
+      "seed": 1665
+    },
+    {
+      "id": "p02_quill_notebook",
+      "prompt": "Close-up chiaroscuro documentary shot of a white goose-feather quill pen sketching geometric circles in an open 1665 leather-bound notebook on a dark oak desk by warm candlelight",
+      "seed": 1666
+    },
+    {
+      "id": "p03_cambridge_manuscript",
+      "prompt": "Authentic museum overhead scan of open 17th-century cream rag-paper manuscript pages filled with sepia ink geometric sketches, triangles, and optical refraction diagrams, subtle paper foxing",
+      "seed": 1667
+    },
+    {
+      "id": "p04_sun_mirror",
+      "prompt": "Dark 17th-century wooden study where a round antique brass hand mirror catches a blinding shaft of golden sunlight cutting through floating dust particles",
+      "seed": 1668
+    },
+    {
+      "id": "p05_dark_room",
+      "prompt": "Pitch-dark 17th-century wooden shuttered English bedchamber with a single razor-thin vertical sliver of daylight cutting across worn oak floorboards, eerie solitude",
+      "seed": 1669
+    },
+    {
+      "id": "p06_orbital_spacecraft",
+      "prompt": "Cinematic deep-space view of a sleek metallic satellite orbiting above Earth's curved glowing blue atmosphere horizon against deep black cosmos",
+      "seed": 1670
+    },
+    {
+      "id": "p07_archive_papers",
+      "prompt": "Moody overhead documentary shot of scattered aged 17th-century parchment sheets, crimson wax seals, and antique brass drafting dividers on a dark mahogany table",
+      "seed": 1671
+    },
+    {
+      "id": "p08_newton_portrait",
+      "prompt": "Dramatic high-contrast 18th-century oil painting portrait of Sir Isaac Newton with long wavy shoulder-length hair and intense piercing gaze, warm chiaroscuro rim light against a deep matte charcoal background",
+      "seed": 1672
+    },
+    {
+      "id": "p09_trinity_courtyard",
+      "prompt": "Atmospheric blue-hour twilight view of Trinity College Cambridge historic gothic stone courtyard with a single warm candlelit study window glowing in mist",
+      "seed": 1673
+    },
+    {
+      "id": "p10_midnight_study",
+      "prompt": "Solitary 17th-century scholar's wooden desk piled high with leather-bound tomes, rolled parchments, and melting tallow candles at midnight, dramatic shadow",
+      "seed": 1674
+    },
+    {
+      "id": "p11_euclid_geometry",
+      "prompt": "Macro editorial photograph of antique brass drafting compass calipers resting on vintage parchment geometric triangles and intersecting circles under warm lamplight",
+      "seed": 1675
+    },
+    {
+      "id": "p12_untouched_supper",
+      "prompt": "An untouched antique pewter supper plate with bread sitting on the wooden floor outside a heavy closed oak study door in a dim candlelit college corridor",
+      "seed": 1676
+    },
+    {
+      "id": "p13_empty_dining_hall",
+      "prompt": "Long empty 17th-century oak college dining hall with tall arched gothic windows and cold blue twilight shadows stretching across empty wooden benches",
+      "seed": 1677
+    },
+    {
+      "id": "p14_solitary_figure",
+      "prompt": "Silhouetted 17th-century scholar in a long dark wool coat standing alone beside a tall leaded-glass window looking out into rain and dusk",
+      "seed": 1678
+    },
+    {
+      "id": "p15_diary_ink",
+      "prompt": "Close-up of a weathered leather-bound 17th-century personal diary open beside a cut-glass inkwell and a single flickering candle flame in darkness",
+      "seed": 1679
+    },
+    {
+      "id": "p16_clockwork_gears",
+      "prompt": "Dramatic macro photograph of intricate antique brass clockwork gears, springs, and escapement wheels gleaming in moody dark chiaroscuro lighting",
+      "seed": 1680
+    },
+    {
+      "id": "p17_plague_london",
+      "prompt": "Fog-shrouded 1665 English cobblestone street at dusk, shuttered half-timbered houses, empty misty lane, ominous quiet atmosphere",
+      "seed": 1681
+    },
+    {
+      "id": "p18_woolsthorpe_manor",
+      "prompt": "Atmospheric misty autumn morning shot of a 17th-century English limestone country farmhouse surrounded by bare orchard trees and rolling green hills",
+      "seed": 1682
+    },
+    {
+      "id": "p19_calculus_parchment",
+      "prompt": "Macro shot of sepia ink mathematical curves, tangent lines, and geometric spirals drawn on aged cream rag paper under warm flickering candlelight",
+      "seed": 1683
+    },
+    {
+      "id": "p20_prism_shutter",
+      "prompt": "A single crisp narrow beam of white sunlight piercing a tiny round hole in a closed dark wooden window shutter into a shadowy 17th-century room",
+      "seed": 1684
+    },
+    {
+      "id": "p21_prism_spectrum",
+      "prompt": "Editorial studio macro photograph of an antique triangular crystal glass prism on dark matte slate splitting a sharp white light beam into a vivid muted rainbow spectrum",
+      "seed": 1685
+    },
+    {
+      "id": "p22_moon_orbit",
+      "prompt": "Moody telescopic photograph of a luminous full moon suspended in a deep indigo night sky with thin drifting silver clouds",
+      "seed": 1686
+    },
+    {
+      "id": "p23_locked_drawer",
+      "prompt": "Heavy antique oak desk drawer pulled slightly ajar in shadow revealing tied bundles of yellowing 17th-century scientific manuscripts and twine",
+      "seed": 1687
+    },
+    {
+      "id": "p24_principia_book",
+      "prompt": "Thick leather-bound 1687 antique scientific book resting open on a dark library table with dramatic side lighting and floating dust motes",
+      "seed": 1688
+    },
+    {
+      "id": "p25_locked_chest",
+      "prompt": "Heavy iron-bound 18th-century wooden trunk standing in a dimly lit attic archive, lid cracked open revealing packed stacks of aged parchment manuscripts",
+      "seed": 1689
+    },
+    {
+      "id": "p26_hidden_manuscripts",
+      "prompt": "Towering stacks of yellowed 17th-century hand-sewn paper folios tied with faded crimson ribbon inside a shadowy stone archive vault",
+      "seed": 1690
+    },
+    {
+      "id": "p27_alchemy_lab",
+      "prompt": "Dark atmospheric 17th-century alchemical workshop filled with hand-blown glass alembics, retort flasks, clay crucibles, and tarnished copper tubing",
+      "seed": 1691
+    },
+    {
+      "id": "p28_brick_furnace",
+      "prompt": "Glowing red-orange coal embers burning inside an antique brick alchemical furnace at night, dramatic chiaroscuro sparks and warm smoke",
+      "seed": 1692
+    },
+    {
+      "id": "p29_mercury_flask",
+      "prompt": "Macro studio photograph of shimmering liquid silver mercury swirling inside an antique hand-blown glass flask on a charred dark wooden workbench",
+      "seed": 1693
+    },
+    {
+      "id": "p30_prophecy_scroll",
+      "prompt": "Ancient weathered parchment scroll with dramatic geometric astronomical wheels and concentric timeline rings illuminated by warm golden candlelight",
+      "seed": 1694
+    },
+    {
+      "id": "p31_keynes_auction",
+      "prompt": "Vintage 1930s London auction house table with antique leather manuscript portfolios, polished wooden gavel, and dramatic overhead spotlight in moody sepia monochrome",
+      "seed": 1695
+    },
+    {
+      "id": "p32_armillary_sphere",
+      "prompt": "Ornate antique brass armillary sphere and celestial globe gleaming softly inside a dark 18th-century observatory room",
+      "seed": 1696
+    },
+    {
+      "id": "p33_tower_london",
+      "prompt": "Fog-drenched medieval stone battlements of the Tower of London at night beside the dark Thames river, dramatic moody historical atmosphere",
+      "seed": 1697
+    },
+    {
+      "id": "p34_clipped_coins",
+      "prompt": "Macro editorial photograph of antique hammered silver coins with clipped uneven edges beside a brass magnifying glass on dark matte slate",
+      "seed": 1698
+    },
+    {
+      "id": "p35_mint_furnace",
+      "prompt": "Heavy iron coin-stamping screw press and glowing molten silver crucible inside a shadowy 17th-century royal mint workshop",
+      "seed": 1699
+    },
+    {
+      "id": "p36_london_tavern",
+      "prompt": "Dim smoky 17th-century London tavern interior with dark wooden booths, pewter tankards, and flickering iron oil lanterns in deep shadow",
+      "seed": 1700
+    },
+    {
+      "id": "p37_interrogation_table",
+      "prompt": "Stark rough wooden interrogation table with a single burning candle, wax-sealed deposition documents, and heavy iron prison keys in a stone cell",
+      "seed": 1701
+    },
+    {
+      "id": "p38_newgate_alley",
+      "prompt": "Rain-slicked 1699 London cobblestone alleyway at midnight lit by a single iron street lantern glowing through thick cold fog",
+      "seed": 1702
+    },
+    {
+      "id": "p39_leibniz_portrait",
+      "prompt": "Moody 18th-century chiaroscuro oil portrait painting of a European Baroque philosopher mathematician with dark curled wig and lace cravat against a deep dark background",
+      "seed": 1703
+    },
+    {
+      "id": "p40_wax_seal_dossier",
+      "prompt": "Close-up of an official 1712 folded parchment report stamped with a deep crimson wax seal beside a quill pen on dark polished mahogany",
+      "seed": 1704
+    },
+    {
+      "id": "p41_orchard_apple",
+      "prompt": "Cinematic moody English autumn orchard with a single deep red heritage apple hanging on a gnarled mossy branch in warm late-afternoon light",
+      "seed": 1705
+    },
+    {
+      "id": "p42_falling_apple",
+      "prompt": "Dramatic editorial photograph of a single red heritage apple suspended mid-air falling through a shaft of golden sunlight against a dark misty orchard",
+      "seed": 1706
+    },
+    {
+      "id": "p43_tea_garden",
+      "prompt": "Quiet 18th-century English country garden under ancient apple trees with antique white porcelain teacups on a weathered oak table in soft dusk light",
+      "seed": 1707
+    },
+    {
+      "id": "p44_newton_elder",
+      "prompt": "Dignified chiaroscuro oil portrait of an elderly silver-haired 18th-century scientist in a dark velvet coat looking intently forward, warm rim lighting",
+      "seed": 1708
+    },
+    {
+      "id": "p45_prism_starlight",
+      "prompt": "Dramatic studio composition of a triangular crystal glass prism refracting crisp beams of golden and crimson light against a deep velvet-black background",
+      "seed": 1709
+    },
+    {
+      "id": "p46_bridge_engineering",
+      "prompt": "Moody architectural twilight photograph of a monumental steel suspension bridge spanning dark water with glowing cables against a deep dusk sky",
+      "seed": 1710
+    },
+    {
+      "id": "p47_rocket_launch",
+      "prompt": "Cinematic long-exposure night photograph of a bright golden rocket launch exhaust arc curving upward into a deep star-filled sky",
+      "seed": 1711
+    },
+    {
+      "id": "p48_cosmos_finale",
+      "prompt": "Sweeping deep-space documentary shot of subtle glowing starfields and cosmic nebula dust against matte black space, quiet cinematic awe",
+      "seed": 1712
+    }
+  ]
+}
