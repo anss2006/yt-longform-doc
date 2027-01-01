@@ -1,6 +1,6 @@
 ---
 name: antislop
-description: Anti-Slop design and animation quality filter for documentary visuals, Remotion compositions, and web UI—blocks generic AI defaults and enforces intentional typography, palette, pacing, and evidence-backed content. Upstream source: miqdadbadjuber/anti-slop.
+description: "Anti-Slop design and animation quality filter for documentary visuals, Remotion compositions, and web UI—blocks generic AI defaults and enforces intentional typography, palette, pacing, and evidence-backed content. Upstream source: miqdadbadjuber/anti-slop."
 ---
 
 # Anti-Slop Visual & Animation Quality Filter
