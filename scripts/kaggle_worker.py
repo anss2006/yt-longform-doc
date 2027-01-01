@@ -69,7 +69,8 @@ def stage_kernel_bundle(
         "try:\n"
         "    import diffusers  # noqa: F401\n"
         "except ImportError:\n"
-        "    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'diffusers', 'transformers', 'accelerate', 'safetensors', 'imageio-ffmpeg'], check=True)\n"
+        "    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'diffusers', "
+        "'transformers', 'accelerate', 'safetensors', 'imageio-ffmpeg'], check=True)\n"
         f"Path('/kaggle/working/kaggle_jobs.json').write_text({manifest_json!r}, encoding='utf-8')\n\n"
         + renderer_body
     )
