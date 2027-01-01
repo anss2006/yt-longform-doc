@@ -31,8 +31,14 @@ def build_kernel_metadata(username: str, slug: str, title: str) -> dict:
 
 
 def _run_kaggle(args: list[str]) -> str:
-    proc = subprocess.run(["kaggle", *args], capture_output=True, text=True, check=True)
-    return (proc.stdout or "") + "\n" + (proc.stderr or "")
+    proc = subprocess.run(["kaggle", *args], capture_output=True, text=True)
+    out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+    if proc.returncode != 0:
+        print(f"[kaggle_worker] command failed ({proc.returncode}): kaggle {' '.join(args)}", flush=True)
+        if out:
+            print(out, flush=True)
+        raise subprocess.CalledProcessError(proc.returncode, proc.args, output=proc.stdout, stderr=proc.stderr)
+    return out
 
 
 def stage_kernel_bundle(
@@ -43,7 +49,7 @@ def stage_kernel_bundle(
     renderer_script: Path,
 ) -> Path:
     work_dir.mkdir(parents=True, exist_ok=True)
-    meta = build_kernel_metadata(username=username, slug=slug, title=f"Coreplane {slug}")
+    meta = build_kernel_metadata(username=username, slug=slug, title=slug.replace("-", " ").title())
     (work_dir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     manifest_json = json.dumps(manifest, ensure_ascii=False)
