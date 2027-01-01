@@ -3,8 +3,8 @@ from __future__ import annotations
 import html
 import json
 import sys
-from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 _EP_DIR = Path(__file__).resolve().parent
 if str(_EP_DIR) not in sys.path:
@@ -22,8 +22,7 @@ from scene_assets import (
 )
 
 
-@dataclass(frozen=True)
-class CutSpec:
+class CutSpec(NamedTuple):
     cut_id: str
     plate: str
     beat_idx: int
@@ -61,7 +60,7 @@ CHAPTER_CUTS: list[list[CutSpec]] = [
         CutSpec("c1_6", "p06_orbital_spacecraft", 2, None, 0.0, "pan_left"),
         CutSpec("c1_7", "p07_archive_papers", 2, "deeper you dig", 0.42, "push_in"),
         CutSpec(
-            "c1_8", "p08_newton_portrait", 2, "Nothing about", 0.68, "push_in",
+            "c1_8", "p44_newton_elder", 2, "Nothing about", 0.68, "push_in",
             hero=(
                 "COREPLANE DOCUMENTARY",
                 "NOTHING ABOUT<br>ISAAC NEWTON<br><span class='red-txt'>FEELS NORMAL</span>",
