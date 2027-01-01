@@ -205,5 +205,18 @@
     "thumbnail_uploaded": true,
     "sources_count": 4,
     "uploaded_at_utc": "2027-01-01T15:57:16.332502+00:00"
+  },
+  {
+    "video_id": "WaV-0P8pMYE",
+    "url": "https://www.youtube.com/watch?v=WaV-0P8pMYE",
+    "episode_id": "isaac-newton-nothing-feels-normal",
+    "title": "Nothing About Isaac Newton Feels Normal.. Here's Why",
+    "voice": "kokoro-82m:am_fenrir+am_michael",
+    "duration_sec": 290.56,
+    "avg_shot_sec": 11.62,
+    "privacy_status": "private",
+    "thumbnail_uploaded": true,
+    "sources_count": 4,
+    "uploaded_at_utc": "2027-01-01T21:14:47.974125+00:00"
   }
 ]
