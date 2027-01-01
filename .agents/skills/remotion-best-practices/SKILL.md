@@ -1,6 +1,6 @@
 ---
 name: remotion-best-practices
-description: Core Remotion (React) video creation skill covering frame-accurate animations, compositions, maps, elements, synced captions, OffthreadVideo compositing, and MP4/OTIO rendering. Upstream source: remotion-dev/skills.
+description: "Core Remotion (React) video creation skill covering frame-accurate animations, compositions, maps, elements, synced captions, OffthreadVideo compositing, and MP4/OTIO rendering. Upstream source: remotion-dev/skills."
 ---
 
 # Remotion Best Practices (Documentary & Motion Graphics)
