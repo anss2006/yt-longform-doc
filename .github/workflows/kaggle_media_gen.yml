@@ -1,5 +1,8 @@
 name: Generate Media on Kaggle GPU
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +19,11 @@ on:
           - flux_plates
           - i2v_clips
           - both
+      commit_plates:
+        description: "Commit generated JPG plates to episodes/bespoke/<episode_id>/media/_raw_cf/"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   kaggle-gpu-media:
@@ -56,3 +64,14 @@ jobs:
           name: kaggle-media-${{ github.event.inputs.episode_id }}
           path: out/kaggle_media/${{ github.event.inputs.episode_id }}
           retention-days: 30
+
+      - name: Commit generated plates to repository
+        if: ${{ inputs.commit_plates == true }}
+        run: |
+          mkdir -p "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf"
+          cp out/kaggle_media/${{ github.event.inputs.episode_id }}/*.jpg "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf/"
+          git diff --cached --quiet || git commit -m "Add generated Kaggle GPU plates for ${{ github.event.inputs.episode_id }}"
+          git push origin main
