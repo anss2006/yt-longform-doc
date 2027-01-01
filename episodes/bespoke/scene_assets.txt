@@ -3,166 +3,70 @@ from __future__ import annotations
 import html
 import re
 import shutil
+from collections import deque
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from src.media import generate_cloudflare_flux_image
 from src.schema import BeatTiming
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+EP_DIR = Path(__file__).resolve().parent
+MEDIA_DIR = EP_DIR / "media"
+REPO_ROOT = EP_DIR.parents[2]
 GSAP_SRC = REPO_ROOT / "assets" / "vendor" / "gsap.min.js"
 
-STYLE_SUFFIX = (
-    "2D editorial cartoon illustration, hand-inked slightly wobbly charcoal-black outlines, "
-    "flat-to-lightly-textured matte gouache and risograph paper grain, muted 1995 California "
-    "analog palette of dusty slate-teal, warm parchment cream, faded oak wood, and soft amber "
-    "light, cinematic editorial framing"
-)
-
-# Bespoke Cloudflare Workers AI FLUX prompts for all 6 chapters (100% watermark-free, zero text)
-EP7_PLATES: dict[str, str] = {
-    # Chapter 1: Trap #1 — The Worthless $10 Bill
-    "ch1_palo_alto_street": (
-        "Wide establishing view of sunny 1995 University Avenue in Palo Alto California, "
-        "vintage 1990s sedans parked along palm-lined sidewalk, warm morning sun, "
-        + STYLE_SUFFIX
+# Watermark-free Cloudflare Workers AI (@cf/black-forest-labs/flux-1-schnell) plate specs
+CF_PLATES: dict[str, tuple[str, str]] = {
+    "bg_eye_diagram": (
+        "plate",
+        ("Authentic 17th-century monochrome black ink copperplate anatomical diagram of a human eyeball "
+        "in cross-section with a slender antique sewing bodkin needle gently pressing near the back of "
+        "the eye socket and concentric optical circles, drawn on warm aged cream parchment paper, "
+        "museum archival engraving style, no text, no letters, no numbers, no watermark"),
     ),
-    "ch1_hero_street": (
-        "Medium shot of a stylized young man in his early 20s with messy dark brown hair "
-        "wearing an electric cobalt-blue 1990s bomber jacket with warm amber inner collar, "
-        "standing on a sunny Palo Alto street looking surprised, " + STYLE_SUFFIX
+    "bg_prism": (
+        "plate",
+        ("Minimalist editorial documentary studio photograph of an antique heavy triangular crystal "
+        "glass prism resting on a dark matte charcoal slate surface, a single thin beam of warm white "
+        "light entering from the left and refracting into a subtle muted spectrum, dramatic chiaroscuro "
+        "rim lighting, subtle film grain, no text, no watermark"),
     ),
-    "ch1_hand_bill": (
-        "Tight over-the-shoulder close-up of a young man's hand in a cobalt-blue jacket cuff "
-        "pulling a crisp folded green US paper bill from his pocket, " + STYLE_SUFFIX
+    "bg_manuscript": (
+        "plate",
+        ("Authentic 17th-century museum scan of aged cream rag-paper manuscript pages spread open flat, "
+        "covered in crisp sepia-black ink geometric diagrams of elliptical planetary orbits, triangles, "
+        "concentric circles, and optical refraction lines, subtle paper grain and foxing, strictly no "
+        "readable words, no letters, no numbers, no watermark"),
     ),
-    "ch1_cafe_ext": (
-        "Cozy 1995 Palo Alto corner coffee shop exterior with faded forest-green awning, "
-        "wooden framed glass door, sunny California sidewalk, " + STYLE_SUFFIX
+    "cut_newton": (
+        "cutout",
+        ("High-contrast 18th-century monochrome black and white copperplate steel-engraving bust "
+        "portrait of Sir Isaac Newton with long wavy shoulder-length hair and intense piercing gaze, "
+        "crisp vintage crosshatching, isolated cleanly on a pure solid pitch-black #000000 background, "
+        "centered head and shoulders with generous headroom, no text, no watermark, no frame"),
     ),
-    "ch1_cafe_int": (
-        "Wide theatrical side-view interior of a 1995 Palo Alto coffee shop, warm oak counter "
-        "across lower foreground, chunky retro beige CRT cash register on the right, dark green "
-        "blank chalkboard on left wall, empty of people, " + STYLE_SUFFIX
+    "cut_alchemy": (
+        "cutout",
+        ("High-contrast 17th-century monochrome black and white copperplate engraving of an antique "
+        "alchemical glass alembic retort flask and brass balance scale, crisp museum etching linework, "
+        "isolated cleanly on a pure solid pitch-black #000000 background, centered with generous "
+        "margin, no text, no letters, no watermark"),
     ),
-    "ch1_barista_squint": (
-        "Tight dramatic close-up of a skeptical 1995 coffee shop barista with round wire-frame "
-        "glasses, raised eyebrow, faded olive apron, squinting sharply downward, " + STYLE_SUFFIX
+    "cut_coins": (
+        "cutout",
+        ("High-contrast 18th-century monochrome black and white copperplate steel engraving of three "
+        "antique hammered and milled silver coins beside an antique brass magnifying glass, crisp "
+        "museum crosshatching, isolated cleanly on a pure solid pitch-black #000000 background, "
+        "centered with generous margin, no text, no letters, no watermark"),
     ),
-    "ch1_lamp_inspect": (
-        "Low-angle shot of a barista holding a green paper bill up toward a glowing green-shaded "
-        "pendant café lamp in a dim warm pool of light, " + STYLE_SUFFIX
-    ),
-    "ch1_monopoly_gag": (
-        "Overhead close-up of pastel-colored toy board-game play money resting on a varnished "
-        "oak café counter next to a shiny silver coin, comedic editorial tone, " + STYLE_SUFFIX
-    ),
-    "ch1_hero_shock": (
-        "Tight close-up of the young man in the cobalt-blue bomber jacket with amber collar, "
-        "eyes wide in stunned disbelief, hand clutching his messy hair, " + STYLE_SUFFIX
-    ),
-    "ch1_empty_pockets": (
-        "Close-up of a young man in a cobalt-blue jacket turning both charcoal trouser pockets "
-        "inside out showing them completely empty with a tiny puff of lint, " + STYLE_SUFFIX
-    ),
-    "ch1_bank_closed": (
-        "Close-up of a heavy brass-and-glass 1995 bank entrance door firmly shut, faint reflection "
-        "of a young man in a cobalt jacket standing outside on the sidewalk, " + STYLE_SUFFIX
-    ),
-    "ch1_sunset_curb": (
-        "Golden-hour wide pull-back shot of a lone young man in a cobalt-blue jacket standing "
-        "on a quiet Palo Alto curb beneath tall palm trees with long evening shadows, " + STYLE_SUFFIX
-    ),
-    # Chapter 2: Survival Cash — The Sunnyvale Hardware Flip
-    "ch2_yard_work": (
-        "Sunny suburban 1995 Palo Alto driveway with eucalyptus trees, stacked cardboard garage "
-        "boxes and garden rake, young man in cobalt-blue jacket wiping his forehead, " + STYLE_SUFFIX
-    ),
-    "ch2_flea_market": (
-        "Wide shot of a bustling 1995 outdoor electronics flea market in California at dawn, "
-        "vintage station wagons with open tailgates, folding tables piled with beige PC parts, "
-        + STYLE_SUFFIX
-    ),
-    "ch2_ram_box": (
-        "Tight close-up inside a dusty open cardboard box filled with green circuit-board "
-        "1990s SIMM RAM memory sticks and vintage PC sound cards, " + STYLE_SUFFIX
-    ),
-    "ch2_frys_board": (
-        "Medium shot of a cork community bulletin board outside a 1995 Silicon Valley electronics "
-        "superstore covered in blank pinned index cards and pushpins, " + STYLE_SUFFIX
-    ),
-    "ch2_cash_hand": (
-        "Close-up of crisp green paper bills being handed over in a sunny parking lot between "
-        "a college student and a young man in a cobalt-blue jacket cuff, " + STYLE_SUFFIX
-    ),
-    # Chapter 3: Trap #2 — Why You Can't Just Buy Amazon
-    "ch3_garage_books": (
-        "Warm 1995 Pacific Northwest suburban garage filled with stacked cardboard shipping boxes "
-        "and an improvised wooden door desk with a chunky beige desktop computer, " + STYLE_SUFFIX
-    ),
-    "ch3_library_pc": (
-        "Quiet 1995 Palo Alto public library study carrel with a humming chunky beige desktop "
-        "CRT computer and mechanical keyboard under warm oak bookshelves, " + STYLE_SUFFIX
-    ),
-    "ch3_local_shops": (
-        "Wide illustration of a sunny 1995 California strip mall along El Camino Real with a "
-        "dentist office, vintage auto repair garage, and neighborhood storefront, " + STYLE_SUFFIX
-    ),
-    "ch3_handshake": (
-        "Medium shot of a smiling local auto-shop owner in work coveralls shaking hands with "
-        "the young man in the cobalt-blue bomber jacket over a wooden counter, " + STYLE_SUFFIX
-    ),
-    # Chapter 4: The 90-Day Free .com Window
-    "ch4_server_room": (
-        "Retro 1995 telecom server rack with blinking amber and green LED lights, beige cables, "
-        "and chunky CRT terminal on a metal desk, " + STYLE_SUFFIX
-    ),
-    "ch4_po_box": (
-        "Close-up of a wall of vintage brushed-brass post office boxes in a 1995 California "
-        "post office with a single small brass key turning in a lock, " + STYLE_SUFFIX
-    ),
-    "ch4_sand_hill": (
-        "Wide architectural illustration of 1995 Sand Hill Road Menlo Park glass-and-redwood "
-        "venture capital offices nestled among California oak trees, " + STYLE_SUFFIX
-    ),
-    "ch4_voicemail_phone": (
-        "Close-up of a classic 1995 beige desk answering machine with a glowing red blinking "
-        "message light and coiled handset cord on a wooden desk, " + STYLE_SUFFIX
-    ),
-    # Chapter 5: The Netscape Shockwave & The Identity Key
-    "ch5_trading_floor": (
-        "Dynamic wide illustration of a 1995 stock exchange trading floor with excited brokers "
-        "in rolled-up shirtsleeves holding paper order slips beneath glowing amber boards, "
-        + STYLE_SUFFIX
-    ),
-    "ch5_stanford_cafe": (
-        "Cozy 1995 Palo Alto coffee shop table near Stanford with two young men—one in a cobalt "
-        "bomber jacket and a sharp glasses-wearing grad student—leaning over a paper notebook, "
-        + STYLE_SUFFIX
-    ),
-    "ch5_blazer_upgrade": (
-        "Confident medium shot of the same young man with messy dark brown hair now upgraded "
-        "from his bomber jacket into a crisp charcoal 1990s blazer over a cream turtleneck, "
-        + STYLE_SUFFIX
-    ),
-    # Chapter 6: The Dot-Com Multiplier & The March 2000 Exit Trap
-    "ch6_crt_chart": (
-        "Over-the-shoulder close-up of a glowing 1999 beige CRT monitor displaying a steep "
-        "green upward glowing line graph in a dimly lit modern Silicon Valley office, "
-        + STYLE_SUFFIX
-    ),
-    "ch6_magazine_rack": (
-        "Editorial close-up of a 1999 newsstand rack packed with colorful glossy business "
-        "magazines with blank covers and bold geometric graphic layouts, " + STYLE_SUFFIX
-    ),
-    "ch6_crash_storm": (
-        "Dramatic moody illustration of a towering glass financial district skyline under dark "
-        "storm clouds as glowing red ticker reflections wash over wet pavement, " + STYLE_SUFFIX
-    ),
-    "ch6_final_phone": (
-        "Calm golden-afternoon medium shot of the young man in his charcoal blazer holding a "
-        "classic office telephone receiver by a sunny window overlooking Palo Alto palms, "
-        + STYLE_SUFFIX
+    "cut_apple": (
+        "cutout",
+        ("High-contrast 17th-century monochrome black and white copperplate botanical engraving of a "
+        "single heritage apple hanging from a short twig with two leaves, crisp vintage ink "
+        "crosshatching, isolated cleanly on a pure solid pitch-black #000000 background, centered "
+        "with generous margin, no text, no letters, no watermark"),
     ),
 }
 
@@ -177,7 +81,7 @@ def word_time(
     ch_start: float = 0.0,
     fallback_frac: float = 0.5,
 ) -> float:
-    """Resolve Whisper word timestamp relative to `ch_start` (matches src.schema.BeatTiming)."""
+    """Resolve Whisper word timestamp relative to `ch_start`."""
     words = bt.words or []
     target = [_norm(t) for t in phrase.split() if _norm(t)]
     if words and target:
@@ -194,45 +98,199 @@ def word_time(
     return max(0.0, rel_s + max(0.2, rel_e - rel_s) * fallback_frac)
 
 
-def ensure_ep7_plates(cache_dir: Path, plate_keys: list[str]) -> dict[str, Path | None]:
-    """Generate (or reuse cached) Cloudflare FLUX plates for Episode 7."""
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    result: dict[str, Path | None] = {}
-    for key in plate_keys:
-        prompt = EP7_PLATES.get(key)
-        if not prompt:
-            result[key] = None
-            continue
-        out_path = cache_dir / f"{key}.jpg"
-        if out_path.exists() and out_path.stat().st_size > 1024:
-            result[key] = out_path
-            continue
-        ok = generate_cloudflare_flux_image(prompt=prompt, out_path=out_path, steps=4)
-        result[key] = out_path if (ok and out_path.exists()) else None
-    return result
+def _fill_holes_flood(binary_mask: np.ndarray) -> np.ndarray:
+    h, w = binary_mask.shape
+    padded = np.zeros((h + 2, w + 2), dtype=np.uint8)
+    padded[1:-1, 1:-1] = (binary_mask > 127).astype(np.uint8)
+    outside = np.zeros_like(padded, dtype=np.uint8)
+    q: deque[tuple[int, int]] = deque([(0, 0)])
+    outside[0, 0] = 1
+    while q:
+        r, c = q.popleft()
+        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < h + 2 and 0 <= nc < w + 2 and not outside[nr, nc] and padded[nr, nc] == 0:
+                outside[nr, nc] = 1
+                q.append((nr, nc))
+    return ((1 - outside[1:-1, 1:-1]) * 255).astype(np.uint8)
 
 
-def stage_ep7_assets(proj_dir: Path, plates: dict[str, Path | None]) -> dict[str, str]:
-    """Copy GSAP + generated Cloudflare plates into `proj_dir/assets/` and return relative URLs."""
+def _make_torn_cutout(
+    in_path: Path,
+    out_path: Path,
+    target_h: int = 720,
+    thresh: int = 20,
+    border_px: int = 9,
+    seed: int = 11,
+) -> Image.Image:
+    im = Image.open(in_path).convert("RGB")
+    w, h = im.size
+    arr = np.array(im)
+    lum = arr.max(axis=2)
+    mask = (lum > thresh).astype(np.uint8) * 255
+    mask_img = Image.fromarray(mask, mode="L").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(5))
+    filled = _fill_holes_flood(np.array(mask_img))
+    mask_img = Image.fromarray(filled, mode="L")
+    bbox = mask_img.getbbox()
+    if not bbox:
+        rgba = im.convert("RGBA").resize((int(w * target_h / h), target_h), Image.Resampling.LANCZOS)
+        rgba.save(out_path, format="PNG", optimize=True)
+        return rgba
+
+    pad = 24
+    x0, y0 = max(0, bbox[0] - pad), max(0, bbox[1] - pad)
+    x1, y1 = min(w, bbox[2] + pad), min(h, bbox[3] + pad)
+    sub_rgb = Image.fromarray(arr[y0:y1, x0:x1], mode="RGB")
+    sub_mask = mask_img.crop((x0, y0, x1, y1))
+
+    sw, sh = sub_rgb.size
+    scale = target_h / max(1, sh)
+    nw, nh = max(1, int(sw * scale)), target_h
+    sub_rgb = sub_rgb.resize((nw, nh), Image.Resampling.LANCZOS)
+    sub_mask = sub_mask.resize((nw, nh), Image.Resampling.LANCZOS)
+
+    halo = sub_mask.filter(ImageFilter.MaxFilter(border_px * 2 + 1))
+    rng = np.random.default_rng(seed)
+    h_arr = np.array(halo, dtype=np.float32)
+    noise = rng.normal(0, 26, size=h_arr.shape).astype(np.float32)
+    n_img = Image.fromarray(np.clip(noise + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4))
+    n_arr = (np.array(n_img, dtype=np.float32) - 128.0) * 1.35
+    ragged = np.clip((h_arr + n_arr) > 120, 0, 1).astype(np.uint8) * 255
+    ragged_mask = Image.fromarray(_fill_holes_flood(ragged), mode="L").filter(ImageFilter.GaussianBlur(0.6))
+
+    canvas = Image.new("RGBA", (nw, nh), (0, 0, 0, 0))
+    paper = Image.new("RGBA", (nw, nh), (236, 231, 219, 255))
+    canvas.paste(paper, (0, 0), ragged_mask)
+
+    s_arr = np.array(sub_rgb, dtype=np.float32)
+    s_arr[:, :, 1] = np.clip(s_arr[:, :, 1] * 0.98, 0, 255)
+    s_arr[:, :, 2] = np.clip(s_arr[:, :, 2] * 0.93, 0, 255)
+    tinted = Image.fromarray(s_arr.astype(np.uint8), mode="RGB").convert("RGBA")
+    canvas.paste(tinted, (0, 0), sub_mask.filter(ImageFilter.GaussianBlur(0.8)))
+    canvas.save(out_path, format="PNG", optimize=True)
+    return canvas
+
+
+def _build_bespoke_thumbnail(media_dst: Path, out_thumb: Path) -> None:
+    """Build custom 1280x720 Shonen-Growth thumbnail from Cloudflare-generated Newton cutout."""
+    top_p = media_dst / "cut_newton_top.png"
+    eye_p = media_dst / "cut_newton_eyes.png"
+    bot_p = media_dst / "cut_newton_bottom.png"
+    if not (top_p.exists() and eye_p.exists() and bot_p.exists()):
+        return
+
+    yy, xx = np.mgrid[0:720, 0:1280]
+    dist = np.sqrt(((xx - 640) / 760.0) ** 2 + ((yy - 360) / 460.0) ** 2)
+    rng = np.random.default_rng(7)
+    grain = rng.normal(0, 4.2, (720, 1280))
+    base_v = np.clip(25 - 13 * dist + grain, 6, 35).astype(np.uint8)
+    thumb = Image.fromarray(np.stack([base_v, base_v, np.clip(base_v + 2, 0, 255)], axis=2), mode="RGB")
+
+    draw = ImageDraw.Draw(thumb)
+    cx, cy, r = 965, 365, 245
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(217, 43, 33))
+
+    scale_t = 0.88
+
+    def _rs(p: Path) -> Image.Image:
+        im = Image.open(p).convert("RGBA")
+        return im.resize((max(1, int(im.width * scale_t)), max(1, int(im.height * scale_t))), Image.Resampling.LANCZOS)
+
+    top_s, eye_s, bot_s = _rs(top_p), _rs(eye_p), _rs(bot_p)
+    px = cx - top_s.width // 2 + 6
+    py = 52
+    thumb.paste(top_s, (px - 10, py - 6), top_s)
+    thumb.paste(eye_s, (px + 26, py + top_s.height + 8), eye_s)
+    thumb.paste(bot_s, (px - 4, py + top_s.height + eye_s.height + 18), bot_s)
+
+    font_candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    font_path = next((f for f in font_candidates if Path(f).exists()), None)
+    if font_path:
+        f_sm = ImageFont.truetype(font_path, 58)
+        f_lg = ImageFont.truetype(font_path, 124)
+        f_md = ImageFont.truetype(font_path, 74)
+        f_md_red = ImageFont.truetype(font_path, 86)
+        cream = (238, 233, 220)
+        red = (224, 48, 36)
+        draw.text((70, 122), "NOTHING ABOUT", font=f_sm, fill=cream)
+        draw.rectangle((70, 190, 240, 197), fill=red)
+        draw.text((66, 206), "ISAAC", font=f_lg, fill=cream)
+        draw.text((66, 326), "NEWTON", font=f_lg, fill=cream)
+        draw.text((70, 482), "FEELS", font=f_md, fill=cream)
+        box = draw.textbbox((70, 482), "FEELS", font=f_md)
+        draw.text((box[2] + 22, 472), "NORMAL", font=f_md_red, fill=red)
+
+    out_thumb.parent.mkdir(parents=True, exist_ok=True)
+    thumb.save(out_thumb, format="JPEG", quality=94)
+
+
+def ensure_ep8_cloudflare_assets() -> Path:
+    """Generate and cache all watermark-free Cloudflare Workers AI plates & cutouts once."""
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    raw_dir = MEDIA_DIR / "_raw_cf"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    seeds = {"cut_newton": 11, "cut_alchemy": 22, "cut_coins": 33, "cut_apple": 44}
+    for key, (kind, prompt) in CF_PLATES.items():
+        final_png = MEDIA_DIR / f"{key}.png"
+        if not final_png.exists():
+            raw_jpg = raw_dir / f"{key}.jpg"
+            if not raw_jpg.exists():
+                ok = generate_cloudflare_flux_image(prompt, raw_jpg, steps=6, timeout=60)
+                if not ok:
+                    # Fallback procedural dark archival plate if offline/smoke-test without CF creds
+                    fb = Image.new("RGB", (1280, 720) if kind == "plate" else (768, 768), (22, 22, 24))
+                    fb.save(raw_jpg, format="JPEG", quality=90)
+            if kind == "plate":
+                im = Image.open(raw_jpg).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
+                im.save(final_png, format="PNG", optimize=True)
+            else:
+                _make_torn_cutout(
+                    raw_jpg,
+                    final_png,
+                    target_h=720 if key == "cut_newton" else 640,
+                    seed=seeds.get(key, 19),
+                )
+
+    newton_png = MEDIA_DIR / "cut_newton.png"
+    top_png = MEDIA_DIR / "cut_newton_top.png"
+    if newton_png.exists() and not top_png.exists():
+        n_im = Image.open(newton_png).convert("RGBA")
+        nw, nh = n_im.size
+        y1, y2 = int(nh * 0.25), int(nh * 0.39)
+        n_im.crop((0, 0, nw, y1)).save(MEDIA_DIR / "cut_newton_top.png", format="PNG", optimize=True)
+        n_im.crop((0, y1, nw, y2)).save(MEDIA_DIR / "cut_newton_eyes.png", format="PNG", optimize=True)
+        n_im.crop((0, y2, nw, nh)).save(MEDIA_DIR / "cut_newton_bottom.png", format="PNG", optimize=True)
+
+    thumb_path = EP_DIR / "thumbnail.jpg"
+    if not thumb_path.exists():
+        _build_bespoke_thumbnail(MEDIA_DIR, thumb_path)
+
+    return MEDIA_DIR
+
+
+def stage_ep8_media(proj_dir: Path) -> None:
+    """Copy GSAP and all watermark-free Cloudflare-generated PNGs into `proj_dir/assets/`."""
+    ensure_ep8_cloudflare_assets()
     vendor_dir = proj_dir / "assets" / "vendor"
-    plates_dir = proj_dir / "assets" / "plates"
+    media_dst = proj_dir / "assets" / "media"
     vendor_dir.mkdir(parents=True, exist_ok=True)
-    plates_dir.mkdir(parents=True, exist_ok=True)
+    media_dst.mkdir(parents=True, exist_ok=True)
 
     if GSAP_SRC.exists():
         shutil.copy2(GSAP_SRC, vendor_dir / "gsap.min.js")
 
-    rel_map: dict[str, str] = {}
-    for key, src_path in plates.items():
-        if src_path and src_path.exists():
-            dst = plates_dir / f"{key}{src_path.suffix}"
-            shutil.copy2(src_path, dst)
-            rel_map[key] = f"assets/plates/{dst.name}"
-    return rel_map
+    for f in MEDIA_DIR.iterdir():
+        if f.is_file() and f.suffix.lower() in {".png", ".jpg", ".webp"}:
+            shutil.copy2(f, media_dst / f.name)
 
 
 def build_caption_js(timings: list[BeatTiming], seg_start: float) -> str:
-    """Build clean word-chunked subtitle timeline JS relative to `seg_start`."""
+    """Build crisp editorial captions synced to Whisper word timestamps."""
     cues: list[tuple[float, float, str]] = []
     for bt in timings:
         words = bt.words or []
@@ -240,16 +298,16 @@ def build_caption_js(timings: list[BeatTiming], seg_start: float) -> str:
             chunk: list[Any] = []
             for w in words:
                 chunk.append(w)
-                if len(chunk) >= 8 or w.text.endswith((".", "!", "?", "—")):
+                if len(chunk) >= 7 or w.text.endswith((".", "!", "?", "—")):
                     t0 = max(0.0, chunk[0].start - seg_start)
-                    t1 = max(t0 + 0.3, chunk[-1].end - seg_start)
+                    t1 = max(t0 + 0.28, chunk[-1].end - seg_start)
                     txt = " ".join(x.text.strip() for x in chunk).strip()
                     if txt:
                         cues.append((t0, t1, txt))
                     chunk = []
             if chunk:
                 t0 = max(0.0, chunk[0].start - seg_start)
-                t1 = max(t0 + 0.3, chunk[-1].end - seg_start)
+                t1 = max(t0 + 0.28, chunk[-1].end - seg_start)
                 txt = " ".join(x.text.strip() for x in chunk).strip()
                 if txt:
                     cues.append((t0, t1, txt))
@@ -267,7 +325,7 @@ def build_caption_js(timings: list[BeatTiming], seg_start: float) -> str:
     lines.append("];")
     lines.append(
         """
-const capEl = document.getElementById('ep7-caption');
+const capEl = document.getElementById('ep8-caption');
 if (capEl) {
   CAPTION_CUES.forEach(([t0, t1, txt]) => {
     tl.call(() => { capEl.textContent = txt; capEl.style.opacity = '1'; }, null, t0);
@@ -279,239 +337,159 @@ if (capEl) {
     return "\n".join(lines)
 
 
-def wrap_ep7_html(
+def wrap_ep8_html(
     title: str,
     duration_s: float,
     scenes_html: str,
     timeline_js: str,
-    initial_amount: str,
-    initial_date: str,
-    initial_zero: bool = False,
 ) -> str:
-    """Wrap an Episode 7 chapter using the exact HyperFrames 0.10.82 registration contract."""
-    zero_cls = " zero" if initial_zero else ""
-    dot_color = "#C92A2A" if initial_zero else "#2F9E44"
-    return f"""<!doctype html>
+    """Wrap Episode 8 Shonen-Growth archival collage composition for HyperFrames 0.10.82."""
+    esc_title = html.escape(title)
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>{html.escape(title)}</title>
+<title>{esc_title}</title>
 <style>
+  :root {{
+    --bg: #111214;
+    --cream: #EAE5D9;
+    --paper: #DFD8C8;
+    --ink: #171614;
+    --red: #D92B21;
+    --red-hi: rgba(217, 43, 33, 0.72);
+    --amber: #E0A458;
+    --font-display: 'DejaVu Sans Condensed', 'Liberation Sans Narrow', 'Arial Narrow', Impact, sans-serif;
+    --font-serif: 'DejaVu Serif', Georgia, 'Times New Roman', serif;
+    --font-mono: 'DejaVu Sans Mono', 'Courier New', monospace;
+  }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    width: 1920px;
-    height: 1080px;
-    overflow: hidden;
-    background: #1B2026;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg); color: var(--cream);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
   }}
   #root {{
-    position: relative;
-    width: 1920px;
-    height: 1080px;
-    overflow: hidden;
-    background: #EAE2CE;
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #1d1e22 0%, #0d0e10 82%);
   }}
-  .scene {{
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    overflow: hidden;
-    will-change: transform, opacity;
-  }}
-  .scene-bg {{
-    position: absolute;
-    inset: -4%;
-    width: 108%;
-    height: 108%;
-    object-fit: cover;
-    will-change: transform;
-  }}
-  .fallback-plate {{
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 45% 40%, #F4EDE0 0%, #D9CDB4 100%);
-  }}
-
-  /* Coreplane Top-Left 1995 Retro Split-Flap NET WORTH HUD */
-  #hud-counter {{
-    position: absolute;
-    left: 44px;
-    top: 38px;
-    z-index: 80;
-    width: 310px;
-    background: #23272D;
-    border: 4px solid #FAF5E8;
-    border-radius: 14px;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.45), 0 0 0 2px #14171B;
-    overflow: hidden;
-    transform-origin: top left;
-  }}
-  .hud-top {{
-    background: #181B20;
-    padding: 8px 16px 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-  }}
-  .hud-label {{
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    color: #B4BDC8;
-  }}
-  #hud-dot {{
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: {dot_color};
-    box-shadow: 0 0 10px {dot_color};
-  }}
-  .hud-val-wrap {{
-    padding: 10px 16px 8px;
-    background: linear-gradient(180deg, #FAF5E8 0%, #EFE8D5 49%, #E3DBC6 50%, #F5EFE0 100%);
-    position: relative;
-    text-align: center;
-  }}
-  .hud-val-wrap::after {{
-    content: "";
-    position: absolute;
-    left: 0; right: 0; top: 50%;
-    height: 2px;
-    background: rgba(20, 20, 20, 0.15);
-  }}
-  #hud-amount {{
-    font-family: "Courier New", Courier, monospace;
-    font-size: 44px;
-    font-weight: 900;
-    color: #1F5E3B;
-    letter-spacing: 0.01em;
-  }}
-  #hud-amount.zero {{ color: #C92A2A; }}
-  #hud-date {{
-    background: #E5A23C;
-    color: #1B1814;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    text-align: center;
-    padding: 6px 12px;
-  }}
-
-  /* Diegetic Rubber Stamp */
-  .stamp {{
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(-8deg) scale(2.2);
-    opacity: 0;
-    border: 8px solid #C92A2A;
-    background: rgba(250, 245, 232, 0.94);
-    color: #C92A2A;
-    padding: 14px 34px;
-    border-radius: 10px;
-    font-size: 56px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-    z-index: 65;
-  }}
-
-  /* Flash & Vignette */
-  #flash {{
-    position: absolute;
-    inset: 0;
-    background: #FFFDF7;
-    opacity: 0;
-    z-index: 75;
-    pointer-events: none;
+  .chalk-grid {{
+    position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.22;
+    background-image:
+      linear-gradient(rgba(234,229,217,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(234,229,217,0.12) 1px, transparent 1px);
+    background-size: 64px 64px;
   }}
   .vignette {{
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 58%, rgba(16, 18, 22, 0.34) 100%);
-    z-index: 72;
-    pointer-events: none;
+    position: absolute; inset: 0; pointer-events: none; z-index: 80;
+    background: radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(0,0,0,0.62) 100%);
   }}
-
-  /* Clean Bottom Subtitle Pill */
-  #ep7-caption {{
-    position: absolute;
-    left: 50%;
-    bottom: 54px;
-    transform: translateX(-50%);
-    z-index: 90;
-    max-width: 1460px;
-    background: rgba(18, 21, 26, 0.86);
-    border: 2px solid rgba(250, 245, 232, 0.22);
-    color: #FAF5E8;
-    padding: 14px 28px;
-    border-radius: 12px;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    text-align: center;
-    opacity: 0;
+  .cut {{
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    opacity: 0; visibility: hidden; overflow: hidden; z-index: 10;
+  }}
+  .bg-plate {{
+    position: absolute; inset: -3%; width: 106%; height: 106%;
+    object-fit: cover; filter: contrast(1.06);
+  }}
+  .bg-plate.dark {{ filter: brightness(0.42) contrast(1.14) saturate(0.75); }}
+  .red-circle {{
+    position: absolute; border-radius: 50%; background: var(--red);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+  }}
+  .cutout {{
+    position: absolute; object-fit: contain;
+    filter: drop-shadow(0 26px 42px rgba(0,0,0,0.68));
+  }}
+  .part-badge {{
+    display: inline-block; background: var(--red); color: var(--cream);
+    font-family: var(--font-display); font-weight: 800; font-size: 32px;
+    letter-spacing: 3px; padding: 8px 22px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }}
+  .display-h1 {{
+    font-family: var(--font-display); font-weight: 900; font-size: 138px;
+    line-height: 0.94; letter-spacing: -1px; color: var(--cream);
+    text-transform: uppercase;
+  }}
+  .display-h2 {{
+    font-family: var(--font-display); font-weight: 800; font-size: 82px;
+    line-height: 1.04; color: var(--cream); text-transform: uppercase;
+  }}
+  .red-txt {{ color: var(--red); }}
+  .chyron {{
+    position: absolute; left: 72px; bottom: 138px; z-index: 45;
+    background: rgba(14, 15, 17, 0.92); border-left: 7px solid var(--red);
+    padding: 14px 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  }}
+  .chyron-title {{
+    font-family: var(--font-display); font-weight: 800; font-size: 28px;
+    letter-spacing: 2px; color: var(--cream); text-transform: uppercase;
+  }}
+  .chyron-sub {{
+    font-family: var(--font-serif); font-style: italic; font-size: 22px;
+    color: #C7C0B0; margin-top: 3px;
+  }}
+  .red-tag {{
+    position: absolute; background: var(--red); color: var(--cream);
+    font-family: var(--font-display); font-weight: 900; font-size: 46px;
+    letter-spacing: 1px; padding: 10px 24px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.52);
+  }}
+  .stamp-box {{
+    position: absolute; border: 7px solid var(--red); background: var(--red);
+    color: var(--cream); font-family: var(--font-display); font-weight: 900;
+    font-size: 64px; letter-spacing: 4px; padding: 18px 42px;
+    text-transform: uppercase; box-shadow: 0 22px 54px rgba(0,0,0,0.68);
+  }}
+  .page-sheet {{
+    position: absolute; width: 1220px; background: var(--paper); color: var(--ink);
+    padding: 62px 74px; box-shadow: 0 36px 96px rgba(0,0,0,0.75);
+    font-family: var(--font-serif); font-size: 40px; line-height: 1.48;
+  }}
+  .hi-line {{
+    position: relative; display: inline; padding: 2px 6px;
+    background: linear-gradient(90deg, var(--red-hi) 0%, var(--red-hi) 100%);
+    background-repeat: no-repeat; background-size: 0% 100%;
+    color: var(--ink);
+  }}
+  .spotlight-mask {{
+    position: absolute; inset: 0; pointer-events: none; z-index: 30;
+    background: radial-gradient(ellipse 720px 380px at 50% 48%, transparent 34%, rgba(8,9,11,0.82) 100%);
+  }}
+  .chalk-note {{
+    position: absolute; font-family: var(--font-serif); font-style: italic;
+    font-size: 38px; color: var(--cream); text-shadow: 0 3px 12px rgba(0,0,0,0.8);
+  }}
+  .my-take-pill {{
+    display: inline-block; border: 2px solid var(--red); color: var(--red);
+    font-family: var(--font-mono); font-size: 26px; font-weight: 700;
+    letter-spacing: 3px; padding: 6px 18px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }}
+  .caption-bar {{
+    position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+    max-width: 1460px; padding: 10px 26px; border-radius: 6px;
+    background: rgba(12, 13, 15, 0.84); border-bottom: 3px solid var(--red);
+    color: var(--cream); font-family: var(--font-serif); font-size: 34px;
+    line-height: 1.28; text-align: center; opacity: 0; z-index: 95;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.6);
   }}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-duration="{duration_s:.3f}" data-fps="30" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="{duration_s:.3f}">
+  <div class="chalk-grid"></div>
   {scenes_html}
-
-  <div id="hud-counter">
-    <div class="hud-top">
-      <span class="hud-label">NET WORTH</span>
-      <span id="hud-dot"></span>
-    </div>
-    <div class="hud-val-wrap">
-      <div id="hud-amount" class="{zero_cls}">{html.escape(initial_amount)}</div>
-    </div>
-    <div id="hud-date">{html.escape(initial_date)}</div>
-  </div>
-
   <div class="vignette"></div>
-  <div id="flash"></div>
-  <div id="ep7-caption"></div>
+  <div class="caption-bar" id="ep8-caption"></div>
 </div>
-
 <script src="assets/vendor/gsap.min.js"></script>
 <script>
-gsap.defaults({{ overwrite: "auto" }});
-const tl = gsap.timeline({{ paused: true }});
-
-function setHud(amount, dateStr, isZero) {{
-  const amt = document.getElementById('hud-amount');
-  const dt = document.getElementById('hud-date');
-  const dot = document.getElementById('hud-dot');
-  const box = document.getElementById('hud-counter');
-  if (amt) {{
-    amt.textContent = amount;
-    amt.classList.toggle('zero', !!isZero);
-  }}
-  if (dt && dateStr) dt.textContent = dateStr;
-  if (dot) {{
-    const col = isZero ? '#C92A2A' : '#2F9E44';
-    dot.style.background = col;
-    dot.style.boxShadow = '0 0 10px ' + col;
-  }}
-  if (box) {{
-    gsap.fromTo(box, {{ scale: 1.12 }}, {{ scale: 1.0, duration: 0.28, ease: 'back.out(2)' }});
-  }}
-}}
-
-function flashImpact(atTime) {{
-  tl.fromTo('#flash', {{ opacity: 0.78 }}, {{ opacity: 0, duration: 0.2, ease: 'power2.out' }}, atTime);
-  tl.to('#root', {{ x: 10, y: -6, duration: 0.05 }}, atTime);
-  tl.to('#root', {{ x: -8, y: 5, duration: 0.05 }}, atTime + 0.05);
-  tl.to('#root', {{ x: 0, y: 0, duration: 0.08 }}, atTime + 0.10);
-}}
-
-{timeline_js}
-
-tl.to({{}}, {{ duration: 0.001 }}, {duration_s:.3f});
 window.__timelines = window.__timelines || {{}};
+const tl = gsap.timeline({{ paused: true }});
+{timeline_js}
 window.__timelines["main"] = tl;
 </script>
 </body>
