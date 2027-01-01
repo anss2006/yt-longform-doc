@@ -61,14 +61,19 @@ def stage_kernel_bundle(
 
     manifest_json = json.dumps(manifest, ensure_ascii=False)
     renderer_src = renderer_script.read_text(encoding="utf-8")
+    renderer_body = renderer_src.replace("from __future__ import annotations\n", "")
     bootstrap = (
+        "from __future__ import annotations\n"
         "import subprocess, sys\n"
         "from pathlib import Path\n"
-        "subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', "
-        "'diffusers>=0.32.0', 'transformers', 'accelerate', 'safetensors', 'imageio-ffmpeg'], check=True)\n"
+        "try:\n"
+        "    import diffusers  # noqa: F401\n"
+        "except ImportError:\n"
+        "    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'diffusers', 'transformers', 'accelerate', 'safetensors', 'imageio-ffmpeg'], check=True)\n"
         f"Path('/kaggle/working/kaggle_jobs.json').write_text({manifest_json!r}, encoding='utf-8')\n\n"
-        + renderer_src
+        + renderer_body
     )
+    compile(bootstrap, "run_job.py", "exec")
     (work_dir / "run_job.py").write_text(bootstrap, encoding="utf-8")
     return work_dir
 
