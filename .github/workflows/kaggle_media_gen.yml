@@ -68,10 +68,11 @@ jobs:
       - name: Commit generated plates to repository
         if: ${{ inputs.commit_plates == true }}
         run: |
-          mkdir -p "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf"
-          cp out/kaggle_media/${{ github.event.inputs.episode_id }}/*.jpg "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf/"
+          EP="episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf"
+          mkdir -p "$EP"
+          find "out/kaggle_media/${{ github.event.inputs.episode_id }}" -type f -name "*.jpg" -exec cp -v {} "$EP/" \;
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "episodes/bespoke/${{ github.event.inputs.episode_id }}/media/_raw_cf/"
+          git add "$EP/"
           git diff --cached --quiet || git commit -m "Add generated Kaggle GPU plates for ${{ github.event.inputs.episode_id }}"
           git push origin main
