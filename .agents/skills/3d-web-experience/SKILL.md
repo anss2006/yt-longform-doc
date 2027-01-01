@@ -1,6 +1,6 @@
 ---
 name: 3d-web-experience
-description: Expert in building stylized 3D diagrams and web scenes with Three.js, React Three Fiber, WebGL, GLTF/GLB pipelines, and GSAP camera choreography. Upstream source: vibeship-spawner-skills / davila7/claude-code-templates (Apache 2.0).
+description: "Expert in building stylized 3D diagrams and web scenes with Three.js, React Three Fiber, WebGL, GLTF/GLB pipelines, and GSAP camera choreography. Upstream source: vibeship-spawner-skills / davila7/claude-code-templates (Apache 2.0)."
 ---
 
 # 3D Web Experience (Three.js & React Three Fiber)
