@@ -125,9 +125,14 @@ def _make_torn_cutout(
 ) -> Image.Image:
     im = Image.open(in_path).convert("RGB")
     w, h = im.size
-    arr = np.array(im)
+    arr = np.array(im, dtype=np.float32)
+    border = np.concatenate([arr[0, :], arr[-1, :], arr[:, 0], arr[:, -1]], axis=0)
+    bg_col = np.median(border, axis=0)
+    dist = np.linalg.norm(arr - bg_col, axis=2)
     lum = arr.max(axis=2)
-    mask = (lum > thresh).astype(np.uint8) * 255
+    bg_lum = float(bg_col.max())
+    fg = (dist > 34.0) & (lum > max(float(thresh), bg_lum + 18.0))
+    mask = fg.astype(np.uint8) * 255
     mask_img = Image.fromarray(mask, mode="L").filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(5))
     filled = _fill_holes_flood(np.array(mask_img))
     mask_img = Image.fromarray(filled, mode="L")
@@ -140,7 +145,7 @@ def _make_torn_cutout(
     pad = 24
     x0, y0 = max(0, bbox[0] - pad), max(0, bbox[1] - pad)
     x1, y1 = min(w, bbox[2] + pad), min(h, bbox[3] + pad)
-    sub_rgb = Image.fromarray(arr[y0:y1, x0:x1], mode="RGB")
+    sub_rgb = im.crop((x0, y0, x1, y1))
     sub_mask = mask_img.crop((x0, y0, x1, y1))
 
     sw, sh = sub_rgb.size
@@ -479,7 +484,7 @@ def wrap_ep8_html(
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{duration_s:.3f}">
+<div id="root" data-composition-id="main" data-duration="{duration_s:.3f}" data-fps="30" data-width="1920" data-height="1080">
   <div class="chalk-grid"></div>
   {scenes_html}
   <div class="vignette"></div>
