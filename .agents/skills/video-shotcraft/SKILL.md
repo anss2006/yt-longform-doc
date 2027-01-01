@@ -1,6 +1,6 @@
 ---
 name: video-shotcraft
-description: Cinematic documentary and product video direction on top of Remotion—named camera moves, pacing beats, beat-synced transitions, Freesound CC0 SFX alignment, and frame-level visual QA. Upstream source: Vincentwei1021/video-shotcraft (Apache 2.0).
+description: "Cinematic documentary and product video direction on top of Remotion—named camera moves, pacing beats, beat-synced transitions, Freesound CC0 SFX alignment, and frame-level visual QA. Upstream source: Vincentwei1021/video-shotcraft (Apache 2.0)."
 ---
 
 # Video Shotcraft — Cinematic Motion & Pacing
