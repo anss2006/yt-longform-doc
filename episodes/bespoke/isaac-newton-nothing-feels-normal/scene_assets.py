@@ -98,7 +98,7 @@ def word_time(
 
 def _build_bespoke_thumbnail(raw_dir: Path, out_thumb: Path) -> None:
     """Build crisp 1280x720 cinematic documentary thumbnail from Kaggle portrait plate."""
-    portrait_p = raw_dir / "p08_newton_portrait.jpg"
+    portrait_p = raw_dir / "p44_newton_elder.jpg"
     if not portrait_p.exists():
         portrait_p = raw_dir / "cut_newton.jpg"
     if not portrait_p.exists():
