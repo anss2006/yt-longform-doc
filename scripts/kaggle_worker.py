@@ -87,6 +87,16 @@ def poll_until_done(kernel_ref: str, timeout_s: int = 3600, poll_s: int = 25) ->
         if "complete" in low:
             return "complete"
         if "error" in low or "cancel" in low:
+            try:
+                with tempfile.TemporaryDirectory(prefix="coreplane_kaggle_log_") as tmp:
+                    log_dir = Path(tmp)
+                    _run_kaggle(["kernels", "output", kernel_ref, "-p", str(log_dir)])
+                    for log_file in sorted(log_dir.glob("*.log")):
+                        text = log_file.read_text(encoding="utf-8", errors="replace")
+                        tail = text[-4000:] if len(text) > 4000 else text
+                        print(f"[kaggle] Log {log_file.name}:\n{tail}", flush=True)
+            except Exception as exc:
+                print(f"[kaggle] Could not fetch kernel log: {exc}", flush=True)
             raise RuntimeError(f"Kaggle kernel failed: {out}")
         time.sleep(poll_s)
     raise TimeoutError(f"Kaggle kernel timed out after {timeout_s}s")
