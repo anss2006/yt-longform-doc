@@ -31,7 +31,15 @@ def build_kernel_metadata(username: str, slug: str, title: str) -> dict:
 
 
 def _run_kaggle(args: list[str]) -> str:
-    proc = subprocess.run(["kaggle", *args], capture_output=True, text=True)
+    env = os.environ.copy()
+    key = env.get("KAGGLE_KEY", "").strip()
+    if key.startswith("KGAT_"):
+        env.pop("KAGGLE_KEY", None)
+        env["KAGGLE_API_TOKEN"] = key
+        kaggle_json = Path.home() / ".kaggle" / "kaggle.json"
+        if kaggle_json.exists():
+            kaggle_json.unlink()
+    proc = subprocess.run(["kaggle", *args], capture_output=True, text=True, env=env)
     out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
     if proc.returncode != 0:
         print(f"[kaggle_worker] command failed ({proc.returncode}): kaggle {' '.join(args)}", flush=True)
@@ -39,7 +47,6 @@ def _run_kaggle(args: list[str]) -> str:
             print(out, flush=True)
         raise subprocess.CalledProcessError(proc.returncode, proc.args, output=proc.stdout, stderr=proc.stderr)
     return out
-
 
 def stage_kernel_bundle(
     work_dir: Path,
