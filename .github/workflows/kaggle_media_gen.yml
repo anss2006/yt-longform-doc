@@ -44,9 +44,11 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          mkdir -p ~/.kaggle
-          python3 -c 'import json, os, pathlib; pathlib.Path.home().joinpath(".kaggle/kaggle.json").write_text(json.dumps({"username": os.environ["KAGGLE_USERNAME"], "key": os.environ["KAGGLE_KEY"]}))'
-          chmod 600 ~/.kaggle/kaggle.json
+          if [[ "$KAGGLE_KEY" != KGAT_* ]]; then
+            mkdir -p ~/.kaggle
+            python3 -c 'import json, os, pathlib; pathlib.Path.home().joinpath(".kaggle/kaggle.json").write_text(json.dumps({"username": os.environ["KAGGLE_USERNAME"], "key": os.environ["KAGGLE_KEY"]}))'
+            chmod 600 ~/.kaggle/kaggle.json
+          fi
 
       - name: Run Kaggle GPU media worker
         env:
@@ -74,5 +76,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$EP/"
-          git diff --cached --quiet || git commit -m "Add generated Kaggle GPU plates for ${{ github.event.inputs.episode_id }}"
-          git push origin main
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated Kaggle GPU plates for ${{ github.event.inputs.episode_id }}"
+            git pull --rebase origin main
+            git push origin main
+          fi

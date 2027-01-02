@@ -16,7 +16,7 @@ RAW_DIR = MEDIA_DIR / "_raw_cf"
 REPO_ROOT = EP_DIR.parents[2]
 GSAP_SRC = REPO_ROOT / "assets" / "vendor" / "gsap.min.js"
 
-# All 48 unique Kaggle T4 GPU plates (100% watermark-free)
+# All 47 used Kaggle T4 GPU plates (100% watermark-free; p08 replaced by p44)
 V2_PLATE_IDS: tuple[str, ...] = (
     "p01_bodkin_eye",
     "p02_quill_notebook",
@@ -25,7 +25,6 @@ V2_PLATE_IDS: tuple[str, ...] = (
     "p05_dark_room",
     "p06_orbital_spacecraft",
     "p07_archive_papers",
-    "p08_newton_portrait",
     "p09_trinity_courtyard",
     "p10_midnight_study",
     "p11_euclid_geometry",
@@ -100,8 +99,6 @@ def _build_bespoke_thumbnail(raw_dir: Path, out_thumb: Path) -> None:
     """Build crisp 1280x720 cinematic documentary thumbnail from Kaggle portrait plate."""
     portrait_p = raw_dir / "p44_newton_elder.jpg"
     if not portrait_p.exists():
-        portrait_p = raw_dir / "cut_newton.jpg"
-    if not portrait_p.exists():
         return
 
     src = Image.open(portrait_p).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
@@ -157,7 +154,7 @@ def _build_bespoke_thumbnail(raw_dir: Path, out_thumb: Path) -> None:
 
 
 def ensure_ep8_cloudflare_assets() -> Path:
-    """Prepare all 48 Kaggle GPU plates and custom thumbnail (no blank placeholders)."""
+    """Prepare all 47 Kaggle GPU plates and custom thumbnail (no blank placeholders)."""
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -174,7 +171,7 @@ def ensure_ep8_cloudflare_assets() -> Path:
 
 
 def stage_ep8_media(proj_dir: Path) -> None:
-    """Copy GSAP and all 48 watermark-free Kaggle plates into `proj_dir/assets/`."""
+    """Copy GSAP and all 47 watermark-free Kaggle plates into `proj_dir/assets/`."""
     ensure_ep8_cloudflare_assets()
     vendor_dir = proj_dir / "assets" / "vendor"
     media_dst = proj_dir / "assets" / "media"

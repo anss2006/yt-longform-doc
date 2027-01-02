@@ -42,7 +42,7 @@ def word_time(
 
 
 def stage_ep7_media(proj_dir: Path) -> None:
-    """Copy GSAP and all watermark-free studio WebP assets into `proj_dir/assets/`."""
+    """Copy GSAP and all watermark-free studio PNG assets into `proj_dir/assets/`."""
     vendor_dir = proj_dir / "assets" / "vendor"
     media_dst = proj_dir / "assets" / "media"
     vendor_dir.mkdir(parents=True, exist_ok=True)

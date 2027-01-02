@@ -1,24 +1,131 @@
 ---
 name: remotion-best-practices
-description: "Core Remotion (React) video creation skill covering frame-accurate animations, compositions, maps, elements, synced captions, OffthreadVideo compositing, and MP4/OTIO rendering. Upstream source: remotion-dev/skills."
+description: Router for all Remotion skills
+version: 4.0.553
 ---
 
-# Remotion Best Practices (Documentary & Motion Graphics)
+## Preserve user changes
 
-Use this skill when building or editing Remotion compositions (2D motion graphics, kinetic typography, animated maps, data callouts, synced captions, and compositing Kaggle Blender `.mp4` hero shots).
+Only change project files for work the user requests. Explain any required dependency or configuration changes before applying them. Leave agent settings, plugins, marketplaces, installed skills and hooks alone.
 
-> **Upstream full bundle:** Run `npx skills add remotion-dev/skills` (or `npx remotion skills add` inside a Remotion project) to pull all 30+ modular rule files and scripts locally.
+Users may make edits in the code outside of the conversation.
 
-## Core Rules
-1. **Frame-Accurate Only:** Drive all motion from `useCurrentFrame()` and `useVideoConfig()`. Never use CSS animations/transitions or `Date.now()` / `Math.random()` (use deterministic seeded randomness via `random(seed)`).
-2. **Smooth Easing:** Prefer `spring({ fps, frame, config: { damping: 14–20, stiffness: 120–180 } })` or `interpolate()` with `Easing.bezier(0.22, 1, 0.36, 1)` and `{ extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }`. Never use robotic linear easing for UI or camera moves.
-3. **Think in Seconds:** Multiply time in seconds by `fps` for all frame calculations (`Math.round(seconds * fps)`).
-4. **Compositing 3D Hero Shots:** Always use `<OffthreadVideo>` (never `<Video>`) for Kaggle-rendered Blender `.mp4` clips stored in `public/assets/3d/` to prevent frame drops during headless rendering.
-5. **No Frame-0 Fade-Ins:** Start scenes with immediate visual presence or crisp physical motion, not generic fade-ins from black.
+If you detect a surprising change made in the meanwhile, don't overwrite it, assume it was intentional or ask for confirmation.
 
-## Sub-Skills Covered
-- **`/remotion-best-practices`:** Compositions, `<Sequence>`, `<AbsoluteFill>`, `calculateMetadata`, `staticFile()`, fonts (`@remotion/google-fonts`), audio ducking/trimming, and TailwindCSS.
-- **`/remotion-maps`:** Animated historical routes, markers, GeoJSON overlays, Mapbox/MapLibre, MapTiler, and 3D CesiumJS flyovers.
-- **`/remotion-elements`:** Reusable lower thirds, callouts, title cards, and data charts.
-- **`/remotion-captions`:** Word-level synced captions/subtitles (`@remotion/captions`, SRT import, active-word highlighting).
-- **`/remotion-render`:** Final MP4 rendering (`npx remotion render MainDocumentary out/final_video.mp4`), still frame QA (`npx remotion still`), and OpenTimelineIO exports. On low-core headless Linux, pass `--concurrency=1` and use `chrome-headless-shell`.
+## Creating a video
+
+If the user asks to make, create, or build a new video or composition, load [Create a new Remotion video](./remotion-create/REFERENCE.md), whether or not a Remotion project already exists.
+
+## New project setup
+
+If the user requests a new project, load [Create a new Remotion project](./remotion-create/REFERENCE.md).
+
+## React Markup Best Practices
+
+If you are writing Remotion React Markup, load [Remotion Markup Best Practices](./remotion-markup/REFERENCE.md)
+
+## Elements
+
+To install Elements, reusable video components from Element libraries, load [Elements](./remotion-elements/REFERENCE.md).
+Also load it when given an Element page URL or an Element library URL.
+
+## Maps
+
+For static maps, animated routes and markers, geographic explainers, Mapbox, MapLibre, MapTiler, GeoJSON, or 3D geographic flyovers, load [Remotion Maps](./remotion-maps/REFERENCE.md).
+
+## Multimedia
+
+For achieving multimedia tasks in the browser, such as trimming, cropping videos, or getting metadata from them, load [Remotion Multimedia](./remotion-multimedia/REFERENCE.md)
+
+For video matting, background removal, or placing content behind a subject,
+load [Remotion Markup](./remotion-markup/REFERENCE.md).
+
+## Interactivity
+
+New markup is editable in Studio by default. When writing or restructuring markup, load [Interactivity Best Practices](./remotion-interactivity/REFERENCE.md).
+
+## Timeline markers
+
+When the user asks to add or inspect timeline markers, resolve Studio comments, or work through video feedback until no markers remain, read [Timeline markers](./remotion-studio/markers.md).
+
+## Open the preview
+
+When creating or editing a video, you SHOULD open Studio once the project can run, so the user can preview changes and steer.
+
+### If you are using Grok Build
+
+Run Studio without `--no-open` so it opens the browser automatically:
+
+```bash
+npx remotion studio
+```
+
+### If you are using another agent client with an in-app browser
+
+You can use the command above to let Studio open the browser, or run:
+
+```bash
+npx remotion studio --no-open
+```
+
+This will start a long-running process and print the server URL for the preview.  
+If the server is already started, it will print the URL.
+If you use `--no-open`, open the exact printed URL in the in-app browser and verify that Studio loads. Once a composition exists, verify that its video preview loads. If you cannot open it there, run Studio without `--no-open`.
+You can visit a specific composition by navigating to `/[composition-id]`, for example `http://localhost:3000/MapAnimation`.
+
+:::note
+The Studio supports WebMCP tools.
+:::
+
+### If you do not have an in-app browser
+
+This will open the Studio in the browser or refocus it if it is already open.
+
+```bash
+npx remotion studio
+```
+
+### More options
+
+To launch a project in Remotion Studio, open its exact local URL, or configure Studio CLI flags, load [Remotion Studio](./remotion-studio/REFERENCE.md).
+
+## Render the video
+
+Only render if the user is very explicit in asking for it.  
+E.g. "Render the video", "Export", "Give me the MP4".
+
+The preview also has a more intuitive rendering interface, so consider using it instead of the command line for rendering.
+
+```
+npx remotion render
+```
+
+For more options, see [Rendering](./remotion-render/REFERENCE.md).
+
+For advanced rendering beyond simple `npx remotion render`, see: [Rendering Best Practices](./remotion-render/REFERENCE.md)
+
+## Captions
+
+When working with Captions, load [Remotion Captions](./remotion-captions/REFERENCE.md).
+
+## Creating a SaaS, automation or application
+
+Use the [Remotion SaaS skill](./remotion-saas/REFERENCE.md) for knowledge about Remotion-powered SaaS apps, such as `<Player>`, rendering on Lambda, Vercel, Cloudflare, via Express.js, client-side rendering, or for finding the right SaaS template.
+
+## Looking up Remotion APIs and documentation
+
+To find and read current Remotion documentation, load [Remotion Docs](./remotion-docs/REFERENCE.md).
+
+## Licensing
+
+For Remotion license information, FAQs, terms, checkout, or project team management, load [Remotion License](./remotion-license/REFERENCE.md).
+
+## Upgrading
+
+When the user asks to upgrade Remotion and related packages, load [Remotion Upgrade](./remotion-upgrade/REFERENCE.md).
+
+## Deploy Remotion Studio
+
+When the user asks to host Remotion Studio or share it via a URL, run `bunx remotion bundle` (`npx remotion bundle` for npm) from the project root. Publish the resulting `build/` directory to a static host.
+
+For Vercel, Netlify, or GitHub Pages setup, see [Deploy Remotion Studio as a static site](https://www.remotion.dev/docs/studio/deploy-static).

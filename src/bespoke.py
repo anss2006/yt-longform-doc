@@ -4,6 +4,7 @@ import importlib.util
 import os
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -38,11 +39,18 @@ def _load_builder_module(episode_id: str) -> Any:
     script = bespoke_dir(episode_id) / "build_scenes.py"
     if not script.exists():
         raise FileNotFoundError(f"No bespoke builder for '{episode_id}': {script}")
-    spec = importlib.util.spec_from_file_location(f"bespoke_{episode_id.replace('-', '_')}", script)
+    mod_name = f"bespoke_{episode_id.replace('-', '_')}"
+    spec = importlib.util.spec_from_file_location(mod_name, script)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Failed to load bespoke builder module: {script}")
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    # Register before exec_module so Python 3.12 @dataclass resolves string annotations.
+    sys.modules[mod_name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except Exception:
+        sys.modules.pop(mod_name, None)
+        raise
     return mod
 
 

@@ -91,24 +91,25 @@ The Kaggle GPU worker is now production-ready for generating watermark-free plat
 ## 5. Episode 8 (`isaac-newton-nothing-feels-normal`) — V1 Postmortem & V2 Rebuild
 
 ### Registered Metadata (`episodes/library.json`)
-- Commits `cc4eef4`, `b75ac21`, `25f8101` (Episode #8 of 8, 919 words, 6 chapters, 18 beats, 25 schema-compliant `broll_video` shots).
+- **Latest Verified Commit (at time of handoff):** `93ea508` (CI #140 **Passed** — Ruff 0 errors, `29 passed`; follow-up cleanup & full skills vendoring applied afterward — see `AGENTS.md` / `README.md`)
+- Commits `cc4eef4`, `b75ac21`, `25f8101` (Episode #8 of 8, `953` words with TTS tags stripped, 6 chapters, 18 beats, 25 schema-compliant `broll_video` shots).
 - Reference style analyzed: Shonen Growth's *"Nothing About Nikola Tesla Feels Normal.. Here's Why"* (`SqIcMMJby7s`).
 
 ### V1 Bugs Found & Fixed
 1. **Cloudflare Workers AI daily quota exhausted (Run #26):** 10,000 neurons/day limit tripped `_CF_QUOTA_EXHAUSTED`, producing blank dark placeholder plates (`22.50 MB` MP4). **Fixed:** Switched to Kaggle T4 GPU plates committed into `media/_raw_cf/`.
 2. **9:16 vertical crop bug (Run #28):** `wrap_ep8_html()` omitted `data-width="1920" data-height="1080" data-fps="30"` on `#root`, causing HyperFrames `0.10.82` to default to `1080×1920` portrait. **Fixed** in `22f7d98` and preserved in V2.
 3. **Cheap slide-deck visuals & slow pacing (Run #29):** V1 recycled only 7 plates over 5.5 minutes and filled gaps with flat PowerPoint cards (`PART 1 / 1x` red circle, flat red `3 DAYS`, mismatched crosshair over prism, speckly cutout edges). **Fixed** by complete V2 rebuild below.
-4. **Python 3.12 dynamic-loader `@dataclass` crash (Run #30):** `src/bespoke.py` loads `build_scenes.py` via `importlib.util.spec_from_file_location` + `spec.loader.exec_module(mod)` without registering `mod` in `sys.modules`, causing `@dataclass` + `from __future__ import annotations` to fail with `AttributeError: 'NoneType' object has no attribute '__dict__'`. **Fixed** by replacing `@dataclass` with `NamedTuple` (`aeeab62`).
-5. **Double-head portrait artifact on `p08_newton_portrait.jpg`:** Visually caught during plate QA on GitHub; swapped to clean single-portrait `p44_newton_elder.jpg` on both the Ch1 title reveal (`aeeab62`) and `thumbnail.jpg` (`93ea508`).
+4. **Python 3.12 dynamic-loader `@dataclass` crash (Run #30):** `src/bespoke.py` loaded `build_scenes.py` without registering `mod` in `sys.modules`, causing `@dataclass` + `from __future__ import annotations` to fail with `AttributeError: 'NoneType' object has no attribute '__dict__'`. **Fixed** in V2 with `NamedTuple` (`aeeab62`), and **permanently fixed in `src/bespoke.py`** with `tests/test_bespoke_loader.py`.
+5. **Double-head portrait artifact on `p08_newton_portrait.jpg`:** Visually caught during plate QA; swapped to clean single-portrait `p44_newton_elder.jpg` on both the Ch1 title reveal (`aeeab62`) and `thumbnail.jpg` (`93ea508`), and removed `p08_newton_portrait.jpg` + 7 V1 leftovers from `media/_raw_cf/`, `V2_PLATE_IDS`, and `kaggle_jobs.json`.
 
 ### V2 Architecture on `main`
-- **`episodes/bespoke/isaac-newton-nothing-feels-normal/kaggle_jobs.json` (`adf9f60`):** 48 unique plates (`p01_bodkin_eye` … `p48_cosmos_finale`), mapped 1-to-1 to every beat/sentence across all 6 chapters.
-- **`episodes/bespoke/isaac-newton-nothing-feels-normal/media/_raw_cf/` (`ef5e99d`):** All 48 generated watermark-free `.jpg` plates committed.
+- **`episodes/bespoke/isaac-newton-nothing-feels-normal/kaggle_jobs.json`:** 47 active plates (`p01`–`p48` minus `p08`).
+- **`episodes/bespoke/isaac-newton-nothing-feels-normal/media/_raw_cf/`:** 47 clean watermark-free `.jpg` plates committed (orphan `ep7_build_scenes.txt` and 8 unused Ep 8 JPGs deleted).
 - **`episodes/bespoke/isaac-newton-nothing-feels-normal/scene_assets.py` (`4eb78de`, `93ea508`):**
-  - Copies all 48 plates at `1280×720` JPEG, builds custom `1280×720` chiaroscuro `thumbnail.jpg` from `p44_newton_elder.jpg`.
+  - Copies all 47 plates at `1280×720` JPEG, builds custom `1280×720` chiaroscuro `thumbnail.jpg` from `p44_newton_elder.jpg`.
   - `wrap_ep8_html()`: Enforces `data-width="1920" data-height="1080" data-fps="30"`, subtle 24px cinema letterbox bars, deep vignette, left/bottom gradient scrims, lower-left documentary chyrons, tilted primary-source quote cards with word-synced crimson highlighter sweeps, and tight 6-word bottom captions.
 - **`episodes/bespoke/isaac-newton-nothing-feels-normal/build_scenes.py` (`aef2600`, `aeeab62`):**
-  - Uses `CutSpec(NamedTuple)` (safe under `exec_module`), writes `hyperframes.json` (`1920×1080@30`) per chapter, applies continuous Ken Burns motion (`push_in`, `pull_out`, `pan_left`, `pan_right`, `drift_up`) to every plate so zero frames are static, and anchors cuts + 15 subtle foley cues to Whisper word timestamps.
+  - 48 cuts across 47 unique plates (`p44_newton_elder` appears twice: `c1_8` and `c6_4`), writes `hyperframes.json` (`1920×1080@30`) per chapter, applies continuous Ken Burns motion to every plate, and anchors cuts + 15 subtle foley cues to Whisper word timestamps.
 
 ### Run #31 Chapter Breakdown (`92.19 MB` total)
 - `ch1` *The Bodkin*: `38.7s` → `16.42 MB`
@@ -125,20 +126,18 @@ The Kaggle GPU worker is now production-ready for generating watermark-free plat
 - **Zero Gemini-watermarked images:** NEVER use nano banana / Gemini image generation for episode visuals. Always use **Kaggle GPU (`kaggle_media_gen.yml`)**, **Cloudflare Workers AI** (`src/media.py`, 10,000 neurons/day), or verified **Public-Domain** archives.
 - **Never touch `anss2006/yt-shorts-automation`.**
 - **Always set `data-width="1920" data-height="1080" data-fps="30"` on `#root`** AND write `hyperframes.json` in every bespoke chapter directory.
-- **Never use `@dataclass` inside `episodes/bespoke/*/build_scenes.py`** unless `src/bespoke.py` registers `sys.modules[spec.name] = mod` before `exec_module(mod)`; use `NamedTuple` or plain classes.
 - **Zero flat PowerPoint filler slides:** Every cut must have a unique, narration-matched visual plate or moving clip (target >= 40 unique plates/clips per 5-minute episode).
 - **Pre-upload visual inspection:** Always inspect generated plates/frames before publishing, and always upload with `privacy_status=private` first.
-- **CI hygiene:** Always ensure `ruff check --line-length 120` (0 errors) and `pytest` pass (`29 passed`). Note: GitHub's web uploader blocks `.webp` and `.py` files (use `.png` / `.txt` + rename if uploading via web UI).
+- **CI hygiene:** Run `ruff check src scripts tests` (0 errors) and `.venv/bin/python -m pytest -v`.
 
 ---
 
 ## 7. Immediate Next Steps for Antigravity
 
 1. **Review Episode 8 V2 Private Upload (`https://www.youtube.com/watch?v=WaV-0P8pMYE`):**
-   - Delete superseded V1 private drafts (Runs #28 and #29) in YouTube Studio.
+   - Delete superseded V1 private drafts (`2XU8YU3yNvQ`, `SIxxW5OMh_w`) in YouTube Studio.
 2. **Optional — Re-render with `Algenib` Gemini TTS:**
-   - Run #31 fell back to `kokoro-82m:am_fenrir+am_michael` due to Gemini TTS's 10 req/day Free Tier limit. Once the daily quota resets, dispatch `publish_video.yml` (`episode_id=isaac-newton-nothing-feels-normal`, `privacy_status=private`, `dry_run=false`, `tts_engine=gemini`, `gemini_voice=Algenib`, `gemini_atempo=1.02`) to get the `Algenib` voice track with the same 48 Kaggle plates.
-3. **Optional — Upgrade Hero Shots with Kaggle `LTX-Video` I2V Clips or Blender Cycles:**
-   - Add a `"clips"` array to `kaggle_jobs.json` and run `kaggle_media_gen.yml` with `task=i2v_clips` (or use `.agents/skills/kaggle-blender-render/SKILL.md` for bespoke 3D Cycles hero shots) to mix real moving video clips into future episodes.
-4. **Optional — Fix `src/bespoke.py` permanently:**
-   - Register `sys.modules[spec.name] = mod` before `spec.loader.exec_module(mod)` in `src/bespoke.py` so future bespoke builders never hit the Python 3.12 `@dataclass` bug.
+   - Run #31 fell back to `kokoro-82m:am_fenrir+am_michael` due to Gemini TTS's 10 req/day Free Tier limit. Once the daily quota resets, dispatch `publish_video.yml` (`episode_id=isaac-newton-nothing-feels-normal`, `privacy_status=private`, `dry_run=false`, `tts_engine=gemini`, `gemini_voice=Algenib`, `gemini_atempo=1.02`) to get the `Algenib` voice track.
+3. **Optional — Test Kaggle `LTX-Video` I2V Clips or Blender Cycles:**
+   - `LTX-Video` I2V (`i2v_clips`) now guards `bfloat16`/`float16` for T4 GPUs in `kaggle_kernels/render_media.py`, but has **not** been tested in CI yet. Add a `"clips"` array to `kaggle_jobs.json` and verify a short clip first.
+4. **Done:** `src/bespoke.py` now registers `sys.modules[mod_name] = mod` before `exec_module(mod)` (covered by `tests/test_bespoke_loader.py`), and all 37 full agent skills are vendored under `.agents/skills/`.

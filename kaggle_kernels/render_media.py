@@ -52,9 +52,16 @@ def run_ltx_i2v_clips(jobs: list[dict]) -> None:
     from diffusers import LTXImageToVideoPipeline
     from diffusers.utils import export_to_video, load_image
 
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cuda" and torch.cuda.is_bf16_supported():
+        dtype = torch.bfloat16
+    elif device == "cuda":
+        dtype = torch.float16
+    else:
+        dtype = torch.float32
     pipe = LTXImageToVideoPipeline.from_pretrained(
         "Lightricks/LTX-Video",
-        torch_dtype=torch.bfloat16,
+        torch_dtype=dtype,
     )
     pipe.enable_model_cpu_offload()
 
@@ -69,7 +76,7 @@ def run_ltx_i2v_clips(jobs: list[dict]) -> None:
             print(f"[kaggle-i2v] Skipping {shot_id}: missing plate {img_path}", flush=True)
             continue
         image = load_image(str(img_path))
-        gen = torch.Generator(device="cuda").manual_seed(int(job.get("seed", 4200 + idx)))
+        gen = torch.Generator(device=device).manual_seed(int(job.get("seed", 4200 + idx)))
         frames = pipe(
             image=image,
             prompt=job.get("motion_prompt", "subtle 2D hand-drawn animation motion, steady camera, clean ink lines"),
